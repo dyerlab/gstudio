@@ -49,6 +49,8 @@ Suggests:
     gifski,
     leaflet,
     leaflet.minicharts,
+    adegenet,
+    mmod,
     parallel,
     terra,
     withr
