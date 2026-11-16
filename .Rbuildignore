@@ -25,3 +25,4 @@
 ^\.github$
 ^CITATION\.cff$
 ^TODO\.md$
+^SWIFT_PARITY\.md$
