@@ -25,3 +25,4 @@ _quarto.yml
 ^vignettes/.*_cache$
 ^Rplots\.pdf$
 ^\.github$
+^CITATION\.cff$

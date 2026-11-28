@@ -5,7 +5,8 @@ Type: Package
 Authors@R: person(given = c("Rodney", "J."),
     family = "Dyer",
     role = c("aut", "cre"),
-    email = "rjdyer@vcu.edu")
+    email = "rjdyer@vcu.edu",
+    comment = c(ORCID = "0000-0003-4707-3453"))
 Description: Provides classes and functions for the spatial analysis of
     genetic marker data, including population structure, genetic diversity,
     distance, and relatedness statistics. The S3 'locus' class allows loci
@@ -24,8 +25,8 @@ Description: Provides classes and functions for the spatial analysis of
     'ggplot2', and interactive 'leaflet' maps.
 URL: https://github.com/dyerlab/gstudio, https://dyerlab.github.io/gstudio/
 BugReports: https://github.com/dyerlab/gstudio/issues
-Version: 1.16.1
-Date: 2026-11-24
+Version: 1.16.0
+Date: 2026-11-28
 LazyLoad: true
 Encoding: UTF-8
 Depends:

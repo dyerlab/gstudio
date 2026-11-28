@@ -16,10 +16,18 @@ This submission (v1.16.0) consolidates the interface:
   Population Graph (`gravity_field()`, `source_sink_test()`, `ibgd()`,
   `genetic_distance(mode = "dcGD")`), with a new vignette and example data.
 * `plot()` methods for Population Graphs and gravity fields return ggplot
-  objects.
+  objects, and the source-sink surface can be exported as a grid or raster
+  (`gravity_surface()`).
 * Design diagnostics and a design-matched null for the directional tests
-  (`popgraph_diagnostics()`, `popgraph_null()`), and a much faster
+  (`popgraph_diagnostics()`, `popgraph_null()`), with per-stratum effective
+  sizes fitted to observed diversity (`tune_Ne()`), and a much faster
   individual-based simulator (`simulate_pop()`).
+* The Wright-Fisher generator behind `popgraph_null()` is exported
+  (`wf_frequencies()`, `wf_genotypes()`) for simulating from a chosen
+  migration matrix.
+* Bandwidth-sensitivity tools: `neighbourhood_weights(bandwidth = )` and
+  `neighbourhood_weights(perplexity = )`, with a `weights =` argument to
+  `gravity_edges()`, `source_sink_scores()` and `source_sink_test()`.
 
 The interface changes are listed in NEWS as [BREAKING] entries.
 

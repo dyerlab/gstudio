@@ -35,6 +35,16 @@
 #' the edge weights, rescaling every edge weight by a constant leaves all
 #' quantities unchanged.
 #'
+#' \strong{Other weightings.}  For sensitivity analyses,
+#' \code{neighbourhood_weights()} also gives two alternatives to the local
+#' kernel: one fixed \code{bandwidth} for every node (a scalar, or one value
+#' per node; as \code{graph_asymmetries(bandwidth = )}), or a per-node
+#' bandwidth chosen so the kernel has a given \code{perplexity} (as
+#' \code{\link{asymmetric_weights}}).  \code{gamma} is ignored for either.
+#' Any such matrix can be passed as \code{weights} to \code{gravity_edges()},
+#' \code{source_sink_scores()} and \code{\link{source_sink_test}} in place of
+#' the kernel at \code{gamma}.
+#'
 #' \strong{Degree diagnostics.} \code{source_sink_scores()} attaches the share of
 #' the variance in \eqn{\Delta} explained by the degree-only term
 #' (\code{degree_share}, the \eqn{R^2} of \eqn{\Delta} on \eqn{\Delta^0}), the
@@ -52,6 +62,15 @@
 #'   \code{weight} edge attribute (conditional genetic distance).
 #' @param gamma Bandwidth multiplier (default \code{0.5}, degree-neutral);
 #'   \code{1} is the local mean and \code{Inf} the flat (degree-only) kernel.
+#' @param bandwidth For \code{neighbourhood_weights()}: optional fixed kernel
+#'   bandwidth, one value for every node or one per node (named by node, or in
+#'   vertex order), in place of \eqn{\gamma s_i / k_i}.
+#' @param perplexity For \code{neighbourhood_weights()}: optional target
+#'   perplexity of every node's kernel (see \code{\link{asymmetric_weights}}),
+#'   in place of \eqn{\gamma s_i / k_i}.
+#' @param weights Optional \eqn{K \times K} weight matrix, \code{W[i, j]}
+#'   \eqn{= w_{j|i}}, with the nodes as dimnames (as returned by
+#'   \code{neighbourhood_weights()}); when given, \code{gamma} is not used.
 #' @param x Optional numeric covariate, one value per node (named by node, or in
 #'   vertex order), such as position along a hypothesized axis of flow.  When
 #'   given, \code{gravity_edges()} orients each edge from the lower to the higher

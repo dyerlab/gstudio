@@ -14,7 +14,8 @@ source_sink_test(
   adjacency = NULL,
   interior = FALSE,
   edge_margin = 2,
-  return_null = FALSE
+  return_null = FALSE,
+  weights = NULL
 )
 
 \method{print}{source_sink_test}(x, ...)
@@ -27,7 +28,8 @@ source_sink_test(
 
 \item{gamma}{Bandwidth multiplier for \eqn{S} (default \code{0.5}).}
 
-\item{nperm}{Number of null replicates (default 999).}
+\item{nperm}{Number of null replicates (default 999).  With \code{nperm = 0}
+only the statistic is computed and \code{p.value} is \code{NA}.}
 
 \item{null}{\code{"graph"} (default), \code{"permute"} or \code{"adjacency"}.}
 
@@ -44,6 +46,12 @@ the default keeps populations 3 to 23, i.e. drops the two at each end.}
 
 \item{return_null}{If \code{TRUE}, the null correlations are returned.}
 
+\item{weights}{Optional weight matrix in place of the kernel at \code{gamma}
+(\code{W[i, j]} \eqn{= w_{j|i}}), e.g. from
+\code{neighbourhood_weights(graph, bandwidth = )} or
+\code{neighbourhood_weights(graph, perplexity = )} for a bandwidth
+sensitivity analysis; see \code{\link{genetic_gravity}}.}
+
 \item{...}{Passed to \code{print.htest()}.}
 }
 \value{
@@ -53,7 +61,8 @@ An object of class \code{c("source_sink_test", "htest")}, which
   (\code{nodes} used and \code{nperm}), \code{p.value} (two-sided),
   \code{estimate} (the \code{degree share}), \code{null.value},
   \code{alternative}, \code{method}, \code{data.name}, plus \code{null}
-  (the null model used), \code{gamma}, \code{scores} (from
+  (the null model used), \code{gamma} (\code{NA} with \code{weights}),
+  \code{weights} (whether a weight matrix was supplied), \code{scores} (from
   \code{\link{source_sink_scores}}) and, with \code{return_null = TRUE},
   \code{r_null} (the null distribution of \eqn{r}).
 }

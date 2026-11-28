@@ -32,8 +32,13 @@
 #'   (default 5, from simulations with biallelic loci).
 #' @return An object of class \code{popgraph_diagnostics}: \code{design}
 #'   (strata, individuals per stratum, loci, alleles, polymorphic loci,
-#'   \eqn{G_{ST}}), \code{strata} (per stratum: \eqn{n_i}, mean \eqn{H_S}, and the
-#'   median over loci of \eqn{n_i H_{S,il}}), \code{estimate} (the
+#'   \eqn{G_{ST}}), \code{strata} (per stratum: \code{n}, the individuals
+#'   genotyped; \code{Hs}, the unbiased \eqn{H_S} averaged over the loci
+#'   polymorphic in \code{x}; \code{nHs}, \code{nHs_mean} and \code{nHs_min},
+#'   the median, mean and minimum over those loci of \eqn{n_i H_{S,il}};
+#'   \code{polymorphic}, the loci with more than one allele in the stratum;
+#'   and \code{alleles}, the mean number of alleles per locus observed in the
+#'   stratum), \code{estimate} (the
 #'   \code{"design"} attribute of the graph), \code{graph} (components,
 #'   largest component, mean degree, leaves, degree share, \eqn{cor(S, S^0)}),
 #'   \code{falconer} (the \code{optimal_sampling()} optimum for the total
@@ -72,8 +77,14 @@ popgraph_diagnostics <- function(x, stratum = "Population", graph = NULL, gamma 
   he <- vapply(fr, function(f) (2 * f$n / pmax(2 * f$n - 1, 1)) * (1 - rowSums(f$p^2)), numeric(K))
   nh <- vapply(seq_along(fr), function(l) fr[[l]]$n * he[, l], numeric(K))
   gs <- .pgn_gst(fr[A > 1], n_i)
+  a_obs <- vapply(fr, function(f) rowSums(f$p > 0), numeric(K)); a_obs <- matrix(a_obs, nrow = K)
+  a_obs[a_obs == 0] <- NA                                   # no genotypes at that locus in the stratum
   sts <- data.frame(Stratum = strata, n = as.integer(n_i), Hs = rowMeans(he[, poly, drop = FALSE], na.rm = TRUE),
-                    nHs = apply(nh[, poly, drop = FALSE], 1, stats::median, na.rm = TRUE), row.names = NULL)
+                    nHs = apply(nh[, poly, drop = FALSE], 1, stats::median, na.rm = TRUE),
+                    nHs_mean = rowMeans(nh[, poly, drop = FALSE], na.rm = TRUE),
+                    nHs_min = apply(nh[, poly, drop = FALSE], 1, function(v) if (all(is.na(v))) NA_real_ else min(v, na.rm = TRUE)),
+                    polymorphic = as.integer(rowSums(a_obs > 1, na.rm = TRUE)),
+                    alleles = rowMeans(a_obs, na.rm = TRUE), row.names = NULL)
 
   k <- igraph::degree(graph); cm <- igraph::components(graph)
   sc <- tryCatch(source_sink_scores(graph, gamma), error = function(e) NULL)

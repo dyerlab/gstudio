@@ -1,9 +1,9 @@
 #' @rdname genetic_gravity
 #' @export
-source_sink_scores <- function(graph, gamma = 0.5, x = NULL) {
+source_sink_scores <- function(graph, gamma = 0.5, x = NULL, weights = NULL) {
   graph <- .gravity_check(graph)
   nodes <- igraph::V(graph)$name; K <- length(nodes)
-  ed <- gravity_edges(graph, gamma, x)
+  ed <- gravity_edges(graph, gamma, x, weights = weights)
   B <- matrix(0, nrow(ed), K, dimnames = list(NULL, nodes))
   B[cbind(seq_len(nrow(ed)), match(ed$from, nodes))] <- 1
   B[cbind(seq_len(nrow(ed)), match(ed$to, nodes))] <- -1
@@ -33,6 +33,6 @@ source_sink_scores <- function(graph, gamma = 0.5, x = NULL) {
   attr(out, "cor_S_S0") <- if (sdz(S[ok]) && sdz(S0[ok])) stats::cor(S[ok], S0[ok]) else NA_real_
   attr(out, "cor_S_degree") <- if (sdz(S[ok]) && sdz(k[ok])) stats::cor(S[ok], k[ok]) else NA_real_
   attr(out, "gradient_share") <- if (sum(ed$Delta^2) > 0) sum(fit^2) / sum(ed$Delta^2) else NA_real_
-  attr(out, "gamma") <- gamma
+  attr(out, "gamma") <- if (is.null(weights)) gamma else NA_real_
   out
 }

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use gstudio, please cite it as below."
+title: "gstudio: Tools Related to the Spatial Analysis of Genetic Marker Data"
+type: software
+version: 1.16.0
+date-released: 2026-11-28
+license: GPL-2.0-or-later
+repository-code: "https://github.com/dyerlab/gstudio"
+url: "https://dyerlab.github.io/gstudio/"
+authors:
+  - family-names: Dyer
+    given-names: Rodney J.
+    email: rjdyer@vcu.edu
+    orcid: "https://orcid.org/0000-0003-4707-3453"
+abstract: >-
+  Classes and functions for the spatial analysis of genetic marker data:
+  population structure, genetic diversity, distance and relatedness; Population
+  Graphs (Dyer and Nason 2004); network asymmetry and the direction of gene flow
+  from genetic gravity, with design-matched symmetric nulls and sampling-design
+  diagnostics for calibrating the directional tests; and individual-based and
+  Wright-Fisher simulation.
+keywords:
+  - population genetics
+  - landscape genetics
+  - Population Graphs
+  - genetic gravity
+  - gene flow
+  - R

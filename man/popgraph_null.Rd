@@ -55,8 +55,8 @@ level to the null graphs.}
 \item{Ne}{Effective size of each stratum in the simulation (default 100):
 one value for every stratum, or one per stratum, named by stratum (any
 order) or unnamed in the order of the sorted stratum levels.  Values are
-rounded to whole individuals (at least 1).  See \emph{Strata that differ
-in diversity}.}
+rounded to whole individuals (at least 1), or the result of
+\code{\link{tune_Ne}}.  See \emph{Strata that differ in diversity}.}
 
 \item{ngen}{Generations simulated before sampling (default
 \code{4 * mean(Ne)}, rounded).}
@@ -166,7 +166,9 @@ that the chosen \code{Ne} can be judged; \eqn{m} is tuned to the observed
 \eqn{G_{ST}} as before.  Because migration is retuned and evens out the
 diversity of neighbouring strata, matching every stratum exactly is rarely
 possible; a smooth profile (e.g. \code{Ne} log-linear along \code{axis})
-fitted to the observed trend is usually the better choice.
+fitted to the observed trend is usually the better choice.  \code{\link{tune_Ne}}
+fits such a profile, or one value per stratum, and its result can be passed
+as \code{Ne}.
 
 \strong{Graph structure.}  Besides the two test statistics, each null graph
 records how strongly degree shapes it: the degree share, \eqn{cor(S, S^0)}
@@ -198,7 +200,8 @@ nl2$strata
 }
 \seealso{
 \code{\link{ibgd}}, \code{\link{source_sink_test}},
-  \code{\link{popgraph_diagnostics}}, \code{\link{optimal_sampling}}
+  \code{\link{popgraph_diagnostics}}, \code{\link{optimal_sampling}},
+  \code{\link{tune_Ne}}, \code{\link{wf_frequencies}}
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}

@@ -43,8 +43,13 @@ locus, \eqn{n_i H_{S,il}}, falls below this are counted as thinly sampled
 \value{
 An object of class \code{popgraph_diagnostics}: \code{design}
   (strata, individuals per stratum, loci, alleles, polymorphic loci,
-  \eqn{G_{ST}}), \code{strata} (per stratum: \eqn{n_i}, mean \eqn{H_S}, and the
-  median over loci of \eqn{n_i H_{S,il}}), \code{estimate} (the
+  \eqn{G_{ST}}), \code{strata} (per stratum: \code{n}, the individuals
+  genotyped; \code{Hs}, the unbiased \eqn{H_S} averaged over the loci
+  polymorphic in \code{x}; \code{nHs}, \code{nHs_mean} and \code{nHs_min},
+  the median, mean and minimum over those loci of \eqn{n_i H_{S,il}};
+  \code{polymorphic}, the loci with more than one allele in the stratum;
+  and \code{alleles}, the mean number of alleles per locus observed in the
+  stratum), \code{estimate} (the
   \code{"design"} attribute of the graph), \code{graph} (components,
   largest component, mean degree, leaves, degree share, \eqn{cor(S, S^0)}),
   \code{falconer} (the \code{optimal_sampling()} optimum for the total

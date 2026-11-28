@@ -530,3 +530,48 @@ test_that("mode is matched case-insensitively across ibgd, genetic_distance and 
   expect_equal(genetic_isolation(gravity, mode = "dcgd", axis = ax)$statistic, ref)
   expect_equal(genetic_isolation(gravity, mode = "DCGD", axis = ax)$statistic, ref)
 })
+
+test_that("source_sink_test(nperm = 0) returns the statistic only", {
+  library(igraph)
+  K <- 8
+  A <- matrix(0, K, K, dimnames = list(paste0("P", 1:K), paste0("P", 1:K)))
+  for (i in 1:(K - 1)) A[i, i + 1] <- A[i + 1, i] <- i / 2
+  A[2, 5] <- A[5, 2] <- 2
+  g <- graph_from_adjacency_matrix(A, mode = "undirected", weighted = TRUE)
+  t0 <- source_sink_test(g, x = 1:K, nperm = 0)
+  t1 <- source_sink_test(g, x = 1:K, nperm = 19)
+  expect_true(is.na(t0$p.value))
+  expect_equal(t0$statistic, t1$statistic)
+  expect_length(source_sink_test(g, x = 1:K, nperm = 0, return_null = TRUE)$r_null, 0)
+  expect_error(source_sink_test(g, x = 1:K, nperm = -1), "nperm")
+})
+
+test_that("neighbourhood_weights() gives global-bandwidth and perplexity weightings usable as weights =", {
+  library(igraph)
+  K <- 8
+  A <- matrix(0, K, K, dimnames = list(paste0("P", 1:K), paste0("P", 1:K)))
+  for (i in 1:(K - 1)) A[i, i + 1] <- A[i + 1, i] <- 0.5 + i / 3
+  A[2, 5] <- A[5, 2] <- 2; A[3, 7] <- A[7, 3] <- 1.4
+  g <- graph_from_adjacency_matrix(A, mode = "undirected", weighted = TRUE)
+  b <- mean(E(g)$weight)
+  Wg <- neighbourhood_weights(g, bandwidth = b)
+  Wp <- neighbourhood_weights(g, perplexity = 2)
+  expect_equal(unname(rowSums(Wg, na.rm = TRUE)), rep(1, K))
+  expect_equal(unname(rowSums(Wp, na.rm = TRUE)), rep(1, K))
+  ga <- graph_asymmetries(g, bandwidth = b); el <- as_edgelist(ga)
+  expect_equal(Wg[el], E(ga)$w_away)
+  aw <- asymmetric_weights(g, perplexity = 2)
+  expect_equal(Wp[cbind(aw$from, aw$to)], aw$pij)
+  # weights = the local kernel reproduces gamma exactly
+  W5 <- neighbourhood_weights(g, 0.5)
+  expect_equal(source_sink_scores(g, 0.5)$S, source_sink_scores(g, weights = W5)$S)
+  expect_equal(gravity_edges(g, 0.5, x = 1:K)$Delta, gravity_edges(g, x = 1:K, weights = W5)$Delta)
+  set.seed(4); t1 <- source_sink_test(g, 1:K, 0.5, nperm = 49)
+  set.seed(4); t2 <- source_sink_test(g, 1:K, nperm = 49, weights = W5[K:1, K:1])
+  expect_equal(t1$statistic, t2$statistic); expect_equal(t1$p.value, t2$p.value)
+  expect_true(t2$weights); expect_true(is.na(t2$gamma))
+  expect_output(print(t2), "Supplied weights")
+  expect_false(isTRUE(all.equal(source_sink_scores(g, weights = Wg)$S, source_sink_scores(g, 0.5)$S)))
+  expect_error(neighbourhood_weights(g, bandwidth = 1, perplexity = 2), "not both")
+  expect_error(source_sink_scores(g, weights = W5[1:3, 1:3]), "every node")
+})

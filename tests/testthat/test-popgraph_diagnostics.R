@@ -57,3 +57,13 @@ test_that("popgraph_diagnostics() checks graph nodes and flags by component size
   ck0 <- popgraph_diagnostics(arapat, graph = g, min_nHs = 0)$checks
   expect_equal(ck0$status[ck0$check == "expected hets (n*Hs)"], "ok")
 })
+
+test_that("popgraph_diagnostics() reports information content per stratum", {
+  data(arapat, package = "gstudio", envir = environment())
+  dg <- popgraph_diagnostics(arapat)
+  st <- dg$strata
+  expect_true(all(c("nHs_mean", "nHs_min", "polymorphic", "alleles") %in% names(st)))
+  expect_true(all(st$polymorphic >= 0 & st$polymorphic <= length(column_class(arapat, "locus"))))
+  expect_true(all(st$alleles >= 1, na.rm = TRUE))
+  expect_true(all(st$nHs_min <= st$nHs + 1e-12, na.rm = TRUE))
+})

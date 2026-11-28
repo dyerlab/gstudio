@@ -54,7 +54,9 @@
 #' \eqn{G_{ST}} as before.  Because migration is retuned and evens out the
 #' diversity of neighbouring strata, matching every stratum exactly is rarely
 #' possible; a smooth profile (e.g. \code{Ne} log-linear along \code{axis})
-#' fitted to the observed trend is usually the better choice.
+#' fitted to the observed trend is usually the better choice.  \code{\link{tune_Ne}}
+#' fits such a profile, or one value per stratum, and its result can be passed
+#' as \code{Ne}.
 #'
 #' \strong{Graph structure.}  Besides the two test statistics, each null graph
 #' records how strongly degree shapes it: the degree share, \eqn{cor(S, S^0)}
@@ -85,8 +87,8 @@
 #' @param Ne Effective size of each stratum in the simulation (default 100):
 #'   one value for every stratum, or one per stratum, named by stratum (any
 #'   order) or unnamed in the order of the sorted stratum levels.  Values are
-#'   rounded to whole individuals (at least 1).  See \emph{Strata that differ
-#'   in diversity}.
+#'   rounded to whole individuals (at least 1), or the result of
+#'   \code{\link{tune_Ne}}.  See \emph{Strata that differ in diversity}.
 #' @param ngen Generations simulated before sampling (default
 #'   \code{4 * mean(Ne)}, rounded).
 #' @param migration Optional symmetric stratum-by-stratum migration matrix
@@ -128,7 +130,8 @@
 #'       design (strata, individuals per stratum, loci, alleles) and settings.}
 #'   }
 #' @seealso \code{\link{ibgd}}, \code{\link{source_sink_test}},
-#'   \code{\link{popgraph_diagnostics}}, \code{\link{optimal_sampling}}
+#'   \code{\link{popgraph_diagnostics}}, \code{\link{optimal_sampling}},
+#'   \code{\link{tune_Ne}}, \code{\link{wf_frequencies}}
 #' @author Rodney J. Dyer \email{rjdyer@@vcu.edu}
 #' @examples
 #' \donttest{
@@ -315,6 +318,7 @@ print.popgraph_null <- function(x, ...) {
 # returned named by stratum, rounded to whole individuals (2 Ne gene copies are binomial sizes)
 .pgn_check_Ne <- function(Ne, strata) {
   K <- length(strata)
+  if (inherits(Ne, "tune_Ne")) Ne <- Ne$Ne
   if (!is.numeric(Ne) || !length(Ne) || anyNA(Ne) || any(!is.finite(Ne)) || any(Ne <= 0))
     stop("'Ne' must be positive and finite")
   if (length(Ne) == 1L) Ne <- rep(Ne, K)
