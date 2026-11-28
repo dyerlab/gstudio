@@ -1,0 +1,23 @@
+bibentry(
+  bibtype = "Manual",
+  title = "gstudio: Tools Related to the Spatial Analysis of Genetic Marker Data",
+  author = person(given = c("Rodney", "J."), family = "Dyer"),
+  year = "2026",
+  note = "R package version 1.16.0",
+  publisher = "Zenodo",
+  doi = "10.5281/zenodo.24635402",
+  url = "https://github.com/dyerlab/gstudio",
+  textVersion = "Dyer, R. J. (2026). gstudio: Tools related to the spatial analysis of genetic marker data (R package version 1.16.0). Zenodo. https://doi.org/10.5281/zenodo.24635402"
+)
+
+bibentry(
+  bibtype = "Article",
+  title = "GeneticStudio: a suite of programs for spatial analysis of genetic-marker data",
+  author = person(given = c("Rodney", "J."), family = "Dyer"),
+  journal = "Molecular Ecology Resources",
+  year = "2009",
+  volume = "9",
+  pages = "110--113",
+  doi = "10.1111/j.1755-0998.2008.02384.x",
+  textVersion = "Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. Molecular Ecology Resources, 9, 110-113. https://doi.org/10.1111/j.1755-0998.2008.02384.x"
+)
