@@ -99,7 +99,8 @@
 #' @param alpha Size of the cutoff (default 0.05: the 95th percentile).
 #' @param pilot Replicates per step of the bisection on \eqn{m} (default 8).
 #' @param cores Cores for the null replicates (\code{parallel::mclapply};
-#'   default 1).
+#'   default 1). Forking is not available on Windows, where the
+#'   replicates run on one core.
 #' @param verbose Print progress (default \code{FALSE}).
 #' @return An object of class \code{popgraph_null}:
 #'   \describe{
@@ -228,7 +229,13 @@ popgraph_null <- function(x, stratum = "Population", axis, distance = NULL, forw
     st <- if (is.null(g)) rep(NA_real_, length(observed)) else stat(g)
     c(st, gst = gs[["gst"]], hs = gs[["hs"]], .pgn_site_hs(fr)[strata])
   }
-  res <- if (cores > 1L) parallel::mclapply(seq_len(nsim), one, mc.cores = cores) else lapply(seq_len(nsim), one)
+  forked <- cores > 1L && .Platform$OS.type == "unix" &&
+    requireNamespace( "parallel", quietly = TRUE )
+  res <- if( forked ) {
+    parallel::mclapply( seq_len( nsim ), one, mc.cores = cores )
+  } else {
+    lapply( seq_len( nsim ), one )
+  }
   res <- do.call(rbind, res)
   ns <- length(observed) + 2L
   null <- as.data.frame(res[, seq_len(ns), drop = FALSE])

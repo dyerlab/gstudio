@@ -61,11 +61,6 @@ The function reads in a text file and does the proper translations for
 \examples{
 path <- system.file("extdata", "data_2_column.csv", package = "gstudio")
 pop <- read_population(path, type = "column", locus.columns = 4:7)
-\dontrun{
-  # Files may also be read directly from a URL
-  url <- "https://example.com/data_2_column.csv"
-  pop <- read_population(url, type = "column", locus.columns = 4:7)
-}
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}

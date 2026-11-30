@@ -35,11 +35,6 @@
 #' @examples
 #' path <- system.file("extdata", "data_2_column.csv", package = "gstudio")
 #' pop <- read_population(path, type = "column", locus.columns = 4:7)
-#' \dontrun{
-#'   # Files may also be read directly from a URL
-#'   url <- "https://example.com/data_2_column.csv"
-#'   pop <- read_population(url, type = "column", locus.columns = 4:7)
-#' }
 read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", header=TRUE, delim=":",...) {
   type <- tolower(type)
   

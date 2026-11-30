@@ -74,7 +74,8 @@ migration kernel (default \eqn{|x_i - x_j|}).}
 \item{pilot}{Replicates per step of the bisection on \eqn{m} (default 8).}
 
 \item{cores}{Cores for the null replicates (\code{parallel::mclapply};
-default 1).}
+default 1). Forking is not available on Windows, where the
+replicates run on one core.}
 
 \item{verbose}{Print progress (default \code{FALSE}).}
 

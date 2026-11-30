@@ -35,8 +35,10 @@ The interface changes are listed in NEWS as [BREAKING] entries.
 
 * macOS (aarch64-apple-darwin20), R 4.6.0: `devtools::check(cran = TRUE)` and
   `R CMD check --as-cran` with the remote incoming checks
-* win-builder, R-release: TODO (`devtools::check_win_release()`)
-* win-builder, R-devel: TODO (`devtools::check_win_devel()`)
+* win-builder, R-release (R 4.6.2 ucrt, Windows Server 2022): 0 errors,
+  0 warnings, 1 NOTE (CRAN incoming feasibility, see below)
+* win-builder, R-devel (2026-11-17 r90926 ucrt, Windows Server 2022):
+  0 errors, 0 warnings, 1 NOTE (CRAN incoming feasibility, see below)
 
 ## R CMD check results
 
@@ -47,6 +49,8 @@ Expected on CRAN incoming checks:
 
 * checking CRAN incoming feasibility ... NOTE
   New submission. Package was archived on CRAN.
+  "Nason" flagged as possibly misspelled in DESCRIPTION is an author surname
+  in the cited reference (Dyer & Nason 2004).
 
 ## Reverse dependencies
 

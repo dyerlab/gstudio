@@ -21,8 +21,8 @@ Description: Provides classes and functions for the spatial analysis of
     evaluating network asymmetry, for estimating directional gene flow with
     Gaussian kernels and perplexity-tuned Markov flow partitioning, and for
     inferring the direction of gene flow from genetic gravity, along with
-    tools for individual-based simulation. Spatial and geographic data are supported through 'sf',
-    'ggplot2', and interactive 'leaflet' maps.
+    tools for individual-based simulation. Spatial and geographic data are
+    supported through 'sf', 'ggplot2', and interactive 'leaflet' maps.
 URL: https://github.com/dyerlab/gstudio, https://dyerlab.github.io/gstudio/
 BugReports: https://github.com/dyerlab/gstudio/issues
 Version: 1.16.0
@@ -49,6 +49,7 @@ Suggests:
     gifski,
     leaflet,
     leaflet.minicharts,
+    parallel,
     terra
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1

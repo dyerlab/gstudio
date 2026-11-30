@@ -64,7 +64,8 @@ test_that("animate_popgraphs defaults to a temporary file", {
   A <- matrix(0, 3, 3); A[1, 2] <- A[2, 3] <- 1
   expect_message(res <- animate_popgraphs(list(make_graph(A)), width = 100, height = 100),
                  "Animation written to")
-  expect_identical(dirname(normalizePath(res)), normalizePath(tempdir()))
+  expect_identical( normalizePath( dirname( res ), winslash = "/" ),
+                    normalizePath( tempdir(), winslash = "/" ) )
   expect_true(file.exists(res))
   unlink(res)
 })
