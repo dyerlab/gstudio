@@ -61,7 +61,7 @@ genotype_frequencies <- function( x, suppress_warnings=FALSE ) {
   ret$Expected <- ret$Expected * length(x)
   
   if( any( ret$Expected < 5.0 ) & !suppress_warnings)
-    warning("Some genotype expectations are < 5, a continuity correction should be applied.  See ?hwe.test")
+    warning("Some genotype expectations are < 5; a chi-square HWE test is unreliable here.  Consider hwe.test(..., method = \"exact\").")
   
   return( ret )
 }
