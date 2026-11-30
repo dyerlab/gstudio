@@ -103,7 +103,12 @@ arapat |>
 
 ## Hardy-Weinberg Equilibrium
 
-The `hwe.test()` function tests for HWE using a chi-square approximation.  A single locus gives a standard test, printed like `chisq.test()`:
+The `hwe.test()` function tests for HWE with one of two methods, chosen by `method =`:
+
+- `"chisq"` (default): a chi-square goodness-of-fit test.  When any expected genotype count is below five, a continuity correction of 0.5 is applied and the method says so.
+- `"exact"`: an exact test conditional on the observed allele counts.  For two alleles the p-value is exact (Wigginton et al. 2005); for three or more it is estimated from `B` random permutations of the alleles (Guo & Thompson 1992), so call `set.seed()` first for reproducible results.
+
+A single locus gives a standard test, printed like `chisq.test()`:
 
 ```{r}
 arapat |>
@@ -118,6 +123,54 @@ Several loci, or a `stratum`, give a table with one row per test: the chi-square
 #| warning: false
 arapat |>
   hwe.test( stratum = "Species", loci = c( "LTRS", "WNT" ) )
+```
+
+### Chi-square or exact?
+
+The chi-square test is an approximation that holds only when every expected genotype count is reasonably large (the usual rule is five or more).  Rare alleles create genotypes with tiny expected counts, and these are where the approximation breaks down.  Consider a locus in equilibrium with one copy of a rare allele `C`:
+
+```{r}
+x <- locus( c( rep( "A:A", 81 ), rep( "A:B", 18 ),
+               "B:B", "A:C" ),
+            type = "separated" )
+genotype_frequencies( x, suppress_warnings = TRUE )
+```
+
+The `C:C` homozygote is expected 0.0025 times.  A chi-square cell divides by that expectation, so any discrepancy there (or the 0.5 continuity correction itself, if it is not capped at zero) can dominate the statistic and give a near-zero p-value for a locus that is in equilibrium.
+
+::: {.callout-important}
+## Fixed on 30 November 2026
+In versions up to and including the `v1.16.0` release archived on Zenodo, the continuity correction was not capped: a genotype that was expected 0.0025 times and observed zero times contributed $(0.0025 - 0.5)^2 / 0.0025 \approx 99$ to $\chi^2$ by itself.  Loci carrying rare alleles could therefore be reported as strongly out of HWE when they were not.  The correction now shrinks each deviation toward zero but never past it.  If you tested loci with rare alleles in an earlier version, re-run those tests.
+:::
+
+With the corrected chi-square test, this locus is consistent with HWE, but `hwe.test()` still warns that the approximation is unreliable and names the code to run instead:
+
+```{r}
+hwe.test( x )
+```
+
+The exact test is valid at any sample size and for any allele frequencies:
+
+```{r}
+set.seed( 1 )
+hwe.test( x, method = "exact", B = 2000 )
+```
+
+As a rule of thumb:
+
+- If `hwe.test()` warns about expected counts below 5 (common with microsatellites, rare alleles or small strata), use `method = "exact"`.
+- Use the chi-square test for large samples of common alleles, where it agrees with the exact test and is faster.
+- With many alleles, increase `B` until the p-values you care about are stable; the smallest p-value that `B` permutations can report is about $1 / B$.
+
+The same tests on the beetle data, all with the exact test:
+
+```{r}
+#| warning: false
+set.seed( 1 )
+arapat |>
+  hwe.test( stratum = "Species",
+            loci = c( "LTRS", "WNT" ),
+            method = "exact" )
 ```
 
 ### Interpreting Results
@@ -179,6 +232,8 @@ frequency_matrix( arapat, stratum = "Species" )
 genotype_counts( arapat, stratum = "Species" )
 genotype_frequencies( arapat$LTRS )
 hwe.test( arapat[arapat$Species == "Mainland", ] )
+hwe.test( arapat[arapat$Species == "Mainland", ],
+          method = "exact" )
 rare <- rarefaction.test( arapat,
                           stratum = "Species",
                           mode = c( "A", "Ae" ),

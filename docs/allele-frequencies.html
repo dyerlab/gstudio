@@ -280,7 +280,8 @@ window.Quarto = {
   </ul></li>
   <li><a href="#hardy-weinberg-equilibrium" id="toc-hardy-weinberg-equilibrium" class="nav-link" data-scroll-target="#hardy-weinberg-equilibrium"><span class="header-section-number">4.4</span> Hardy-Weinberg Equilibrium</a>
   <ul class="collapse">
-  <li><a href="#interpreting-results" id="toc-interpreting-results" class="nav-link" data-scroll-target="#interpreting-results"><span class="header-section-number">4.4.1</span> Interpreting Results</a></li>
+  <li><a href="#chi-square-or-exact" id="toc-chi-square-or-exact" class="nav-link" data-scroll-target="#chi-square-or-exact"><span class="header-section-number">4.4.1</span> Chi-square or exact?</a></li>
+  <li><a href="#interpreting-results" id="toc-interpreting-results" class="nav-link" data-scroll-target="#interpreting-results"><span class="header-section-number">4.4.2</span> Interpreting Results</a></li>
   </ul></li>
   <li><a href="#rarefaction" id="toc-rarefaction" class="nav-link" data-scroll-target="#rarefaction"><span class="header-section-number">4.5</span> Rarefaction</a></li>
   <li><a href="#optimal-sampling" id="toc-optimal-sampling" class="nav-link" data-scroll-target="#optimal-sampling"><span class="header-section-number">4.6</span> Optimal Sampling</a></li>
@@ -484,21 +485,23 @@ Peninsula Peninsula 252  252 248 250 252 240 248  252  250</code></pre>
 </section>
 <section id="hardy-weinberg-equilibrium" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="hardy-weinberg-equilibrium"><span class="header-section-number">4.4</span> Hardy-Weinberg Equilibrium</h2>
-<p>The <code>hwe.test()</code> function tests for HWE using a chi-square approximation. A single locus gives a standard test, printed like <code>chisq.test()</code>:</p>
+<p>The <code>hwe.test()</code> function tests for HWE with one of two methods, chosen by <code>method =</code>:</p>
+<ul>
+<li><code>"chisq"</code> (default): a chi-square goodness-of-fit test. When any expected genotype count is below five, a continuity correction of 0.5 is applied and the method says so.</li>
+<li><code>"exact"</code>: an exact test conditional on the observed allele counts. For two alleles the p-value is exact (Wigginton et al.&nbsp;2005); for three or more it is estimated from <code>B</code> random permutations of the alleles (Guo &amp; Thompson 1992), so call <code>set.seed()</code> first for reproducible results.</li>
+</ul>
+<p>A single locus gives a standard test, printed like <code>chisq.test()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Species <span class="sc">==</span> <span class="st">"Mainland"</span> ) <span class="sc">|&gt;</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Warning in .hwe_chisq(x[[loci]], label = loci, suppress_warnings =
-suppress_warnings): Under 50 samples for pull(filter(arapat, Species ==
-"Mainland"), LTRS) this may not be a good approximation.</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in .hwe_chisq(x[[loci]], label = loci, suppress_warnings =
-suppress_warnings): Fewer than 5 genotypes expected at pull(filter(arapat,
-Species == "Mainland"), LTRS) consider collapsing alleles.</code></pre>
+<pre><code>Warning: Fewer than 50 genotypes for: pull(filter(arapat, Species == "Mainland"), LTRS).
+Expected genotype counts below 5 for: pull(filter(arapat, Species == "Mainland"), LTRS).
+  The chi-square approximation is unreliable here: rare alleles can give
+  spuriously tiny p-values for loci that are in equilibrium.
+  &gt;&gt;&gt; Re-run with the exact test:  hwe.test(pull(filter(arapat, Species == "Mainland"), LTRS), method = "exact")</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -511,16 +514,16 @@ X-squared = 0.90828, df = 1, p-value = 0.3406</code></pre>
 </div>
 <p>Several loci, or a <code>stratum</code>, give a table with one row per test: the chi-square statistic, degrees of freedom, p-value and method. Significant p-values indicate departures from HWE expectations.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Stratum Locus  statistic df      p.value
 1      Cape  LTRS  2.7682735  1 9.614982e-02
 2      Cape   WNT 38.1273682  1 6.627400e-10
 3  Mainland  LTRS  0.9082806  1 3.405710e-01
-4  Mainland   WNT 29.2542373  1 6.347726e-08
+4  Mainland   WNT  0.0000000  1 1.000000e+00
 5 Peninsula  LTRS 46.9566665  1 7.257371e-12
-6 Peninsula   WNT 85.1611263  6 3.056896e-16
+6 Peninsula   WNT 21.8148888  6 1.308026e-03
                                                                      method
 1 Chi-square test for Hardy-Weinberg equilibrium with continuity correction
 2 Chi-square test for Hardy-Weinberg equilibrium with continuity correction
@@ -530,8 +533,102 @@ X-squared = 0.90828, df = 1, p-value = 0.3406</code></pre>
 6 Chi-square test for Hardy-Weinberg equilibrium with continuity correction</code></pre>
 </div>
 </div>
-<section id="interpreting-results" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="interpreting-results"><span class="header-section-number">4.4.1</span> Interpreting Results</h3>
+<section id="chi-square-or-exact" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="chi-square-or-exact"><span class="header-section-number">4.4.1</span> Chi-square or exact?</h3>
+<p>The chi-square test is an approximation that holds only when every expected genotype count is reasonably large (the usual rule is five or more). Rare alleles create genotypes with tiny expected counts, and these are where the approximation breaks down. Consider a locus in equilibrium with one copy of a rare allele <code>C</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="fu">rep</span>( <span class="st">"A:A"</span>, <span class="dv">81</span> ), <span class="fu">rep</span>( <span class="st">"A:B"</span>, <span class="dv">18</span> ),</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>               <span class="st">"B:B"</span>, <span class="st">"A:C"</span> ),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">"separated"</span> )</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( x, <span class="at">suppress_warnings =</span> <span class="cn">TRUE</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Genotype Observed     Expected
+1      A:A       81 81.091584158
+2      A:B       18 17.920792079
+3      A:C        1  0.896039604
+4      B:B        1  0.990099010
+5      B:C        0  0.099009901
+6      C:C        0  0.002475248</code></pre>
+</div>
+</div>
+<p>The <code>C:C</code> homozygote is expected 0.0025 times. A chi-square cell divides by that expectation, so any discrepancy there (or the 0.5 continuity correction itself, if it is not capped at zero) can dominate the statistic and give a near-zero p-value for a locus that is in equilibrium.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Fixed on 30 November 2026
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In versions up to and including the <code>v1.16.0</code> release archived on Zenodo, the continuity correction was not capped: a genotype that was expected 0.0025 times and observed zero times contributed <span class="math inline">\((0.0025 - 0.5)^2 / 0.0025 \approx 99\)</span> to <span class="math inline">\(\chi^2\)</span> by itself. Loci carrying rare alleles could therefore be reported as strongly out of HWE when they were not. The correction now shrinks each deviation toward zero but never past it. If you tested loci with rare alleles in an earlier version, re-run those tests.</p>
+</div>
+</div>
+<p>With the corrected chi-square test, this locus is consistent with HWE, but <code>hwe.test()</code> still warns that the approximation is unreliable and names the code to run instead:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( x )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Expected genotype counts below 5 for: x.
+  The chi-square approximation is unreliable here: rare alleles can give
+  spuriously tiny p-values for loci that are in equilibrium.
+  &gt;&gt;&gt; Re-run with the exact test:  hwe.test(x, method = "exact")</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Chi-square test for Hardy-Weinberg equilibrium with continuity
+    correction
+
+data:  x
+X-squared = 0, df = 3, p-value = 1</code></pre>
+</div>
+</div>
+<p>The exact test is valid at any sample size and for any allele frequencies:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( x, <span class="at">method =</span> <span class="st">"exact"</span>, <span class="at">B =</span> <span class="dv">2000</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Exact test for Hardy-Weinberg equilibrium (Monte Carlo p-value, 2000
+    permutations)
+
+data:  x
+p-value = 1</code></pre>
+</div>
+</div>
+<p>As a rule of thumb:</p>
+<ul>
+<li>If <code>hwe.test()</code> warns about expected counts below 5 (common with microsatellites, rare alleles or small strata), use <code>method = "exact"</code>.</li>
+<li>Use the chi-square test for large samples of common alleles, where it agrees with the exact test and is faster.</li>
+<li>With many alleles, increase <code>B</code> until the p-values you care about are stable; the smallest p-value that <code>B</code> permutations can report is about <span class="math inline">\(1 / B\)</span>.</li>
+</ul>
+<p>The same tests on the beetle data, all with the exact test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ),</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">method =</span> <span class="st">"exact"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Stratum Locus statistic df      p.value
+1      Cape  LTRS        NA NA 5.941023e-02
+2      Cape   WNT        NA NA 6.412165e-08
+3  Mainland  LTRS        NA NA 3.899223e-01
+4  Mainland   WNT        NA NA 1.000000e+00
+5 Peninsula  LTRS        NA NA 1.697991e-11
+6 Peninsula   WNT        NA NA 9.999000e-05
+                                                                               method
+1                                           Exact test for Hardy-Weinberg equilibrium
+2                                           Exact test for Hardy-Weinberg equilibrium
+3                                           Exact test for Hardy-Weinberg equilibrium
+4                                           Exact test for Hardy-Weinberg equilibrium
+5                                           Exact test for Hardy-Weinberg equilibrium
+6 Exact test for Hardy-Weinberg equilibrium (Monte Carlo p-value, 10000 permutations)</code></pre>
+</div>
+</div>
+</section>
+<section id="interpreting-results" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="interpreting-results"><span class="header-section-number">4.4.2</span> Interpreting Results</h3>
 <p>Departures from HWE can arise from:</p>
 <ul>
 <li>Non-random mating (inbreeding, assortative mating)</li>
@@ -545,13 +642,13 @@ X-squared = 0.90828, df = 1, p-value = 0.3406</code></pre>
 <h2 data-number="4.5" class="anchored" data-anchor-id="rarefaction"><span class="header-section-number">4.5</span> Rarefaction</h2>
 <p>Diversity statistics such as allelic richness grow with sample size, so strata sampled unequally cannot be compared directly. <code>rarefaction.test()</code> rarefies each locus to the smallest number of genotyped individuals in any stratum: every larger stratum is resampled <code>nperm</code> times without replacement at that size, and the table gives the observed value, the mean across resamples (<code>estimate</code>) and a percentile interval (<code>conf.low</code>, <code>conf.high</code>) for each stratum, locus and mode. With several loci, a <code>Multilocus</code> row per stratum combines each resample across loci. It is <code>NA</code> for a stratum missing any of the loci, so strata are compared over the same loci; <code>na.rm = TRUE</code> combines the loci that are available instead.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rarefaction.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">==</span> <span class="st">"Multilocus"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rarefaction.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">==</span> <span class="st">"Multilocus"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Rarefaction without replacement (999 resamples)
@@ -570,17 +667,17 @@ size:  smallest stratum at each locus
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Mode <span class="sc">==</span> <span class="st">"A"</span>, Locus <span class="sc">!=</span> <span class="st">"Multilocus"</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>( Locus, estimate, <span class="at">colour =</span> Stratum ) ) <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>( <span class="fu">aes</span>( <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high ),</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_dodge</span>( <span class="at">width =</span> <span class="fl">0.5</span> ) ) <span class="sc">+</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="at">y =</span> <span class="st">"Rarefied allelic richness"</span> ) <span class="sc">+</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Mode <span class="sc">==</span> <span class="st">"A"</span>, Locus <span class="sc">!=</span> <span class="st">"Multilocus"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>( Locus, estimate, <span class="at">colour =</span> Stratum ) ) <span class="sc">+</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>( <span class="fu">aes</span>( <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high ),</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_dodge</span>( <span class="at">width =</span> <span class="fl">0.5</span> ) ) <span class="sc">+</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="at">y =</span> <span class="st">"Rarefied allelic richness"</span> ) <span class="sc">+</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="allele-frequencies_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="allele-frequencies_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -591,8 +688,8 @@ size:  smallest stratum at each locus
 <h2 data-number="4.6" class="anchored" data-anchor-id="optimal-sampling"><span class="header-section-number">4.6</span> Optimal Sampling</h2>
 <p>The <code>optimal_sampling()</code> function asks how a fixed number of individuals, <code>N</code>, is best divided among strata. Given an expected level of differentiation <code>phi</code>, it returns the variance of the estimate of <span class="math inline">\(\Phi\)</span> for every way of splitting <code>N</code> into strata × individuals per stratum (Falconer); the smallest variance is the most efficient design. For the 363 beetles and <span class="math inline">\(\Phi \approx 0.45\)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>design</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>design</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Stratum     var_phi    conf.low   conf.high
 1       3 0.063020833 0.059983343 0.064075207
@@ -600,8 +697,8 @@ size:  smallest stratum at each locus
 3      33 0.005199219 0.005129842 0.005129842
 4     121 0.003033403 0.003221726 0.002805346</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>design <span class="sc">|&gt;</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>( var_phi )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>design <span class="sc">|&gt;</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>( var_phi )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Stratum     var_phi    conf.low   conf.high
 1     121 0.003033403 0.003221726 0.002805346</code></pre>
@@ -611,19 +708,21 @@ size:  smallest stratum at each locus
 <section id="without-pipes" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">4.7</span> Without Pipes</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">frequency_matrix</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_counts</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ] )</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> <span class="fu">rarefaction.test</span>( arapat,</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>                          <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>                          <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>rare[rare<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>, ]</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="fu">frequency_matrix</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_counts</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ] )</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ],</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>          <span class="at">method =</span> <span class="st">"exact"</span> )</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> <span class="fu">rarefaction.test</span>( arapat,</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>                          <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>                          <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>rare[rare<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>, ]</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -1095,194 +1194,249 @@ size:  smallest stratum at each locus
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Allele Frequencies &amp; HWE</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>This chapter covers estimating allele and genotype frequencies, testing for Hardy-Weinberg Equilibrium, and rarefaction analysis.</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
-<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span>
-<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
-<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Allele Frequencies</span></span>
-<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>The <span class="in">`frequencies()`</span> function is an S3 generic that works on both individual locus vectors and entire data.frames.</span>
-<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Single Locus</span></span>
-<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
-<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
-<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a><span class="fu">### Entire Data Frame</span></span>
-<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-32"><a href="#cb34-32" aria-hidden="true" tabindex="-1"></a>When applied to a data.frame, <span class="in">`frequencies()`</span> returns frequencies for all locus columns:</span>
-<span id="cb34-33"><a href="#cb34-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-36"><a href="#cb34-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-37"><a href="#cb34-37" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-38"><a href="#cb34-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
-<span id="cb34-39"><a href="#cb34-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-40"><a href="#cb34-40" aria-hidden="true" tabindex="-1"></a>freqs <span class="sc">|&gt;</span></span>
-<span id="cb34-41"><a href="#cb34-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>( <span class="dv">12</span> )</span>
-<span id="cb34-42"><a href="#cb34-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-43"><a href="#cb34-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-44"><a href="#cb34-44" aria-hidden="true" tabindex="-1"></a><span class="fu">### By Stratum</span></span>
-<span id="cb34-45"><a href="#cb34-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-46"><a href="#cb34-46" aria-hidden="true" tabindex="-1"></a>Add a <span class="in">`stratum`</span> argument to partition frequencies by population:</span>
-<span id="cb34-47"><a href="#cb34-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-50"><a href="#cb34-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-51"><a href="#cb34-51" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-52"><a href="#cb34-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-53"><a href="#cb34-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-54"><a href="#cb34-54" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="sc">|&gt;</span></span>
-<span id="cb34-55"><a href="#cb34-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>( <span class="dv">12</span> )</span>
-<span id="cb34-56"><a href="#cb34-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-57"><a href="#cb34-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-58"><a href="#cb34-58" aria-hidden="true" tabindex="-1"></a>Because the result is a tidy data frame, dplyr summaries follow directly, for</span>
-<span id="cb34-59"><a href="#cb34-59" aria-hidden="true" tabindex="-1"></a>example the most common allele at each locus in each species:</span>
-<span id="cb34-60"><a href="#cb34-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-63"><a href="#cb34-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-64"><a href="#cb34-64" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="sc">|&gt;</span></span>
-<span id="cb34-65"><a href="#cb34-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>( Stratum, Locus ) <span class="sc">|&gt;</span></span>
-<span id="cb34-66"><a href="#cb34-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>( Frequency, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb34-67"><a href="#cb34-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">%in%</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb34-68"><a href="#cb34-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-69"><a href="#cb34-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-70"><a href="#cb34-70" aria-hidden="true" tabindex="-1"></a><span class="fu">### Selecting Specific Loci</span></span>
-<span id="cb34-71"><a href="#cb34-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-74"><a href="#cb34-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-75"><a href="#cb34-75" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-76"><a href="#cb34-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb34-77"><a href="#cb34-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-78"><a href="#cb34-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-79"><a href="#cb34-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Frequency Matrix</span></span>
-<span id="cb34-80"><a href="#cb34-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-81"><a href="#cb34-81" aria-hidden="true" tabindex="-1"></a>The <span class="in">`frequency_matrix()`</span> function produces a wide-format matrix of allele frequencies:</span>
-<span id="cb34-82"><a href="#cb34-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-85"><a href="#cb34-85" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-86"><a href="#cb34-86" aria-hidden="true" tabindex="-1"></a>fm <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-87"><a href="#cb34-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequency_matrix</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-88"><a href="#cb34-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-89"><a href="#cb34-89" aria-hidden="true" tabindex="-1"></a>fm[, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>]</span>
-<span id="cb34-90"><a href="#cb34-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-91"><a href="#cb34-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-92"><a href="#cb34-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Genotype Counts and Frequencies</span></span>
-<span id="cb34-93"><a href="#cb34-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-94"><a href="#cb34-94" aria-hidden="true" tabindex="-1"></a><span class="fu">### Genotype Counts per Stratum</span></span>
-<span id="cb34-95"><a href="#cb34-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-96"><a href="#cb34-96" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genotype_counts()`</span> function summarizes non-missing genotype counts per locus, optionally by stratum:</span>
-<span id="cb34-97"><a href="#cb34-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-100"><a href="#cb34-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-101"><a href="#cb34-101" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-102"><a href="#cb34-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_counts</span>()</span>
-<span id="cb34-103"><a href="#cb34-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-104"><a href="#cb34-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-107"><a href="#cb34-107" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-108"><a href="#cb34-108" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-109"><a href="#cb34-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_counts</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-110"><a href="#cb34-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-111"><a href="#cb34-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-112"><a href="#cb34-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Genotype Frequencies</span></span>
-<span id="cb34-113"><a href="#cb34-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-114"><a href="#cb34-114" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genotype_frequencies()`</span> function returns observed and expected genotype counts for a locus vector:</span>
-<span id="cb34-115"><a href="#cb34-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-118"><a href="#cb34-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-119"><a href="#cb34-119" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-120"><a href="#cb34-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
-<span id="cb34-121"><a href="#cb34-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_frequencies</span>()</span>
-<span id="cb34-122"><a href="#cb34-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-123"><a href="#cb34-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-124"><a href="#cb34-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hardy-Weinberg Equilibrium</span></span>
-<span id="cb34-125"><a href="#cb34-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-126"><a href="#cb34-126" aria-hidden="true" tabindex="-1"></a>The <span class="in">`hwe.test()`</span> function tests for HWE using a chi-square approximation.  A single locus gives a standard test, printed like <span class="in">`chisq.test()`</span>:</span>
-<span id="cb34-127"><a href="#cb34-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-130"><a href="#cb34-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-131"><a href="#cb34-131" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-132"><a href="#cb34-132" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Species <span class="sc">==</span> <span class="st">"Mainland"</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb34-133"><a href="#cb34-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
-<span id="cb34-134"><a href="#cb34-134" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>()</span>
-<span id="cb34-135"><a href="#cb34-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-136"><a href="#cb34-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-137"><a href="#cb34-137" aria-hidden="true" tabindex="-1"></a>Several loci, or a <span class="in">`stratum`</span>, give a table with one row per test: the chi-square statistic, degrees of freedom, p-value and method.  Significant p-values indicate departures from HWE expectations.</span>
-<span id="cb34-138"><a href="#cb34-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-141"><a href="#cb34-141" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-142"><a href="#cb34-142" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb34-143"><a href="#cb34-143" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-144"><a href="#cb34-144" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb34-145"><a href="#cb34-145" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-146"><a href="#cb34-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-147"><a href="#cb34-147" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpreting Results</span></span>
-<span id="cb34-148"><a href="#cb34-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-149"><a href="#cb34-149" aria-hidden="true" tabindex="-1"></a>Departures from HWE can arise from:</span>
-<span id="cb34-150"><a href="#cb34-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-151"><a href="#cb34-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Non-random mating (inbreeding, assortative mating)</span>
-<span id="cb34-152"><a href="#cb34-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Population substructure (Wahlund effect)</span>
-<span id="cb34-153"><a href="#cb34-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Selection at or near the marker locus</span>
-<span id="cb34-154"><a href="#cb34-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Small population size (genetic drift)</span>
-<span id="cb34-155"><a href="#cb34-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-156"><a href="#cb34-156" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rarefaction</span></span>
-<span id="cb34-157"><a href="#cb34-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-158"><a href="#cb34-158" aria-hidden="true" tabindex="-1"></a>Diversity statistics such as allelic richness grow with sample size, so strata sampled unequally cannot be compared directly.  <span class="in">`rarefaction.test()`</span> rarefies each locus to the smallest number of genotyped individuals in any stratum: every larger stratum is resampled <span class="in">`nperm`</span> times without replacement at that size, and the table gives the observed value, the mean across resamples (<span class="in">`estimate`</span>) and a percentile interval (<span class="in">`conf.low`</span>, <span class="in">`conf.high`</span>) for each stratum, locus and mode.  With several loci, a <span class="in">`Multilocus`</span> row per stratum combines each resample across loci.  It is <span class="in">`NA`</span> for a stratum missing any of the loci, so strata are compared over the same loci; <span class="in">`na.rm = TRUE`</span> combines the loci that are available instead.</span>
-<span id="cb34-159"><a href="#cb34-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-162"><a href="#cb34-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-163"><a href="#cb34-163" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
-<span id="cb34-164"><a href="#cb34-164" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
-<span id="cb34-165"><a href="#cb34-165" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb34-166"><a href="#cb34-166" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rarefaction.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb34-167"><a href="#cb34-167" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
-<span id="cb34-168"><a href="#cb34-168" aria-hidden="true" tabindex="-1"></a>                    <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb34-169"><a href="#cb34-169" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
-<span id="cb34-170"><a href="#cb34-170" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">==</span> <span class="st">"Multilocus"</span> )</span>
-<span id="cb34-171"><a href="#cb34-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-172"><a href="#cb34-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-175"><a href="#cb34-175" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-176"><a href="#cb34-176" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
-<span id="cb34-177"><a href="#cb34-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Mode <span class="sc">==</span> <span class="st">"A"</span>, Locus <span class="sc">!=</span> <span class="st">"Multilocus"</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb34-178"><a href="#cb34-178" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>( Locus, estimate, <span class="at">colour =</span> Stratum ) ) <span class="sc">+</span></span>
-<span id="cb34-179"><a href="#cb34-179" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>( <span class="fu">aes</span>( <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high ),</span>
-<span id="cb34-180"><a href="#cb34-180" aria-hidden="true" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_dodge</span>( <span class="at">width =</span> <span class="fl">0.5</span> ) ) <span class="sc">+</span></span>
-<span id="cb34-181"><a href="#cb34-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="at">y =</span> <span class="st">"Rarefied allelic richness"</span> ) <span class="sc">+</span></span>
-<span id="cb34-182"><a href="#cb34-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb34-183"><a href="#cb34-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-184"><a href="#cb34-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-185"><a href="#cb34-185" aria-hidden="true" tabindex="-1"></a>Set <span class="in">`size =`</span> to rarefy to a fixed number of individuals instead; strata with fewer genotypes at a locus are <span class="in">`NA`</span>.  The resampled values for each row are kept in the list-column <span class="in">`values`</span>, which printing hides.</span>
-<span id="cb34-186"><a href="#cb34-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-187"><a href="#cb34-187" aria-hidden="true" tabindex="-1"></a><span class="fu">## Optimal Sampling</span></span>
-<span id="cb34-188"><a href="#cb34-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-189"><a href="#cb34-189" aria-hidden="true" tabindex="-1"></a>The <span class="in">`optimal_sampling()`</span> function asks how a fixed number of individuals, <span class="in">`N`</span>, is best divided among strata.  Given an expected level of differentiation <span class="in">`phi`</span>, it returns the variance of the estimate of $\Phi$ for every way of splitting <span class="in">`N`</span> into strata × individuals per stratum (Falconer); the smallest variance is the most efficient design.  For the 363 beetles and $\Phi \approx 0.45$:</span>
-<span id="cb34-190"><a href="#cb34-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-193"><a href="#cb34-193" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-194"><a href="#cb34-194" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
-<span id="cb34-195"><a href="#cb34-195" aria-hidden="true" tabindex="-1"></a>design</span>
-<span id="cb34-196"><a href="#cb34-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-197"><a href="#cb34-197" aria-hidden="true" tabindex="-1"></a>design <span class="sc">|&gt;</span></span>
-<span id="cb34-198"><a href="#cb34-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>( var_phi )</span>
-<span id="cb34-199"><a href="#cb34-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb34-200"><a href="#cb34-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-201"><a href="#cb34-201" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
-<span id="cb34-202"><a href="#cb34-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-205"><a href="#cb34-205" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb34-206"><a href="#cb34-206" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb34-207"><a href="#cb34-207" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
-<span id="cb34-208"><a href="#cb34-208" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-209"><a href="#cb34-209" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb34-210"><a href="#cb34-210" aria-hidden="true" tabindex="-1"></a><span class="fu">frequency_matrix</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-211"><a href="#cb34-211" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_counts</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb34-212"><a href="#cb34-212" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
-<span id="cb34-213"><a href="#cb34-213" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ] )</span>
-<span id="cb34-214"><a href="#cb34-214" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> <span class="fu">rarefaction.test</span>( arapat,</span>
-<span id="cb34-215"><a href="#cb34-215" aria-hidden="true" tabindex="-1"></a>                          <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb34-216"><a href="#cb34-216" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
-<span id="cb34-217"><a href="#cb34-217" aria-hidden="true" tabindex="-1"></a>                          <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb34-218"><a href="#cb34-218" aria-hidden="true" tabindex="-1"></a>rare[rare<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>, ]</span>
-<span id="cb34-219"><a href="#cb34-219" aria-hidden="true" tabindex="-1"></a><span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
-<span id="cb34-220"><a href="#cb34-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Allele Frequencies &amp; HWE</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>This chapter covers estimating allele and genotype frequencies, testing for Hardy-Weinberg Equilibrium, and rarefaction analysis.</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Allele Frequencies</span></span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>The <span class="in">`frequencies()`</span> function is an S3 generic that works on both individual locus vectors and entire data.frames.</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Single Locus</span></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
+<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
+<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a><span class="fu">### Entire Data Frame</span></span>
+<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a>When applied to a data.frame, <span class="in">`frequencies()`</span> returns frequencies for all locus columns:</span>
+<span id="cb42-33"><a href="#cb42-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-36"><a href="#cb42-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-37"><a href="#cb42-37" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-38"><a href="#cb42-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
+<span id="cb42-39"><a href="#cb42-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-40"><a href="#cb42-40" aria-hidden="true" tabindex="-1"></a>freqs <span class="sc">|&gt;</span></span>
+<span id="cb42-41"><a href="#cb42-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>( <span class="dv">12</span> )</span>
+<span id="cb42-42"><a href="#cb42-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-43"><a href="#cb42-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-44"><a href="#cb42-44" aria-hidden="true" tabindex="-1"></a><span class="fu">### By Stratum</span></span>
+<span id="cb42-45"><a href="#cb42-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-46"><a href="#cb42-46" aria-hidden="true" tabindex="-1"></a>Add a <span class="in">`stratum`</span> argument to partition frequencies by population:</span>
+<span id="cb42-47"><a href="#cb42-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-50"><a href="#cb42-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-51"><a href="#cb42-51" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-52"><a href="#cb42-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-53"><a href="#cb42-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-54"><a href="#cb42-54" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="sc">|&gt;</span></span>
+<span id="cb42-55"><a href="#cb42-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>( <span class="dv">12</span> )</span>
+<span id="cb42-56"><a href="#cb42-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-57"><a href="#cb42-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-58"><a href="#cb42-58" aria-hidden="true" tabindex="-1"></a>Because the result is a tidy data frame, dplyr summaries follow directly, for</span>
+<span id="cb42-59"><a href="#cb42-59" aria-hidden="true" tabindex="-1"></a>example the most common allele at each locus in each species:</span>
+<span id="cb42-60"><a href="#cb42-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-63"><a href="#cb42-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-64"><a href="#cb42-64" aria-hidden="true" tabindex="-1"></a>freqs_pop <span class="sc">|&gt;</span></span>
+<span id="cb42-65"><a href="#cb42-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>( Stratum, Locus ) <span class="sc">|&gt;</span></span>
+<span id="cb42-66"><a href="#cb42-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>( Frequency, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb42-67"><a href="#cb42-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">%in%</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb42-68"><a href="#cb42-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-69"><a href="#cb42-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-70"><a href="#cb42-70" aria-hidden="true" tabindex="-1"></a><span class="fu">### Selecting Specific Loci</span></span>
+<span id="cb42-71"><a href="#cb42-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-74"><a href="#cb42-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-75"><a href="#cb42-75" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-76"><a href="#cb42-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb42-77"><a href="#cb42-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-78"><a href="#cb42-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-79"><a href="#cb42-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Frequency Matrix</span></span>
+<span id="cb42-80"><a href="#cb42-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-81"><a href="#cb42-81" aria-hidden="true" tabindex="-1"></a>The <span class="in">`frequency_matrix()`</span> function produces a wide-format matrix of allele frequencies:</span>
+<span id="cb42-82"><a href="#cb42-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-85"><a href="#cb42-85" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-86"><a href="#cb42-86" aria-hidden="true" tabindex="-1"></a>fm <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-87"><a href="#cb42-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequency_matrix</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-88"><a href="#cb42-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-89"><a href="#cb42-89" aria-hidden="true" tabindex="-1"></a>fm[, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>]</span>
+<span id="cb42-90"><a href="#cb42-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-91"><a href="#cb42-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-92"><a href="#cb42-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Genotype Counts and Frequencies</span></span>
+<span id="cb42-93"><a href="#cb42-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-94"><a href="#cb42-94" aria-hidden="true" tabindex="-1"></a><span class="fu">### Genotype Counts per Stratum</span></span>
+<span id="cb42-95"><a href="#cb42-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-96"><a href="#cb42-96" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genotype_counts()`</span> function summarizes non-missing genotype counts per locus, optionally by stratum:</span>
+<span id="cb42-97"><a href="#cb42-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-100"><a href="#cb42-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-101"><a href="#cb42-101" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-102"><a href="#cb42-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_counts</span>()</span>
+<span id="cb42-103"><a href="#cb42-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-104"><a href="#cb42-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-107"><a href="#cb42-107" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-108"><a href="#cb42-108" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-109"><a href="#cb42-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_counts</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-110"><a href="#cb42-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-111"><a href="#cb42-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-112"><a href="#cb42-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Genotype Frequencies</span></span>
+<span id="cb42-113"><a href="#cb42-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-114"><a href="#cb42-114" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genotype_frequencies()`</span> function returns observed and expected genotype counts for a locus vector:</span>
+<span id="cb42-115"><a href="#cb42-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-118"><a href="#cb42-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-119"><a href="#cb42-119" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-120"><a href="#cb42-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
+<span id="cb42-121"><a href="#cb42-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genotype_frequencies</span>()</span>
+<span id="cb42-122"><a href="#cb42-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-123"><a href="#cb42-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-124"><a href="#cb42-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hardy-Weinberg Equilibrium</span></span>
+<span id="cb42-125"><a href="#cb42-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-126"><a href="#cb42-126" aria-hidden="true" tabindex="-1"></a>The <span class="in">`hwe.test()`</span> function tests for HWE with one of two methods, chosen by <span class="in">`method =`</span>:</span>
+<span id="cb42-127"><a href="#cb42-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-128"><a href="#cb42-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`"chisq"`</span> (default): a chi-square goodness-of-fit test.  When any expected genotype count is below five, a continuity correction of 0.5 is applied and the method says so.</span>
+<span id="cb42-129"><a href="#cb42-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`"exact"`</span>: an exact test conditional on the observed allele counts.  For two alleles the p-value is exact (Wigginton et al. 2005); for three or more it is estimated from <span class="in">`B`</span> random permutations of the alleles (Guo &amp; Thompson 1992), so call <span class="in">`set.seed()`</span> first for reproducible results.</span>
+<span id="cb42-130"><a href="#cb42-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-131"><a href="#cb42-131" aria-hidden="true" tabindex="-1"></a>A single locus gives a standard test, printed like <span class="in">`chisq.test()`</span>:</span>
+<span id="cb42-132"><a href="#cb42-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-135"><a href="#cb42-135" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-136"><a href="#cb42-136" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-137"><a href="#cb42-137" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Species <span class="sc">==</span> <span class="st">"Mainland"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb42-138"><a href="#cb42-138" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( LTRS ) <span class="sc">|&gt;</span></span>
+<span id="cb42-139"><a href="#cb42-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>()</span>
+<span id="cb42-140"><a href="#cb42-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-141"><a href="#cb42-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-142"><a href="#cb42-142" aria-hidden="true" tabindex="-1"></a>Several loci, or a <span class="in">`stratum`</span>, give a table with one row per test: the chi-square statistic, degrees of freedom, p-value and method.  Significant p-values indicate departures from HWE expectations.</span>
+<span id="cb42-143"><a href="#cb42-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-146"><a href="#cb42-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-147"><a href="#cb42-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb42-148"><a href="#cb42-148" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-149"><a href="#cb42-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb42-150"><a href="#cb42-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-151"><a href="#cb42-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-152"><a href="#cb42-152" aria-hidden="true" tabindex="-1"></a><span class="fu">### Chi-square or exact?</span></span>
+<span id="cb42-153"><a href="#cb42-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-154"><a href="#cb42-154" aria-hidden="true" tabindex="-1"></a>The chi-square test is an approximation that holds only when every expected genotype count is reasonably large (the usual rule is five or more).  Rare alleles create genotypes with tiny expected counts, and these are where the approximation breaks down.  Consider a locus in equilibrium with one copy of a rare allele <span class="in">`C`</span>:</span>
+<span id="cb42-155"><a href="#cb42-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-158"><a href="#cb42-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-159"><a href="#cb42-159" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="fu">rep</span>( <span class="st">"A:A"</span>, <span class="dv">81</span> ), <span class="fu">rep</span>( <span class="st">"A:B"</span>, <span class="dv">18</span> ),</span>
+<span id="cb42-160"><a href="#cb42-160" aria-hidden="true" tabindex="-1"></a>               <span class="st">"B:B"</span>, <span class="st">"A:C"</span> ),</span>
+<span id="cb42-161"><a href="#cb42-161" aria-hidden="true" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">"separated"</span> )</span>
+<span id="cb42-162"><a href="#cb42-162" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( x, <span class="at">suppress_warnings =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb42-163"><a href="#cb42-163" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-164"><a href="#cb42-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-165"><a href="#cb42-165" aria-hidden="true" tabindex="-1"></a>The <span class="in">`C:C`</span> homozygote is expected 0.0025 times.  A chi-square cell divides by that expectation, so any discrepancy there (or the 0.5 continuity correction itself, if it is not capped at zero) can dominate the statistic and give a near-zero p-value for a locus that is in equilibrium.</span>
+<span id="cb42-166"><a href="#cb42-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-167"><a href="#cb42-167" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb42-168"><a href="#cb42-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fixed on 30 November 2026</span></span>
+<span id="cb42-169"><a href="#cb42-169" aria-hidden="true" tabindex="-1"></a>In versions up to and including the <span class="in">`v1.16.0`</span> release archived on Zenodo, the continuity correction was not capped: a genotype that was expected 0.0025 times and observed zero times contributed $(0.0025 - 0.5)^2 / 0.0025 \approx 99$ to $\chi^2$ by itself.  Loci carrying rare alleles could therefore be reported as strongly out of HWE when they were not.  The correction now shrinks each deviation toward zero but never past it.  If you tested loci with rare alleles in an earlier version, re-run those tests.</span>
+<span id="cb42-170"><a href="#cb42-170" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb42-171"><a href="#cb42-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-172"><a href="#cb42-172" aria-hidden="true" tabindex="-1"></a>With the corrected chi-square test, this locus is consistent with HWE, but <span class="in">`hwe.test()`</span> still warns that the approximation is unreliable and names the code to run instead:</span>
+<span id="cb42-173"><a href="#cb42-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-176"><a href="#cb42-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-177"><a href="#cb42-177" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( x )</span>
+<span id="cb42-178"><a href="#cb42-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-179"><a href="#cb42-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-180"><a href="#cb42-180" aria-hidden="true" tabindex="-1"></a>The exact test is valid at any sample size and for any allele frequencies:</span>
+<span id="cb42-181"><a href="#cb42-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-184"><a href="#cb42-184" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-185"><a href="#cb42-185" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb42-186"><a href="#cb42-186" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( x, <span class="at">method =</span> <span class="st">"exact"</span>, <span class="at">B =</span> <span class="dv">2000</span> )</span>
+<span id="cb42-187"><a href="#cb42-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-188"><a href="#cb42-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-189"><a href="#cb42-189" aria-hidden="true" tabindex="-1"></a>As a rule of thumb:</span>
+<span id="cb42-190"><a href="#cb42-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-191"><a href="#cb42-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If <span class="in">`hwe.test()`</span> warns about expected counts below 5 (common with microsatellites, rare alleles or small strata), use <span class="in">`method = "exact"`</span>.</span>
+<span id="cb42-192"><a href="#cb42-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use the chi-square test for large samples of common alleles, where it agrees with the exact test and is faster.</span>
+<span id="cb42-193"><a href="#cb42-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>With many alleles, increase <span class="in">`B`</span> until the p-values you care about are stable; the smallest p-value that <span class="in">`B`</span> permutations can report is about $1 / B$.</span>
+<span id="cb42-194"><a href="#cb42-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-195"><a href="#cb42-195" aria-hidden="true" tabindex="-1"></a>The same tests on the beetle data, all with the exact test:</span>
+<span id="cb42-196"><a href="#cb42-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-199"><a href="#cb42-199" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-200"><a href="#cb42-200" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb42-201"><a href="#cb42-201" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb42-202"><a href="#cb42-202" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-203"><a href="#cb42-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hwe.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb42-204"><a href="#cb42-204" aria-hidden="true" tabindex="-1"></a>            <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ),</span>
+<span id="cb42-205"><a href="#cb42-205" aria-hidden="true" tabindex="-1"></a>            <span class="at">method =</span> <span class="st">"exact"</span> )</span>
+<span id="cb42-206"><a href="#cb42-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-207"><a href="#cb42-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-208"><a href="#cb42-208" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpreting Results</span></span>
+<span id="cb42-209"><a href="#cb42-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-210"><a href="#cb42-210" aria-hidden="true" tabindex="-1"></a>Departures from HWE can arise from:</span>
+<span id="cb42-211"><a href="#cb42-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-212"><a href="#cb42-212" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Non-random mating (inbreeding, assortative mating)</span>
+<span id="cb42-213"><a href="#cb42-213" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Population substructure (Wahlund effect)</span>
+<span id="cb42-214"><a href="#cb42-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Selection at or near the marker locus</span>
+<span id="cb42-215"><a href="#cb42-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Small population size (genetic drift)</span>
+<span id="cb42-216"><a href="#cb42-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-217"><a href="#cb42-217" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rarefaction</span></span>
+<span id="cb42-218"><a href="#cb42-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-219"><a href="#cb42-219" aria-hidden="true" tabindex="-1"></a>Diversity statistics such as allelic richness grow with sample size, so strata sampled unequally cannot be compared directly.  <span class="in">`rarefaction.test()`</span> rarefies each locus to the smallest number of genotyped individuals in any stratum: every larger stratum is resampled <span class="in">`nperm`</span> times without replacement at that size, and the table gives the observed value, the mean across resamples (<span class="in">`estimate`</span>) and a percentile interval (<span class="in">`conf.low`</span>, <span class="in">`conf.high`</span>) for each stratum, locus and mode.  With several loci, a <span class="in">`Multilocus`</span> row per stratum combines each resample across loci.  It is <span class="in">`NA`</span> for a stratum missing any of the loci, so strata are compared over the same loci; <span class="in">`na.rm = TRUE`</span> combines the loci that are available instead.</span>
+<span id="cb42-220"><a href="#cb42-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-223"><a href="#cb42-223" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-224"><a href="#cb42-224" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb42-225"><a href="#cb42-225" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
+<span id="cb42-226"><a href="#cb42-226" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-227"><a href="#cb42-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rarefaction.test</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb42-228"><a href="#cb42-228" aria-hidden="true" tabindex="-1"></a>                    <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
+<span id="cb42-229"><a href="#cb42-229" aria-hidden="true" tabindex="-1"></a>                    <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb42-230"><a href="#cb42-230" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
+<span id="cb42-231"><a href="#cb42-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Locus <span class="sc">==</span> <span class="st">"Multilocus"</span> )</span>
+<span id="cb42-232"><a href="#cb42-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-233"><a href="#cb42-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-236"><a href="#cb42-236" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-237"><a href="#cb42-237" aria-hidden="true" tabindex="-1"></a>rare <span class="sc">|&gt;</span></span>
+<span id="cb42-238"><a href="#cb42-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Mode <span class="sc">==</span> <span class="st">"A"</span>, Locus <span class="sc">!=</span> <span class="st">"Multilocus"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb42-239"><a href="#cb42-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>( Locus, estimate, <span class="at">colour =</span> Stratum ) ) <span class="sc">+</span></span>
+<span id="cb42-240"><a href="#cb42-240" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>( <span class="fu">aes</span>( <span class="at">ymin =</span> conf.low, <span class="at">ymax =</span> conf.high ),</span>
+<span id="cb42-241"><a href="#cb42-241" aria-hidden="true" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_dodge</span>( <span class="at">width =</span> <span class="fl">0.5</span> ) ) <span class="sc">+</span></span>
+<span id="cb42-242"><a href="#cb42-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="at">y =</span> <span class="st">"Rarefied allelic richness"</span> ) <span class="sc">+</span></span>
+<span id="cb42-243"><a href="#cb42-243" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb42-244"><a href="#cb42-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-245"><a href="#cb42-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-246"><a href="#cb42-246" aria-hidden="true" tabindex="-1"></a>Set <span class="in">`size =`</span> to rarefy to a fixed number of individuals instead; strata with fewer genotypes at a locus are <span class="in">`NA`</span>.  The resampled values for each row are kept in the list-column <span class="in">`values`</span>, which printing hides.</span>
+<span id="cb42-247"><a href="#cb42-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-248"><a href="#cb42-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## Optimal Sampling</span></span>
+<span id="cb42-249"><a href="#cb42-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-250"><a href="#cb42-250" aria-hidden="true" tabindex="-1"></a>The <span class="in">`optimal_sampling()`</span> function asks how a fixed number of individuals, <span class="in">`N`</span>, is best divided among strata.  Given an expected level of differentiation <span class="in">`phi`</span>, it returns the variance of the estimate of $\Phi$ for every way of splitting <span class="in">`N`</span> into strata × individuals per stratum (Falconer); the smallest variance is the most efficient design.  For the 363 beetles and $\Phi \approx 0.45$:</span>
+<span id="cb42-251"><a href="#cb42-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-254"><a href="#cb42-254" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-255"><a href="#cb42-255" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> <span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
+<span id="cb42-256"><a href="#cb42-256" aria-hidden="true" tabindex="-1"></a>design</span>
+<span id="cb42-257"><a href="#cb42-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-258"><a href="#cb42-258" aria-hidden="true" tabindex="-1"></a>design <span class="sc">|&gt;</span></span>
+<span id="cb42-259"><a href="#cb42-259" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>( var_phi )</span>
+<span id="cb42-260"><a href="#cb42-260" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb42-261"><a href="#cb42-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-262"><a href="#cb42-262" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
+<span id="cb42-263"><a href="#cb42-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-266"><a href="#cb42-266" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb42-267"><a href="#cb42-267" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb42-268"><a href="#cb42-268" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
+<span id="cb42-269"><a href="#cb42-269" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-270"><a href="#cb42-270" aria-hidden="true" tabindex="-1"></a><span class="fu">frequencies</span>( arapat, <span class="at">loci =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb42-271"><a href="#cb42-271" aria-hidden="true" tabindex="-1"></a><span class="fu">frequency_matrix</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-272"><a href="#cb42-272" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_counts</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb42-273"><a href="#cb42-273" aria-hidden="true" tabindex="-1"></a><span class="fu">genotype_frequencies</span>( arapat<span class="sc">$</span>LTRS )</span>
+<span id="cb42-274"><a href="#cb42-274" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ] )</span>
+<span id="cb42-275"><a href="#cb42-275" aria-hidden="true" tabindex="-1"></a><span class="fu">hwe.test</span>( arapat[arapat<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Mainland"</span>, ],</span>
+<span id="cb42-276"><a href="#cb42-276" aria-hidden="true" tabindex="-1"></a>          <span class="at">method =</span> <span class="st">"exact"</span> )</span>
+<span id="cb42-277"><a href="#cb42-277" aria-hidden="true" tabindex="-1"></a>rare <span class="ot">&lt;-</span> <span class="fu">rarefaction.test</span>( arapat,</span>
+<span id="cb42-278"><a href="#cb42-278" aria-hidden="true" tabindex="-1"></a>                          <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb42-279"><a href="#cb42-279" aria-hidden="true" tabindex="-1"></a>                          <span class="at">mode =</span> <span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"Ae"</span> ),</span>
+<span id="cb42-280"><a href="#cb42-280" aria-hidden="true" tabindex="-1"></a>                          <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb42-281"><a href="#cb42-281" aria-hidden="true" tabindex="-1"></a>rare[rare<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>, ]</span>
+<span id="cb42-282"><a href="#cb42-282" aria-hidden="true" tabindex="-1"></a><span class="fu">optimal_sampling</span>( <span class="dv">363</span>, <span class="at">phi =</span> <span class="fl">0.45</span> )</span>
+<span id="cb42-283"><a href="#cb42-283" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
