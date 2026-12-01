@@ -7,6 +7,7 @@ test_that("permute_popgraph input validation and edge bootstrapping", {
   groups <- arapat$Population
 
   # Fast run with nboot = 5
+  set.seed(1)
   suppressMessages(
     boot_g <- permute_popgraph(mv, groups, nboot = 5)
   )
@@ -22,4 +23,15 @@ test_that( "permute_popgraph() accepts character groups and reports progress", {
                                          nboot = 50 ),
                   "\\[50/50\\]" )
   expect_s3_class( A, "popgraph" )
+})
+
+
+test_that( "permute_popgraph() muffles per-replicate rank warnings and tallies them", {
+  data(arapat)
+  mv <- to_mv(arapat)
+  set.seed( 7 )
+  expect_no_warning(
+    expect_message( permute_popgraph( mv, arapat$Population, nboot = 10 ),
+                    "rank-reduction adjustment" )
+  )
 })

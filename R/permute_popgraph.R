@@ -41,10 +41,26 @@ permute_popgraph <- function( data, groups, nboot = 999, ... ){
   # construction, for any input order.
   strata_idx <- split(seq_along(groups), groups)
 
+  # Resampling with replacement duplicates individuals, which in small strata
+  # can make the within-group covariance rank-deficient. popgraph() handles
+  # this by dropping the degenerate dimensions and warning; that is expected
+  # bootstrap behavior, so muffle those per-replicate warnings and report a
+  # single tally instead of up to nboot identical warnings.
+  n_reduced <- 0L
+  rank_warning <- function(w) {
+    msg <- conditionMessage(w)
+    if( grepl("collinear", msg, fixed = TRUE) ||
+        grepl("constancy within groups", msg, fixed = TRUE) ) {
+      n_reduced <<- n_reduced + 1L
+      invokeRestart("muffleWarning")
+    }
+  }
+
   for( rep in 1:nboot){
     idx <- unlist(lapply(strata_idx, function(ii) sample(ii, length(ii), replace = TRUE)),
                   use.names = FALSE)
-    graph <- popgraph(data[idx, , drop = FALSE], groups[idx])
+    graph <- withCallingHandlers( popgraph(data[idx, , drop = FALSE], groups[idx]),
+                                  warning = rank_warning )
     B <- to_matrix(graph,mode = "adjacency")
     B[ B!=0 ] <- 1
     A <- A+B
@@ -52,6 +68,9 @@ permute_popgraph <- function( data, groups, nboot = 999, ... ){
     if( !(rep %% 50))
       message(" [", rep, "/", nboot, "]")
   }
+  if( n_reduced > 0 )
+    message( n_reduced, " rank-reduction adjustment(s) made across bootstrap ",
+             "replicates (duplicated individuals in small strata).")
   A <- A/nboot
   orig <- popgraph( data, groups )
   origA <- to_matrix(orig,mode = "adjacency")
