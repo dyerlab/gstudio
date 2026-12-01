@@ -20,3 +20,9 @@ test_that("testing", {
 }
 )
 
+
+
+test_that( "alleles() default method returns names", {
+  expect_equal( alleles( c( a = 1, b = 2 ) ), c( "a", "b" ) )
+  expect_null( alleles( 1:3 ) )
+})

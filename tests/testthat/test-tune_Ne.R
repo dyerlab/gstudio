@@ -36,3 +36,33 @@ test_that("tune_Ne checks its arguments", {
   expect_error(tune_Ne(z$d, axis = -z$lat, grid = c(1, 0)), "grid")
   expect_error(tune_Ne(z$d, axis = c(a = 1)), "axis")
 })
+
+
+test_that( "tune_Ne() validates ngen, bounds and the design", {
+  z <- mk_null_data()
+  ax <- -z$lat
+  expect_error( tune_Ne( z$d, axis = ax, ngen = NA ), "ngen" )
+  expect_error( tune_Ne( z$d, axis = ax, bounds = c( 10, 5 ) ), "bounds" )
+  expect_error( tune_Ne( as.list( z$d ), axis = ax ), "data.frame" )
+  expect_error( tune_Ne( z$d, stratum = "Bogus", axis = ax ), "stratum" )
+  expect_error( tune_Ne( z$d[, c( "Population", "Latitude" )], axis = ax ),
+                "no locus" )
+  d3 <- droplevels( z$d[z$d$Population %in% names( ax )[1:3], ] )
+  expect_error( tune_Ne( d3, axis = ax ), "four strata" )
+})
+
+
+test_that( "tune_Ne() verbose output and site-profile printing", {
+  z <- mk_null_data()
+  set.seed( 18 )
+  expect_message( ne <- tune_Ne( z$d, axis = -z$lat, ngen = 20,
+                                 replicates = 2, pilot = 1, grid = 0,
+                                 verbose = TRUE ),
+                  "b = -?0" )
+  set.seed( 19 )
+  expect_message( ns <- tune_Ne( z$d, axis = -z$lat, profile = "site",
+                                 ngen = 20, replicates = 2, pilot = 1,
+                                 iterations = 1, verbose = TRUE ),
+                  "iteration 1" )
+  expect_output( print( ns ), "iteration 1 of 1" )
+})

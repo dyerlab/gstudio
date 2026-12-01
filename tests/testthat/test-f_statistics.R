@@ -32,3 +32,7 @@ test_that("Inbreeding",{
   expect_equal(f_strat$Fis[f_strat$Stratum == "B"], -1)
   expect_equal(f_strat$Fis[f_strat$Stratum == "A"], 1)
 })
+
+test_that( "Fis() rejects unknown types", {
+  expect_error( Fis( 1:3 ), "does not know" )
+})

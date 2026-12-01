@@ -24,3 +24,7 @@ test_that("checking",{
   expect_that( coords$Latitude, is_equivalent_to(c(0,0.75)))
 
 })
+
+test_that( "strata_coordinates() needs a data.frame", {
+  expect_error( strata_coordinates( 1:3 ), "data frame" )
+})

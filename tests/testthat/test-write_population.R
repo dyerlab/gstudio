@@ -51,3 +51,8 @@ test_that("write_population writes valid files across modes", {
   expect_true(file.info(tmp_dfd)$size > 0)
 })
 
+
+
+test_that( "write_population() needs a data.frame", {
+  expect_error( write_population( 1:3, tempfile() ), "data frames" )
+})

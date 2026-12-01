@@ -46,3 +46,11 @@ test_that("individual",{
   )
   expect_equal( dist_bray(df_mono)["P1", "P2"], 0 )
 })
+
+test_that( "dist_bray() on a locus vector and on several loci", {
+  df <- small_pops()
+  D <- dist_bray( df$L1 )
+  expect_equal( dim( D ), c( 12, 12 ) )
+  expect_error( dist_bray( data.frame( Population = 1 ) ), "type 'locus'" )
+  expect_message( dist_bray( df ), "additive" )
+})

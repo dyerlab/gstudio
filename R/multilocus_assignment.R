@@ -75,6 +75,8 @@ multilocus_assignment <- function( individual, frequencies, F=0, verbose=FALSE )
           
         }
         else {
+          # a missing genotype carries no information about this stratum
+          f <- 1
           has_missing <- TRUE
         }
         

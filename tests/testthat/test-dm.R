@@ -39,3 +39,8 @@ test_that("checking",{
   expect_that( r, equals( 4/8))
   
 })
+
+test_that( "Dm() checks its input", {
+  expect_error( Dm( 1:3 ), "data.frame" )
+  expect_error( Dm( data.frame( x = 1 ) ), "single locus" )
+})

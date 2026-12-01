@@ -30,3 +30,8 @@ test_that("expected heterozygosity",{
   res_df_small <- He(df, small.N = TRUE)
   expect_true(all(res_df_small$He > res_df$He))
 })
+
+test_that( "He() checks its input", {
+  expect_error( He( data.frame( x = 1 ) ), "no loci" )
+  expect_error( He( 1:3 ), "only available" )
+})

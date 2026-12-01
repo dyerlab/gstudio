@@ -112,3 +112,25 @@ test_that("na.rm controls how Multilocus treats loci missing in a stratum", {
   # strata with every locus present are unchanged
   expect_equal(rn$estimate[rn$Stratum == "101"], r$estimate[r$Stratum == "101"])
 })
+
+
+test_that( "rarefaction.test() checks its arguments", {
+  df <- small_pops()
+  expect_error( rarefaction.test( df, nperm = 0 ), "nperm" )
+  expect_error( rarefaction.test( df, size = c( 1, 2 ) ), "size" )
+  expect_error( rarefaction.test( data.frame( Population = 1 ) ),
+                "at least one locus" )
+  expect_error( rarefaction.test( df, loci = "Bogus" ), "not present" )
+})
+
+
+test_that( "rarefaction.test( na.rm = TRUE ) gives NA when no locus is usable", {
+  df <- small_pops()
+  df$L1[df$Population == "P2"] <- locus()
+  df$L2[df$Population == "P2"] <- locus()
+  set.seed( 24 )
+  r <- suppressWarnings( rarefaction.test( df, mode = "Ae", nperm = 5,
+                                           size = 3, na.rm = TRUE ) )
+  row <- r[r$Stratum == "P2" & r$Locus == "Multilocus", ]
+  expect_true( all( is.na( row$Ae ) ) )
+})

@@ -21,3 +21,9 @@ test_that("individual",{
                
                
 })
+
+test_that( "dist_euclidean() checks input and reports additivity", {
+  df <- small_pops()
+  expect_error( dist_euclidean( df, stratum = "Bogus" ), "stratum" )
+  expect_message( dist_euclidean( df ), "additive" )
+})

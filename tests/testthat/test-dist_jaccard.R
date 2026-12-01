@@ -37,3 +37,9 @@ test_that("individual",{
   )
   expect_equal( dist_jaccard(df_disj)["P1", "P2"], 1 )
 })
+
+test_that( "dist_jaccard() checks input and reports additivity", {
+  df <- small_pops()
+  expect_error( dist_jaccard( df, stratum = "Bogus" ), "stratum" )
+  expect_message( dist_jaccard( df ), "additive" )
+})

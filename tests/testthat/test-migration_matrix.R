@@ -66,3 +66,44 @@ test_that("named populations carry through", {
   expect_equal(rownames(mat), c("Alpha", "Beta", "Gamma"))
   expect_equal(colnames(mat), c("Alpha", "Beta", "Gamma"))
 })
+
+
+test_that( "migration_matrix() validates arguments for every model", {
+  expect_error( migration_matrix( 1 ), "at least 2" )
+  expect_error( migration_matrix( 3, m = 2 ), "\\[0,1\\]" )
+  expect_error( migration_matrix( 3, model = "stepping_stone_1d_asym" ),
+                "m_fwd" )
+  expect_error( migration_matrix( 3, model = "stepping_stone_1d_asym",
+                                  m_fwd = 0.7, m_rev = 0.7 ),
+                "at most 1" )
+  expect_error( migration_matrix( 4, model = "stepping_stone_2d" ),
+                "nr and nc" )
+  expect_error( migration_matrix( 4, model = "stepping_stone_2d",
+                                  nr = 3, nc = 3 ),
+                "must equal" )
+  expect_error( migration_matrix( 3, model = "distance" ), "coords" )
+  expect_error( migration_matrix( 3, model = "distance",
+                                  coords = matrix( 1:4, 2 ) ),
+                "same number of rows" )
+  expect_error( migration_matrix( 3, model = "custom" ), "custom_matrix" )
+  expect_error( migration_matrix( 3, model = "custom",
+                                  custom_matrix = diag( 2 ) ),
+                "dimensions" )
+})
+
+
+test_that( "custom migration matrices are row-normalised", {
+  cm <- matrix( c( 2, 1, 1, 1, 2, 1, 1, 1, 2 ), 3 )
+  M <- migration_matrix( c( "A", "B", "C" ), model = "custom",
+                         custom_matrix = cm )
+  expect_equal( unname( rowSums( M ) ), rep( 1, 3 ) )
+  expect_equal( M[1, 1], 0.5 )
+  expect_equal( rownames( M ), c( "A", "B", "C" ) )
+})
+
+
+test_that( "migration_event() validates the matrix", {
+  expect_error( migration_event( 1:4 ), "must be a matrix" )
+  expect_error( migration_event( matrix( 0.5, 2, 3 ) ), "square" )
+  expect_error( migration_event( matrix( 0.2, 2, 2 ) ), "sum to 1" )
+})

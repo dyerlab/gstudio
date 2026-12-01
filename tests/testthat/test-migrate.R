@@ -106,3 +106,13 @@ test_that("simulate_pop with 2D stepping stone maintains constant population siz
   for (p in pnames)
     expect_equal(sum(result$Population == p), 20, label = paste("pop", p, "size"))
 })
+
+
+test_that( "migrate() checks its input", {
+  df <- small_pops()
+  expect_error( migrate( df$L1 ), "data.frame" )
+  expect_error( migrate( df, stratum = "Bogus" ), "stratum" )
+  M <- matrix( 2, 3, 3, dimnames = list( c( "P1", "P2", "P3" ),
+                                         c( "P1", "P2", "P3" ) ) )
+  expect_error( migrate( df, m = M ), "as a rate" )
+})

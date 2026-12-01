@@ -32,3 +32,24 @@ test_that( "testing",{
 
   
 })
+
+
+test_that( "minus_mom( Check = TRUE ) flags problem offspring", {
+  df <- data.frame(
+    ID = c( "M1", "M1", "M1", "M1", "M1" ),
+    OffID = c( "0", "1", "2", "3", "4" ),
+    TPI = c( locus( c( "A", "A" ) ),
+             locus( c( "A", "B" ) ),
+             locus( c( "C", "C" ) ),
+             locus( c( "C", "D" ) ),
+             locus( "A" ) )
+  )
+  expect_message( chk <- minus_mom( df, Check = TRUE ), "Unable to subtract" )
+  expect_false( "Individual_OK" %in% names( chk ) )
+  expect_equal( chk$OffID, c( "2", "3", "4" ) )
+  expect_match( chk$Cause[1], "Unreduced Homozygote" )
+  expect_match( chk$Cause[2], "Bad Match" )
+  expect_match( chk$Cause[3], "Unequal Ploidy" )
+
+  expect_error( minus_mom( data.frame( ID = 1, OffID = 0 ) ), "some loci" )
+})

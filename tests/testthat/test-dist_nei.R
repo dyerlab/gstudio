@@ -29,3 +29,8 @@ test_that("test",{
   
 
 })
+
+test_that( "dist_nei() checks its input", {
+  expect_error( dist_nei( 1:3 ), "data.frame" )
+  expect_error( dist_nei( small_pops(), stratum = "Bogus" ), "stratum column" )
+})

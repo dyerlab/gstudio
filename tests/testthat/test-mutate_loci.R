@@ -101,3 +101,21 @@ test_that("Missing genotypes are skipped", {
   result <- mutate_loci(pop, mm)
   expect_true(is.na(result$Loc1[2]))
 })
+
+
+test_that( "mutate_loci() rejects bare lists and skips non-numeric alleles", {
+  df <- data.frame( L = locus( c( "A:B", "B:B" ), type = "separated" ) )
+  expect_error( mutate_loci( df, list( rate = 0.5 ) ), "mutation_model" )
+
+  set.seed( 8 )
+  expect_warning( r <- mutate_loci( df, mutation_model( 1, "smm" ) ),
+                  "SMM model requires numeric" )
+  expect_equal( r, df )
+  expect_warning( r <- mutate_loci( df, mutation_model( 1, "kam", k = 3 ) ),
+                  "KAM model requires numeric" )
+  expect_equal( r, df )
+
+  bogus <- structure( list( rate = 1, model = "bogus", k = NULL ),
+                      class = "mutation_model" )
+  expect_equal( mutate_loci( df, bogus ), df )
+})

@@ -23,3 +23,11 @@ test_that("testing",{
   expect_true( all(ret$Observed == c(2,4,4,1,0,0)))
   expect_true( (sum(ret[,2]) - sum(ret[,3])) < 1e-10)
 })
+
+test_that( "genotype_frequencies() on a data.frame stacks loci", {
+  df <- small_pops()
+  gf <- genotype_frequencies( df, suppress_warnings = TRUE )
+  expect_equal( sort( unique( gf$Locus ) ), c( "L1", "L2" ) )
+  expect_equal( sum( gf$Observed[gf$Locus == "L1"] ), 12 )
+  expect_equal( sum( gf$Expected[gf$Locus == "L2"] ), 12 )
+})

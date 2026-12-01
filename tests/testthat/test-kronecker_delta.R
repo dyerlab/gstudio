@@ -16,3 +16,9 @@ test_that("checking",{
   expect_that( k, is_equivalent_to( c(0,0,0,1,1,1)))
 }
 )
+
+test_that( "kronecker_delta() rejects vectors", {
+  loci <- c( locus( c( "A", "B" ) ), locus( c( "A", "A" ) ) )
+  expect_error( kronecker_delta( loci, loci[1] ), "pair-wise" )
+  expect_error( kronecker_delta( "A:B", loci[1] ), "two locus objects" )
+})

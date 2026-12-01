@@ -61,3 +61,23 @@ test_that("strata",{
 #   
 # })
 # 
+
+
+test_that( "dist_amova() checks input and combines loci", {
+  df <- small_pops()
+  expect_error( dist_amova( 1:3 ), "requires a locus" )
+  D1 <- dist_amova( df$L1 )
+  D2 <- dist_amova( df$L2 )
+  D <- dist_amova( df[, c( "L1", "L2" )] )
+  expect_equal( D, D1 + D2, ignore_attr = TRUE )
+})
+
+
+test_that( "dist_amova() 2gener approximation", {
+  loci <- c( locus( c( "A", "B" ) ), locus( "A" ), locus( c( "B", "B" ) ) )
+  expect_warning( D <- dist_amova( loci ), "2Gener" )
+  expect_equal( dim( D ), c( 3, 3 ) )
+  ABC <- locus( c( "A", "B", "C" ) )
+  tri <- c( ABC, ABC, locus( "A" ) )
+  expect_error( suppressWarnings( dist_amova( tri ) ), "diploid" )
+})

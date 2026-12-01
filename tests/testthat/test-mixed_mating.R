@@ -61,3 +61,18 @@ test_that( "with s = 0 every adult is a mother once", {
   expect_equal( as.vector( table( o$Mom ) ), rep( 2L, 10 ) )
   expect_equal( names( o ), names( df ) )
 })
+
+
+test_that( "mixed_mating() checks input and resamples Sex", {
+  df <- data.frame( Sex = c( "F", "M", "F", "M" ),
+                    TPI = locus( c( "A:A", "A:B", "B:B", "A:B" ),
+                                 type = "separated" ) )
+  expect_error( mixed_mating( df, s = 2 ), "\\[0,1\\]" )
+  expect_error( mixed_mating( as.matrix( df ) ), "data.frame" )
+  expect_error( mixed_mating( data.frame( x = 1 ) ), "locus object" )
+  expect_error( mixed_mating( df, N = 0 ), "N must be" )
+  set.seed( 7 )
+  o <- mixed_mating( df, N = 3 )
+  expect_equal( nrow( o ), 12 )
+  expect_true( all( o$Sex %in% c( "F", "M" ) ) )
+})

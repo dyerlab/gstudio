@@ -11,7 +11,7 @@
 #' C <- distance_to_covariance(D)
 #' C
 distance_to_covariance <- function( X ) {
-  if( !is(X,"matrix") | (nrow(X) != ncol(X)) | any( X != t(X) ))
+  if( !is(X,"matrix") || (nrow(X) != ncol(X)) || any( X != t(X) ))
     stop("You must pass a square, symmetric distance matrix to this function")
   r <- nrow(X)
   c <- ncol(X)

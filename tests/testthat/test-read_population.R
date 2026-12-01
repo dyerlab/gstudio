@@ -106,3 +106,99 @@ test_that("reading from a URL", {
   expect_error(read_population("file:///no/such/file.csv", type="column", locus.columns=4:7),
                "Could not download")
 })
+
+
+test_that( "read_population() validates paths, types and columns", {
+  path <- system.file( "extdata", "data_2_column.csv", package = "gstudio" )
+  expect_error( read_population( "no/such/file.csv", type = "column",
+                                 locus.columns = 4:7 ),
+                "does not exist" )
+  expect_error( read_population( tempdir(), type = "column",
+                                 locus.columns = 4:7 ),
+                "directory path" )
+  expect_error( read_population( path, type = "bogus",
+                                 locus.columns = 4:7 ),
+                "Unrecognized 'type'" )
+  expect_error( read_population( path, type = "column",
+                                 locus.columns = NULL ),
+                "which columns" )
+})
+
+
+test_that( "read_population() handles one-column files and leading loci", {
+  tmp <- withr::local_tempfile( fileext = ".csv" )
+  writeLines( c( "L1", "A:B", "A:A" ), tmp )
+  expect_warning( d <- read_population( tmp, type = "separated",
+                                        locus.columns = 1 ),
+                  "only 1 column" )
+  expect_equal( names( d ), c( "ID", "L1" ) )
+  expect_equal( as.character( d$L1 ), c( "A:B", "A:A" ) )
+
+  writeLines( c( "Pop,L1", "X,A:B", "Y,A:A" ), tmp )
+  h <- read_population( tmp, type = "haploid", locus.columns = 2 )
+  expect_equal( names( h ), c( "Pop", "L1" ) )
+  expect_equal( h$Pop, c( "X", "Y" ) )
+})
+
+
+test_that( "read_population() reads genepop files with one locus per line", {
+  path <- system.file( "extdata", "genepop.txt", package = "gstudio" )
+  gp <- read_population( path, type = "genepop" )
+  expect_equal( length( column_class( gp, "locus" ) ), 13 )
+  expect_equal( names( gp )[1:3], c( "Population", "ID", "Locus_A" ) )
+  expect_equal( as.character( gp$Locus_A[1] ), "178:182" )
+})
+
+
+test_that( "read_population() genepop error handling", {
+  tmp <- withr::local_tempfile( fileext = ".gen" )
+  writeLines( c( "title", "L1" ), tmp )
+  expect_error( read_population( tmp, type = "genepop" ), "no data" )
+  writeLines( c( "title", "L1, L2", "ind1, 0101 0202" ), tmp )
+  expect_error( read_population( tmp, type = "genepop" ), "'Pop'" )
+
+  writeLines( c( "title", "L1, L2", "Pop", "ind1, 000000 101102",
+                 "ind2, 101101" ), tmp )
+  expect_message( gp <- read_population( tmp, type = "genepop" ),
+                  "right number of loci" )
+  expect_equal( nrow( gp ), 1 )
+  expect_true( is.na( gp$L1[1] ) )
+  expect_equal( as.character( gp$L2[1] ), "101:102" )
+})
+
+
+test_that( "read_population() reads CDPOP files", {
+  tmp <- withr::local_tempfile( fileext = ".csv" )
+  writeLines( c( "ID,L0A0,L0A1,L0A2,L1A0,L1A1",
+                 "a,1,1,0,2,0",
+                 "b,0,2,0,1,1" ), tmp )
+  cd <- read_population( tmp, type = "cdpop" )
+  expect_equal( names( cd ), c( "ID", "Locus-0", "Locus-1" ) )
+  expect_equal( as.character( cd[["Locus-0"]] ), c( "0:1", "1:1" ) )
+  expect_equal( as.character( cd[["Locus-1"]] ), c( "0:0", "0:1" ) )
+})
+
+
+test_that( "read_population() structure error handling", {
+  tmp <- withr::local_tempfile( fileext = ".str" )
+  writeLines( "only one line", tmp )
+  expect_error( read_population( tmp, type = "structure" ), "valid path" )
+  writeLines( c( "a b c", "1 1 2" ), tmp )
+  expect_error( read_population( tmp, type = "structure" ),
+                "more than 1 row" )
+})
+
+
+test_that( "CDPOP loci 1 and 10 are not confused", {
+  tmp <- withr::local_tempfile( fileext = ".csv" )
+  cols <- paste0( "L", rep( 0:10, each = 2 ), "A", 0:1 )
+  row <- rep( c( 2, 0 ), 11 )
+  row[c( 3, 4 )] <- c( 1, 1 )      # L1: alleles 0 and 1
+  row[c( 21, 22 )] <- c( 0, 2 )    # L10: allele 1 twice
+  writeLines( c( paste( c( "ID", cols ), collapse = "," ),
+                 paste( c( "a", row ), collapse = "," ) ), tmp )
+  cd <- read_population( tmp, type = "cdpop" )
+  expect_equal( length( column_class( cd, "locus" ) ), 11 )
+  expect_equal( as.character( cd[["Locus-1"]] ), "0:1" )
+  expect_equal( as.character( cd[["Locus-10"]] ), "1:1" )
+})

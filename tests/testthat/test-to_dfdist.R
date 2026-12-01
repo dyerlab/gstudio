@@ -20,3 +20,11 @@ test_that("to_dfdist input validation and formatting", {
   expect_equal(lines[2], "2") # K = 2 strata
   expect_equal(lines[3], "2") # 2 loci
 })
+
+
+test_that( "to_dfdist() checks input and reports progress", {
+  df <- small_pops()
+  expect_error( to_dfdist( data.frame( Population = 1:2 ) ), "locus objects" )
+  expect_error( to_dfdist( df[df$Population == "P1", ] ), "at least 2" )
+  expect_message( to_dfdist( df, verbose = TRUE ), "L1" )
+})

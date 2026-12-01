@@ -140,3 +140,54 @@ test_that( "Vectorized arithmetic", {
   expect_equal( is.na(off), c(FALSE, TRUE) )
   expect_equal( as.character(off[1]), "A:B" )
 })
+
+
+test_that( "print and summary of locus vectors", {
+  loci <- c( locus( c( "A", "B" ) ), locus(), locus( c( "A", "A" ) ) )
+  out <- capture.output( ret <- print( loci ) )
+  expect_equal( ret, c( "A:B", NA, "A:A" ) )
+  expect_true( length( out ) > 0 )
+
+  s <- summary( loci )
+  expect_equal( unname( s[c( "A:A ", "A:B " )] ), c( 1, 1 ) )
+  expect_equal( sum( s ), 3 )
+})
+
+
+test_that( "AFLP locus construction", {
+  expect_equal( as.character( locus( "1", type = "aflp" ) ), "1" )
+  expect_equal( as.character( locus( "2", type = "aflp" ) ), "" )
+  expect_length( locus( c( "0", "1", "1" ), type = "aflp" ), 3 )
+})
+
+
+test_that( "addition of single loci validates its inputs", {
+  AB <- locus( c( "A", "B" ) )
+  expect_error( AB + locus(), "missing" )
+  expect_error( AB + locus( c( "A", "B", "C", "D" ) ), "ploidy" )
+  expect_error( locus( "A" ) + locus( "B" ), "less than diploid" )
+  expect_error( locus( c( "A", "B", "C" ) ) + locus( c( "A", "B", "C" ) ),
+                "odd ploidy" )
+})
+
+
+test_that( "subtraction of single loci handles bad inputs", {
+  AB <- locus( c( "A", "B" ) )
+  expect_warning( r <- AB - locus(), "missing" )
+  expect_equal( r, AB )
+  expect_warning( r <- AB - locus( c( "A", "B", "C", "D" ) ), "ploidy" )
+  expect_equal( r, AB )
+  expect_error( locus( "A" ) - locus( "B" ), "less than diploid" )
+  expect_error( locus( c( "A", "B", "C" ) ) - locus( c( "A", "B", "C" ) ),
+                "odd ploidy" )
+})
+
+
+test_that( "as.locus() and is.locus()", {
+  loc <- as.locus( list( "A", "B" ) )
+  expect_s3_class( loc, "locus" )
+  expect_equal( loc, locus( c( "A", "B" ) ) )
+  expect_true( is.locus( loc ) )
+  expect_false( is.locus( "A:B" ) )
+  expect_equal( as.locus( c( "B", "A" ) ), locus( c( "A", "B" ) ) )
+})

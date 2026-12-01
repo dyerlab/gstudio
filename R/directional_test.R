@@ -120,14 +120,14 @@ directional_test <- function(graph,
   if (is.null(igraph::E(graph)$weight))
     stop("'graph' must have a numeric 'weight' edge attribute")
 
-  if (is.null(igraph::E(graph)$w_away) || is.null(igraph::E(graph)$w_to))
-    graph <- graph_asymmetries(graph)
-
   nodes <- igraph::V(graph)$name
   if (is.null(nodes)) {
     nodes <- as.character(seq_len(igraph::vcount(graph)))
     igraph::V(graph)$name <- nodes
   }
+
+  if (is.null(igraph::E(graph)$w_away) || is.null(igraph::E(graph)$w_to))
+    graph <- graph_asymmetries(graph)
 
   # Resolve the orientation vector to one value per node, in node order.
   if (!is.null(names(orientation))) {

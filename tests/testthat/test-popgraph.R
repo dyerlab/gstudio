@@ -70,3 +70,14 @@ test_that("the minimum-variance population gets the minimum node size", {
 
   expect_equal(min(igraph::V(g)$size), 5)
 })
+
+
+test_that( "popgraph() checks its input", {
+  expect_error( popgraph(), "matrix" )
+  expect_error( popgraph( data.frame( a = 1 ), groups = 1 ), "to_mv" )
+  expect_error( popgraph( matrix( 1, 2, 2 ) ), "groups" )
+  mv <- cbind( c( 0, 0, 1, 1, 0, 0, 1, 1 ), c( 0, 0, 0, 0, 1, 1, 1, 1 ) )
+  grp <- rep( c( "A", "B", "C", "D" ), each = 2 )
+  expect_error( suppressWarnings( popgraph( mv, grp ) ),
+                "constant within groups" )
+})

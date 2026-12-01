@@ -15,3 +15,8 @@ test_that("individual heterozygosity",{
   expect_that( hi$Hi, is_equivalent_to( c(0.5, 0.25, 1.0 ) ) )
 
 })
+
+test_that( "Hi() checks its input", {
+  expect_error( Hi( locus( c( "A", "B" ) ) ), "data.frame" )
+  expect_error( Hi( data.frame( x = 1 ) ), "no loci" )
+})

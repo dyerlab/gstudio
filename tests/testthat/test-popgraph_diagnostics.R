@@ -67,3 +67,10 @@ test_that("popgraph_diagnostics() reports information content per stratum", {
   expect_true(all(st$alleles >= 1, na.rm = TRUE))
   expect_true(all(st$nHs_min <= st$nHs + 1e-12, na.rm = TRUE))
 })
+
+
+test_that( "popgraph_diagnostics() checks its input", {
+  expect_error( popgraph_diagnostics( 1:3 ), "data.frame" )
+  expect_error( popgraph_diagnostics( small_pops(), stratum = "Bogus" ),
+                "stratum column" )
+})

@@ -82,3 +82,14 @@ test_that("one parent with allele frequencies gives P(off | parent, random mate)
   expect_error( transition_probability( df[1,], df[2,], freqs = freqs ), "Locus" )
   expect_error( transition_probability( df$L1[1], df$L1[2], freqs = f ), "only that locus" )
 })
+
+
+test_that( "transition_probability() input checks", {
+  off <- locus( c( "1", "2" ) )
+  expect_error( transition_probability( off, data.frame( x = 1 ) ),
+                "'locus' or 'data.frame'" )
+  freqs <- data.frame( Allele = c( "1", "2" ), Frequency = c( 0.5, 0.5 ) )
+  expect_error( transition_probability( locus( "1" ), locus( "1" ),
+                                        freqs = freqs ),
+                "only defined for diploid" )
+})

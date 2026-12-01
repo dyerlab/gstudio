@@ -70,3 +70,33 @@ test_that("plot shows the permutation distribution and the observed value", {
   expect_equal( b$data[[2]]$xintercept, fit$PhiST[ nrow( fit ) ] )
   expect_error( plot( genetic_structure( arapat, stratum = "Species", mode = "PhiST" ) ), "nperm > 0" )
 })
+
+
+test_that( "amova print, anova and plot cope with stripped or degenerate objects", {
+  df <- small_pops()
+  set.seed( 23 )
+  fit <- genetic_structure( df, mode = "PhiST", nperm = 9 )
+
+  neg <- fit
+  tab <- attr( neg, "amova" )
+  tab$Sigma2[1] <- -0.1
+  attr( neg, "amova" ) <- tab
+  expect_output( print( neg ), "negative variance component" )
+
+  flat <- fit
+  attr( flat, "permutations" ) <- rep( 0.1, 9 )
+  expect_s3_class( plot( flat ), "ggplot" )
+
+  bare <- fit
+  attr( bare, "amova" ) <- NULL
+  expect_output( print( bare ), "PhiST" )
+  expect_error( anova( bare ), "no longer carries" )
+})
+
+
+test_that( "PhiST checks its input", {
+  df <- small_pops()
+  expect_error( PhiST( df$L1 ), "data.frame" )
+  expect_error( PhiST( df[, "Population", drop = FALSE] ), "type 'locus'" )
+  expect_error( PhiST( df, stratum = "Bogus" ), "stratum" )
+})

@@ -19,3 +19,15 @@ test_that("dist2cov and distance_to_covariance match textbook Gower centering", 
   d_back <- cov2dist(c1)
   expect_equal(d_back, D)
 })
+
+
+test_that( "distance/covariance conversions require square matrices", {
+  m <- matrix( 1:6, 2 )
+  expect_error( dist2cov( m ), "non-symmetric" )
+  expect_error( cov2dist( m ), "non-symmetric" )
+  expect_error( distance_to_covariance( m ), "square, symmetric" )
+  expect_error( lag_matrix( m ), "square, symmetric" )
+  asym <- matrix( c( 0, 1, 2, 0 ), 2 )
+  expect_error( distance_to_covariance( asym ), "square, symmetric" )
+  expect_error( lag_matrix( asym ), "square, symmetric" )
+})

@@ -212,3 +212,25 @@ test_that( "the shared surface fills the hull of each group by default", {
   expect_error( plot( gc, layout = xy, boundary = NA ), "TRUE or FALSE" )
   expect_error( plot( gc, layout = xy, mask = "circle" ), "should be one of" )
 } )
+
+
+test_that( "plot.gravity_congruence() validates alpha and node_fill", {
+  gp <- chain_pair()
+  set.seed( 26 )
+  gc <- gravity_congruence( gp$g1, gp$g2, nperm = 9 )
+  expect_error( plot( gc, alpha = 2 ), "between 0 and 1" )
+  expect_error( plot( gc, node_fill = "notacolour" ), "single colour" )
+})
+
+
+test_that( "gravity_congruence of a graph with no shared sources prints 'none'", {
+  gp <- chain_pair()
+  set.seed( 27 )
+  gc <- gravity_congruence( gp$g1, gp$g2, nperm = 9 )
+  gc$nodes$concordance <- "neutral"
+  out <- capture.output( print( gc ) )
+  expect_true( any( grepl( "shared sources: none", out ) ) )
+  gc$nodes$S.1 <- 0
+  gc$nodes$S.2 <- 0
+  expect_s3_class( plot( gc, layout = xy10, grid_n = 20 ), "ggplot" )
+})

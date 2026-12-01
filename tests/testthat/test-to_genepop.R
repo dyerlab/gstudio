@@ -16,3 +16,21 @@ test_that("text output", {
   
 })
 
+
+
+test_that( "to_genepop() and to_structure() check their input", {
+  df <- small_pops()
+  for( fn in list( to_genepop, to_structure ) ) {
+    expect_error( fn( df$L1 ), "data frames" )
+    expect_error( fn( data.frame( Population = 1 ) ), "no loci" )
+    expect_error( fn( df, stratum = "Bogus" ), "correct stratum" )
+  }
+})
+
+
+test_that( "to_genepop() pads multi-digit alleles", {
+  df <- data.frame( Population = c( "A", "B" ),
+                    L = locus( c( "1:12", "12:12" ), type = "separated" ) )
+  txt <- strsplit( to_genepop( df ), "\n" )[[1]]
+  expect_equal( txt[4], "A, 0112" )
+})

@@ -18,3 +18,11 @@ test_that( "testing",{
   expect_equal( to_fixed_locus(v, digits=2), c("0102", "0304", "0000") )
   
 })
+
+
+test_that( "to_fixed_locus() pads and validates", {
+  loc <- locus( c( "1", "12" ) )
+  expect_equal( to_fixed_locus( loc ), "0112" )
+  expect_error( to_fixed_locus( "1:2" ), "type locus" )
+  expect_error( to_fixed_locus( loc, digits = 1 ), "fewer digits" )
+})

@@ -17,3 +17,11 @@ test_that( "testing make_loci",{
   het_counts <- replicate(500, sum(is_heterozygote(make_loci(f, N=20, F=0.5))))
   expect_equal(mean(het_counts), 6.2, tolerance = 0.3)
 })
+
+
+test_that( "make_loci() rescales frequencies that do not sum to one", {
+  f <- data.frame( Allele = c( "A", "B" ), Frequency = c( 0.4, 0.4 ) )
+  set.seed( 2 )
+  expect_warning( loci <- make_loci( f, N = 10 ), "do not add to 1.0" )
+  expect_length( loci, 10 )
+})

@@ -26,3 +26,4 @@ _quarto.yml
 ^Rplots\.pdf$
 ^\.github$
 ^CITATION\.cff$
+^TODO\.md$

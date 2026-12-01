@@ -31,3 +31,10 @@ test_that("checking",{
   expect_equal(nrow(A(df, loci = "TPI")), 1)
 }
 )
+
+test_that( "A(), Ae() and Pe() check for loci", {
+  expect_error( A( data.frame( x = 1 ) ), "locus object" )
+  expect_error( A( small_pops(), loci = "Bogus" ), "locus object" )
+  expect_error( Ae( data.frame( x = 1 ) ), "some loci" )
+  expect_error( Pe( data.frame( x = 1 ) ), "some loci" )
+})

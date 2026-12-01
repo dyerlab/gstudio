@@ -25,3 +25,8 @@ test_that("testing",{
   expect_that( bad_parents(df,OffID="Bob"), throws_error())
   
 })
+
+test_that( "bad_parents() needs the adult ID column", {
+  df <- data.frame( ID = 1, OffID = 0, L = locus( "A:B", type = "separated" ) )
+  expect_error( bad_parents( df, AdultID = "Bogus" ), "AdultID" )
+})

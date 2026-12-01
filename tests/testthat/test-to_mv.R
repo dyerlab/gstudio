@@ -53,3 +53,18 @@ test_that( "data.frame", {
   #expect_that( dim(m), is_equivalent_to(c(3,2)))
   #expect_true( all(is.na(m[2,])))
 #})
+
+
+test_that( "to_mv() default method and leave.as.na", {
+  expect_equal( to_mv( c( "1", "2" ) ), c( 1, 2 ) )
+  loci <- c( locus( c( "A", "B" ) ), locus() )
+  m <- to_mv( loci, leave.as.na = TRUE )
+  expect_equal( unname( m[1, ] ), c( 0.5, 0.5 ) )
+  expect_true( all( is.na( m[2, ] ) ) )
+})
+
+
+test_that( "to_mv_freq() checks its input", {
+  expect_error( to_mv_freq( 1:3 ), "data.frame" )
+  expect_error( to_mv_freq( small_pops(), stratum = "Bogus" ), "stratum" )
+})

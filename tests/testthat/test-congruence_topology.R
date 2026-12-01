@@ -51,3 +51,8 @@ test_that("congruence_topology carries the parents' vertex attributes", {
   expect_equal(igraph::vertex_attr_names(congruence_topology(as.popgraph(B + t(B)), as.popgraph(B + t(B)))),
                "name")
 })
+
+
+test_that( "congruence_topology() needs graphs", {
+  expect_error( congruence_topology( "a", "b" ), "igraph or popgraph" )
+})

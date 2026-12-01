@@ -27,3 +27,9 @@ test_that("testing", {
   expect_that(diag(m3), is_equivalent_to(rep(0,K)))
 }
 )
+
+test_that( "to_matrix() checks its input", {
+  expect_error( to_matrix( matrix( 1 ) ), "popgraph" )
+  expect_error( to_matrix( geo_popgraph(), mode = "bogus" ),
+                "Unrecognized mode" )
+})

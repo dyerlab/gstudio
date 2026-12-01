@@ -124,3 +124,10 @@ test_that("hwe.test exact test (multiallelic) and table output", {
   expect_error(hwe.test(loc, method = "fisher"))
   expect_error(hwe.test(loc, method = "exact", B = 0))
 })
+
+
+test_that( "hwe.test() rejects unknown loci and strata", {
+  df <- small_pops()
+  expect_error( hwe.test( df, loci = "Bogus" ), "not present" )
+  expect_error( hwe.test( df, stratum = "Bogus" ), "stratum is NOT" )
+})

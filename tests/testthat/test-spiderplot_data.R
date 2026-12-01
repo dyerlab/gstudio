@@ -17,3 +17,10 @@ test_that("spiderplot_data input validation and coordinate mapping", {
   expect_equal(sp$Y, 25)
   expect_equal(sp$Yend, 26)
 })
+
+
+test_that( "spiderplot_data() needs ID and coordinate columns", {
+  pat <- data.frame( MomID = 1, OffID = 1, DadID = 2, Fij = 1 )
+  expect_error( spiderplot_data( pat, data.frame( x = 1 ) ),
+                "ID and spatial coordinate" )
+})

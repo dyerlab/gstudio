@@ -266,9 +266,9 @@ read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", h
 .read_cdpop <- function( path, ... ) {
   data <- read.csv(path,stringsAsFactors=FALSE, ...)
   col_names <- names(data)
-  locus_names <- grepl("L[[:digit:]]A[[:digit:]]+$",col_names)
-  loci <- data[, col_names[ locus_names ]]
-  df <- data[, col_names[ !locus_names] ]
+  locus_names <- grepl( "^L[[:digit:]]+A[[:digit:]]+$", col_names )
+  loci <- data[, col_names[ locus_names ], drop = FALSE ]
+  df <- data[, col_names[ !locus_names ], drop = FALSE ]
   locus_names <- names(loci)
   
   
@@ -278,8 +278,8 @@ read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", h
   l <- as.numeric(substr(l, 2, nchar(l)))
   for( i in 0:l){
     locus_name <- paste("Locus",i,sep="-")
-    idx <- grep(paste("L",i,sep=""),locus_names)
-    x <- loci[,idx]
+    idx <- grep( paste0( "^L", i, "A" ), locus_names )
+    x <- loci[, idx, drop = FALSE ]
     get_alleles <- function(x){
       a <- which(x!=0)
       a <- a-1
@@ -314,7 +314,7 @@ read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", h
   #convert to matrix  
   data <- matrix( unlist( lapply(raw, .cleanup_and_split )),nrow = length(raw) , byrow = TRUE)
   colnames(data) <- data[1,]
-  df <- data.frame( data[2:nrow(data),])
+  df <- data.frame( data[2:nrow(data), , drop = FALSE ] )
   if( nrow(df) < 2 )
     stop("There is a problem, you did not pass a file that has more than 1 row in it...")
   

@@ -94,3 +94,20 @@ test_that("permutation P is a right-tail, strictly-positive p-value", {
   expect_true(z_row$P < 0.2)
   expect_true(a_row$P > 0.5)
 })
+
+
+test_that( "Fst() checks its input", {
+  df <- small_pops()
+  expect_error( Fst( df$L1 ), "data.frame" )
+  expect_error( Fst( data.frame( Population = 1:3 ) ), "type 'locus'" )
+  expect_error( Fst( df, stratum = "Bogus" ), "stratum|column" )
+})
+
+
+test_that( "multilocus Fst is NaN when every locus is monomorphic", {
+  df <- data.frame( Population = rep( c( "A", "B" ), each = 3 ),
+                    L1 = locus( rep( "1:1", 6 ), type = "separated" ),
+                    L2 = locus( rep( "2:2", 6 ), type = "separated" ) )
+  f <- Fst( df )
+  expect_true( all( is.nan( f$Fst ) ) )
+})

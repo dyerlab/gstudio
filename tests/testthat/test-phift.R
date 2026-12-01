@@ -133,3 +133,22 @@ test_that("mothers without offspring are not reconstructed", {
   expect_no_message( ft <- genetic_structure( x, mode = "PhiFT" ) )
   expect_null( attr( ft, "maternal_inference" ) )
 })
+
+
+test_that( "PhiFT checks its input and drops orphans", {
+  moms <- data.frame( ID = c( "m1", "m2" ), OffID = "0",
+                      L = locus( c( "A:A", "B:B" ), type = "separated" ) )
+  offs <- data.frame( ID = c( "m1", "m1", "m2", "m2", "m3" ),
+                      OffID = c( "1", "2", "1", "2", "1" ),
+                      L = locus( c( "A:B", "A:A", "B:B", "A:B", "A:A" ),
+                                 type = "separated" ) )
+  x <- rbind( moms, offs )
+  expect_error( PhiFT( x$L ), "data.frame" )
+  expect_error( PhiFT( x, stratum = "Bogus" ), "maternal families" )
+  expect_error( PhiFT( x, offspring = "Bogus" ), "offspring numbers" )
+  expect_error( PhiFT( x[, c( "ID", "OffID" )] ), "type 'locus'" )
+  expect_error( PhiFT( rbind( moms, moms ) ), "exactly one mother" )
+  expect_error( PhiFT( moms ), "no offspring" )
+  expect_message( ft <- PhiFT( x ), "1 offspring without a mother" )
+  expect_s3_class( ft, "data.frame" )
+})

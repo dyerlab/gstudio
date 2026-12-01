@@ -119,3 +119,52 @@ test_that("a vector of equal Ne reproduces the scalar Ne", {
   expect_equal(a$null, b$null)
   expect_equal(a$tuning, b$tuning)
 })
+
+
+test_that( "popgraph_null() validates its input", {
+  z <- null_design_data()
+  ax <- -z$lat
+  expect_error( popgraph_null( as.list( z$d ), axis = ax ), "data.frame" )
+  expect_error( popgraph_null( z$d, stratum = "Bogus", axis = ax ),
+                "stratum column" )
+  expect_error( popgraph_null( z$d[, c( "Population", "Latitude" )],
+                               axis = ax ),
+                "no locus columns" )
+  d3 <- droplevels( z$d[z$d$Population %in% names( ax )[1:3], ] )
+  expect_error( popgraph_null( d3, axis = ax ), "four strata" )
+  expect_error( popgraph_null( z$d, axis = ax, ngen = NA ), "ngen" )
+  g <- chain_graph()
+  expect_error( popgraph_null( z$d, axis = ax, graph = g ),
+                "nodes of 'graph'" )
+})
+
+
+test_that( "popgraph_null() with a supplied migration matrix, verbose tuning and forks", {
+  z <- null_design_data()
+  ax <- -z$lat
+  strata <- names( ax )
+  K <- length( strata )
+  M <- migration_matrix( strata, model = "stepping_stone_1d_asym",
+                         m_fwd = 0.05, m_rev = 0.01 )
+  set.seed( 15 )
+  expect_warning( nl <- popgraph_null( z$d, axis = ax, migration = M,
+                                       nsim = 2, ngen = 10 ),
+                  "not symmetric" )
+  expect_true( is.na( nl$tuning[["m"]] ) )
+
+  set.seed( 16 )
+  expect_message( suppressWarnings(
+    popgraph_null( z$d, axis = ax, nsim = 2, ngen = 10, pilot = 1,
+                   verbose = TRUE ) ),
+    "tuning m" )
+
+  skip_on_os( "windows" )
+  set.seed( 17 )
+  island <- migration_matrix( strata, m = 0.1 )
+  nf <- suppressWarnings( popgraph_null( z$d, axis = ax, migration = island,
+                                         nsim = 2, ngen = 5, cores = 2 ) )
+  expect_equal( nrow( nf$null ), 2 )
+
+  nf$structure <- NULL
+  expect_output( print( nf ), "Source-sink gradient" )
+})

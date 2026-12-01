@@ -100,3 +100,30 @@ test_that("selfing increases homozygosity over generations", {
   # Selfing should reduce Ho (or at least not be higher on average)
   expect_true(ho_selfing <= ho_outcross + 0.15)
 })
+
+
+test_that( "simulate_pop() validates input", {
+  pop <- .make_sim_pop()
+  expect_error( simulate_pop( as.list( pop ), 1 ), "data.frame" )
+  expect_error( simulate_pop( pop, 1, stratum = "Bogus" ), "stratum" )
+  expect_error( simulate_pop( pop, 0 ), "ngen" )
+  expect_error( simulate_pop( pop, 1, selfing_rate = 2 ), "selfing_rate" )
+})
+
+
+test_that( "simulate_pop() mutates, reports progress and saves the final census", {
+  set.seed( 9 )
+  pop <- .make_sim_pop()
+  dir <- withr::local_tempdir()
+  M <- migration_matrix( c( "A", "B" ), m = 0.1 )
+  ev <- migration_event( M, start = 5, end = 6 )
+  expect_message(
+    out <- simulate_pop( pop, ngen = 2, migration = ev,
+                         mutation = mutation_model( 0.5, "smm" ),
+                         census_dir = dir ),
+    "Generation 2/2"
+  )
+  expect_equal( nrow( out ), nrow( pop ) )
+  expect_true( file.exists( file.path( dir, "gen_0002.rds" ) ) )
+  expect_false( file.exists( file.path( dir, "gen_0001.rds" ) ) )
+})

@@ -26,3 +26,10 @@ test_that("individual",{
   expect_true( Dc[1,2]<0.74 )
 
 })
+
+test_that( "dist_cavalli() checks its input", {
+  df <- small_pops()
+  expect_error( dist_cavalli( df$L1 ), "data.frame" )
+  expect_error( dist_cavalli( df, stratum = "Bogus" ), "stratum" )
+  expect_error( dist_cavalli( data.frame( Population = 1 ) ), "type 'locus'" )
+})

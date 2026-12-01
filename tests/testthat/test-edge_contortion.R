@@ -21,3 +21,10 @@ test_that("edge_contortion input validation and attributes", {
   expect_true("stretch" %in% igraph::edge_attr_names(g_contort))
   expect_true(all(igraph::E(g_contort)$stretch %in% c("Compressed", "Extended")))
 })
+
+
+test_that( "edge_contortion() needs coordinates on the nodes", {
+  data( lopho )
+  P <- matrix( 1, igraph::vcount( lopho ), igraph::vcount( lopho ) )
+  expect_error( edge_contortion( lopho, P = P ), "latitude & longitude" )
+})

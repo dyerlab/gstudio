@@ -1,0 +1,10 @@
+test_that( "centroid functions accept character groups and check sizes", {
+  x <- matrix( c( 1, 2, 3, 4, 5, 6, 7, 8 ), 4 )
+  g <- c( "a", "a", "b", "b" )
+  cd <- centroid_distance( x, g )
+  expect_equal( cd, rbind( a = c( 1.5, 5.5 ), b = c( 3.5, 7.5 ) ) )
+  cv <- centroid_variance( x, g )
+  expect_equal( nrow( cv ), 2 )
+  expect_error( centroid_distance( x, g[1:3] ), "same number of rows" )
+  expect_error( centroid_variance( x, g[1:3] ), "same number of rows" )
+})

@@ -44,3 +44,17 @@ test_that("checking",{
   
 
 })
+
+
+test_that( "Ht() checks its input and drops small strata", {
+  df <- small_pops()
+  expect_error( Ht(), "data.frame" )
+  expect_error( Ht( df, stratum = "Bogus" ), "stratum" )
+  expect_error( Ht( data.frame( Population = 1 ) ), "no loci" )
+
+  df2 <- rbind( df, data.frame( Population = "P4",
+                                L1 = locus( "1:2", type = "separated" ),
+                                L2 = locus( "1:2", type = "separated" ) ) )
+  expect_warning( h <- Ht( df2 ), "dropped strata" )
+  expect_equal( h$Ht, Ht( df )$Ht )
+})

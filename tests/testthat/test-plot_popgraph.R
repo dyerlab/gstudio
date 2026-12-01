@@ -169,3 +169,64 @@ test_that( "a geom_sf() base draws without an explicit coord_sf()", {
   p <- plot( g, base = ggplot2::ggplot() )
   expect_s3_class( p$coordinates, "CoordQuickmap" )
 } )
+
+
+test_that( "plot.popgraph() names unnamed graphs and needs weights for edge_width", {
+  g <- geo_popgraph( weights = FALSE )
+  g <- igraph::delete_vertex_attr( g, "name" )
+  expect_s3_class( plot( g, layout = "circle" ), "ggplot" )
+  expect_error( plot( g, edge_width = "weight" ), "needs a 'weight'" )
+})
+
+
+test_that( ".graph_layout() resolves every kind of layout", {
+  g <- geo_popgraph()
+  nodes <- igraph::V( g )$name
+
+  gx <- g
+  igraph::V( gx )$x <- 1:4
+  igraph::V( gx )$y <- 4:1
+  m <- .graph_layout( gx )
+  expect_equal( attr( m, "source" ), "attributes" )
+  expect_equal( unname( m[, "x"] ), 1:4 )
+
+  expect_error( .graph_layout( g, c( "kk", "fr" ) ), "single layout name" )
+  expect_error( .graph_layout( g, function( g ) 1:3 ), "two-column matrix" )
+  sub <- igraph::induced_subgraph( g, 1:3 )
+  expect_error( .graph_layout( g, "circle", layout_graph = sub ),
+                "no coordinates for: Richmond" )
+  expect_error( .graph_layout( g, list( 1 ) ), "must be NULL" )
+  bad <- matrix( c( 1:4, NA, 2:4 ), 4, dimnames = list( nodes, NULL ) )
+  expect_error( .graph_layout( g, bad ), "missing coordinates for: Olympia" )
+
+  expect_equal( dim( .graph_layout( g, "mds" ) ), c( 4, 2 ) )
+  gz <- g
+  igraph::E( gz )$weight <- 0
+  expect_true( all( is.finite( .graph_layout( gz, "kk" ) ) ) )
+})
+
+
+test_that( ".coords_from_table() reads matrices and data.frames", {
+  nodes <- c( "a", "b", "c" )
+  expect_error( .coords_from_table( matrix( 1:3 ), nodes ), "two columns" )
+  d <- data.frame( node = c( "c", "a", "b" ), Longitude = 3:1, Latitude = 6:4 )
+  m <- .coords_from_table( d, nodes )
+  expect_equal( attr( m, "source" ), "geographic" )
+  expect_equal( unname( m[, 1] ), c( 2, 1, 3 ) )
+  d2 <- data.frame( Stratum = nodes, e = 1:3, n = 4:6 )
+  expect_equal( unname( .coords_from_table( d2, nodes )[, 2] ), 4:6 )
+  expect_error( .coords_from_table( data.frame( a = 1:3, b = "x" ), nodes ),
+                "two numeric" )
+  expect_error( .coords_from_table( data.frame( x = 1:2, y = 1:2 ), nodes ),
+                "one row per node" )
+})
+
+
+test_that( ".with_seed() leaves no seed behind when there was none", {
+  had <- exists( ".Random.seed", envir = globalenv(), inherits = FALSE )
+  if( had ) old <- get( ".Random.seed", envir = globalenv() )
+  on.exit( if( had ) assign( ".Random.seed", old, envir = globalenv() ) )
+  if( had ) rm( ".Random.seed", envir = globalenv() )
+  .with_seed( stats::runif( 1 ) )
+  expect_false( exists( ".Random.seed", envir = globalenv(), inherits = FALSE ) )
+})

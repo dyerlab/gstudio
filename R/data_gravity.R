@@ -1,7 +1,7 @@
 #' Simulated genotypes under directional gene flow (Genetic Gravity manuscript)
 #'
 #' Multilocus genotypes from one census of the individual-based simulations of
-#' the Genetic Gravity manuscript (Dyer, in prep.): 25 populations on a
+#' the Genetic Gravity manuscript (Dyer, 2026, \doi{10.64898/2026.11.28.769910}): 25 populations on a
 #' one-dimensional stepping stone in which migration toward higher-numbered
 #' populations is four times migration in the reverse direction.  The direction
 #' of gene flow is known, so the data are a worked example for the genetic

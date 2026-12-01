@@ -37,3 +37,13 @@ test_that("testing",{
   p_na <- paternity( offs[1, , drop = FALSE], adults[1, ], adults_na )
   expect_false( adults_na$ID[3] %in% p_na$DadID )
 })
+
+test_that( "paternity() checks mothers and matching loci", {
+  df <- data.frame( ID = 1:2, OffID = 0,
+                    TPI = locus( c( "A:A", "A:B" ), type = "separated" ) )
+  expect_error( paternity( df, df, df ), "single family" )
+  mom <- df[1, ]
+  names( mom )[3] <- "PGM"
+  expect_error( paternity( df, mom, df ), "mother and offspring" )
+  expect_error( paternity( df, df[1, ], mom ), "potential dads" )
+})

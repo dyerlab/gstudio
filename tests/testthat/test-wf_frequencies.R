@@ -34,3 +34,33 @@ test_that("wf_genotypes draws the requested design", {
   x <- wf_genotypes(P, n = 4, stratum = "Site")
   expect_true("Site" %in% names(x))
 })
+
+
+test_that( "wf_frequencies() and wf_genotypes() validate input", {
+  M <- migration_matrix( c( "A", "B" ), m = 0.1 )
+  expect_error( wf_frequencies( list( c( 0.5, 0.5 ) ), matrix( 1 ), ngen = 1 ),
+                "square matrix" )
+  expect_error( wf_frequencies( list( c( 0.5, 0.5 ) ), M ), "ngen" )
+  expect_error( wf_frequencies( list(), M, ngen = 1 ), "list of allele" )
+  expect_error( wf_frequencies( list( c( -1, 2 ) ), M, ngen = 1 ),
+                "non-negative" )
+
+  set.seed( 10 )
+  P <- wf_frequencies( c( 0.3, 0.7 ), M, ngen = 1 )
+  expect_equal( names( P ), "Locus01" )
+  expect_equal( colnames( P$Locus01 ), c( "01", "02" ) )
+
+  expect_error( wf_genotypes( list() , n = 2 ), "list of strata" )
+  expect_error( wf_genotypes( list( matrix( 0.5, 2, 2 ) ), n = 2 ),
+                "row names" )
+  expect_error( wf_genotypes( P, n = c( X = 2, Y = 2 ) ), "named by every" )
+  expect_error( wf_genotypes( P, n = c( 1, 2, 3 ) ), "length 1" )
+  expect_error( wf_genotypes( P, n = 0 ), "at least 1" )
+
+  bare <- list( matrix( c( 0.5, 0.5, 0.2, 0.8 ), 2, byrow = TRUE,
+                        dimnames = list( c( "A", "B" ), NULL ) ) )
+  g <- wf_genotypes( bare, n = c( A = 3, B = 2 ) )
+  expect_equal( names( g ), c( "Population", "Locus01" ) )
+  expect_equal( nrow( g ), 5 )
+  expect_true( all( alleles( g$Locus01, all = FALSE ) %in% c( "01", "02" ) ) )
+})

@@ -29,3 +29,20 @@ test_that( "testing",{
   expect_equal(nrow(o_na), 2)
   expect_true(all(is.na(o_na$TPI)))
 })
+
+
+test_that( "mate() pairs many parents and keeps their attributes", {
+  df <- data.frame( Sex = c( "F", "M", "F" ),
+                    TPI = locus( c( "A:A", "A:B", "B:B" ),
+                                 type = "separated" ) )
+  set.seed( 6 )
+  o <- mate( df, N = 2 )
+  expect_equal( nrow( o ), 6 )
+  expect_false( "ID" %in% names( o ) )
+  expect_true( all( o$Sex %in% c( "F", "M" ) ) )
+
+  o2 <- mate( df, df, N = c( 1, 2, 3 ) )
+  expect_equal( nrow( o2 ), 6 )
+  expect_error( mate( df, df, N = c( 1, 2 ) ), "same sized N" )
+  expect_error( mate( df, df[1:2, ] ), "same number of parental" )
+})

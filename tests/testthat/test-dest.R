@@ -65,3 +65,35 @@ test_that("checking",{
   # When nperm = 0, P should be NA rather than recycling Dest
   expect_true( all( is.na(est$P) ) )
 })
+
+test_that( "Dest(), Gst() and Gst_prime() check their input", {
+  df <- small_pops()
+  expect_error( Dest( df, stratum = "Bogus" ), "stratum" )
+  expect_error( Dest( 1:3, stratum = 1:3 ), "locus" )
+  expect_error( Dest( df$L1, stratum = 1:3 ), "same size" )
+
+  expect_error( Gst( 1:3, stratum = 1:3 ), "locus" )
+  expect_error( Gst( df$L1, stratum = 1:3 ), "same length" )
+
+  expect_error( Gst_prime( 1:3, stratum = 1:3 ), "locus" )
+  expect_error( Gst_prime( df$L1 ), "specify strata" )
+  expect_error( Gst_prime( df$L1, stratum = 1:3 ), "same size" )
+
+  expect_error( .structure_table( "gst", "Gst", data.frame( Population = 1 ),
+                                  "Population", 0, TRUE ),
+                "some loci" )
+  expect_error( .structure_table( "gst", "Gst", df, "Bogus", 0, TRUE ),
+                "stratum" )
+})
+
+
+test_that( "single-locus Dest() and Gst() report permutation p-values", {
+  df <- small_pops()
+  set.seed( 4 )
+  d <- Dest( df$L1, stratum = df$Population, nperm = 19 )
+  g <- Gst( df$L1, stratum = df$Population, nperm = 19 )
+  expect_true( "P" %in% names( d ) )
+  expect_true( "P" %in% names( g ) )
+  expect_true( d$P > 0 && d$P <= 1 )
+  expect_true( g$P > 0 && g$P <= 1 )
+})

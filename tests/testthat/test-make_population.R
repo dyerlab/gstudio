@@ -31,3 +31,24 @@ test_that("make_population selects frequency columns by name, not position", {
   fp$Frequency <- 0.5
   expect_equal(nrow(make_populations(fp, N = 5)), 10L)
 })
+
+
+test_that( "make_population() handles stratified and single-locus input", {
+  f <- data.frame( Stratum = rep( c( "S1", "S2" ), each = 2 ),
+                   Locus = "L1",
+                   Allele = rep( c( "A", "B" ), 2 ),
+                   Frequency = c( 0.5, 0.5, 0.9, 0.1 ) )
+  set.seed( 3 )
+  pop <- make_population( f, N = 8 )
+  expect_equal( names( pop ), c( "Population", "ID", "L1" ) )
+  expect_equal( nrow( pop ), 16 )
+  expect_true( is.factor( pop$Population ) )
+  expect_equal( levels( pop$Population ), c( "S1", "S2" ) )
+
+  one <- make_population( f[f$Stratum == "S1", c( "Allele", "Frequency" )],
+                          N = 5 )
+  expect_equal( names( one ), c( "ID", "Locus" ) )
+  expect_s3_class( one$Locus, "locus" )
+
+  expect_error( make_population( data.frame( x = 1 ) ), "Unrecognized" )
+})

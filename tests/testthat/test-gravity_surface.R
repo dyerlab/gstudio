@@ -242,3 +242,54 @@ test_that( ".in_rings finds points in features with holes, parts and overlaps", 
   expect_false( any( .in_rings( g$x, g$y, list( list( ring( c( 0, 1 ), c( 0, 1 ) ) ), list() ) ) ) )
   expect_identical( .in_rings( numeric(), numeric(), list( f1 ) ), logical() )
 } )
+
+
+test_that( "plot.gravity_field() warns when clipping is impossible and thins arrows", {
+  g <- chain_graph()
+  f <- gravity_field( g )
+  base <- ggplot2::ggplot()
+  expect_warning( plot( f, base = base, clip_to_base = TRUE, grid_n = 20 ),
+                  "needs a geographic layout" )
+  p <- plot( f, min_delta = 0.5, grid_n = 20 )
+  expect_s3_class( p, "ggplot" )
+})
+
+
+test_that( ".base_polygons() reads polygon layers and warns without them", {
+  sq <- data.frame( x = c( 0, 1, 1, 0 ), y = c( 0, 0, 1, 1 ) )
+  base <- ggplot2::ggplot( sq, ggplot2::aes( x, y ) ) + ggplot2::geom_polygon()
+  out <- .base_polygons( base )
+  expect_length( out, 1 )
+  expect_equal( out[[1]][[1]]$x, sq$x )
+  expect_warning( r <- .base_polygons( ggplot2::ggplot( sq, ggplot2::aes( x, y ) ) +
+                                         ggplot2::geom_point() ),
+                  "no polygon layers" )
+  expect_null( r )
+})
+
+
+test_that( ".base_polygons() reprojects projected sf layers", {
+  skip_if_not_installed( "sf" )
+  sq <- sf::st_sfc( sf::st_polygon( list( rbind( c( 0, 0 ), c( 1e5, 0 ),
+                                                 c( 1e5, 1e5 ), c( 0, 1e5 ),
+                                                 c( 0, 0 ) ) ) ),
+                    crs = 3857 )
+  base <- ggplot2::ggplot() + ggplot2::geom_sf( data = sq )
+  out <- .base_polygons( base )
+  expect_length( out, 1 )
+  expect_true( max( out[[1]][[1]]$x ) < 1 )
+})
+
+
+test_that( "small surface helpers handle edge cases", {
+  expect_equal( .median_edge_length( data.frame( x = numeric( 0 ),
+                                                 y = numeric( 0 ),
+                                                 xend = numeric( 0 ),
+                                                 yend = numeric( 0 ) ) ),
+                1 )
+  lev <- .contour_levels( c( 0, 0.95 ), bins = 10 )
+  expect_true( length( lev ) >= 11 )
+  pt <- sf::st_sfc( sf::st_polygon( list( rbind( c( 0, 0 ), c( 1, 0 ),
+                                                 c( 1, 1 ), c( 0, 0 ) ) ) ) )
+  expect_length( .sfc_polygons( pt ), 1 )
+})

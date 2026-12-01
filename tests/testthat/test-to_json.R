@@ -10,3 +10,12 @@ test_that("tests", {
   expect_that( to_json(FALSE), throws_error() )
   
 })
+
+test_that( "to_json() supports JS output and unweighted graphs", {
+  g <- geo_popgraph( weights = FALSE )
+  js <- to_json( g, forJS = TRUE )
+  expect_match( js, "^var myjson = " )
+  expect_match( js, "\"weight\":1" )
+  expect_error( to_json( igraph::delete_vertex_attr( g, "name" ) ),
+                "property 'name'" )
+})

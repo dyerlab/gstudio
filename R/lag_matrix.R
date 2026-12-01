@@ -12,7 +12,7 @@
 #' 
 lag_matrix <- function( X, lower=NULL, upper=NULL ){
   
-  if( !is.matrix(X) | nrow(X) != ncol(X) | any( X != t(X)) )
+  if( !is.matrix(X) || nrow(X) != ncol(X) || any( X != t(X)) )
     stop("This function requires a square, symmetric distance matrix.")
   
   if( is.null(lower) | is.null(upper) )

@@ -207,8 +207,7 @@ importFrom(igraph,
   strength,
   vcount,
   vertex_attr,
-  vertex_attr_names,
-  write.graph
+  vertex_attr_names
 )
 importFrom(methods,is)
 importFrom(sf,

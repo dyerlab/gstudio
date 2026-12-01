@@ -20,3 +20,10 @@ test_that("relatedness",{
   x[2] <- NA
   expect_message(f2<-rel_nason(x))
 })
+
+test_that( "relatedness estimators check their input", {
+  expect_error( rel_queller( 1:3 ), "locus or a data.frame" )
+  expect_error( rel_queller( data.frame( x = 1 ) ), "some loci" )
+  expect_error( rel_lynch( data.frame( x = 1 ) ), "some loci" )
+  expect_error( rel_ritland( data.frame( x = 1 ) ), "no loci" )
+})

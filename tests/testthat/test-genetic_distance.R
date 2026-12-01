@@ -52,3 +52,14 @@ test_that("genetic_distance dispatches across all distance modes", {
   )
   expect_equal(dim(d_cgd), c(3, 3))
 })
+
+
+test_that( "genetic_distance() needs a mode and accepts a locus vector", {
+  df <- small_pops()
+  expect_error( genetic_distance( df ), "which genetic distance" )
+  D <- genetic_distance( df$L1, stratum = df$Population, mode = "Nei" )
+  expect_equal( dim( D ), c( 3, 3 ) )
+  expect_equal( D, genetic_distance( df[, c( "Population", "L1" )],
+                                     mode = "Nei" ),
+                ignore_attr = TRUE )
+})

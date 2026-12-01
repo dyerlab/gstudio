@@ -18,3 +18,9 @@ test_that("testing",{
   expect_that( p$OffID, is_equivalent_to(c(1,1,2,2,3,3)))
   
 })
+
+test_that( "parent_finder() needs ID and OffID columns", {
+  df <- data.frame( ID = 1, OffID = 0, L = locus( "A:B", type = "separated" ) )
+  expect_error( parent_finder( df, ID = "Bogus" ), "ID column" )
+  expect_error( parent_finder( df, OffID = "Bogus" ), "OffID column" )
+})

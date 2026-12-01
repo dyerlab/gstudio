@@ -21,3 +21,8 @@ test_that("general", {
   
 })
 
+
+
+test_that( "is_heterozygote() rejects non-locus input", {
+  expect_error( is_heterozygote( "A:B" ), "locus" )
+})

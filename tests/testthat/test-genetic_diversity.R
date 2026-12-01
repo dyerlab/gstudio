@@ -141,3 +141,14 @@ test_that("per-locus modes are NA for a locus with no genotypes", {
   expect_true(is.na(gs$He[gs$Stratum == "102"]))
   expect_equal(sum(is.na(gs$He)), 1)
 })
+
+
+test_that( "genetic_diversity() stratified Hos and bad requests", {
+  df <- small_pops()
+  h <- genetic_diversity( df, stratum = "Population", mode = "Hos" )
+  expect_equal( h$Hos, Hos( df )$Hos )
+  expect_error( genetic_diversity( df, stratum = "Bogus", mode = "Ho" ),
+                "NOT in the data" )
+  expect_error( genetic_diversity( df, stratum = "Population", mode = "Bogus" ),
+                "Unrecognized mode" )
+})

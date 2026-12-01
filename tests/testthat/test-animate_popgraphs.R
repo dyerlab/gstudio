@@ -94,3 +94,22 @@ test_that("animate_popgraphs accepts a custom ggraph frame function", {
   expect_error(animate_popgraphs(graphs, file = out, frame_plot = function(l, t) 1),
                "ggplot")
 })
+
+
+test_that( "animate_popgraphs() needs named nodes", {
+  skip_if_not_installed( "gifski" )
+  A <- matrix( 0, 3, 3 ); A[1, 2] <- A[2, 3] <- 1
+  g <- igraph::graph_from_adjacency_matrix( A + t( A ), mode = "undirected" )
+  expect_error( animate_popgraphs( list( g, g ), file = tempfile() ),
+                "node names" )
+})
+
+
+test_that( ".animation_layout() takes coordinates from the graphs", {
+  g1 <- geo_popgraph()
+  g2 <- igraph::delete_edges( g1, 1 )
+  nodes <- igraph::V( g1 )$name
+  m <- .animation_layout( list( g1, g2 ), nodes, NULL )
+  expect_equal( attr( m, "source" ), "geographic" )
+  expect_equal( unname( m[, "y"] ), igraph::V( g1 )$Latitude )
+})

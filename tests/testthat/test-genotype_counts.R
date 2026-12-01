@@ -42,3 +42,7 @@ test_that("testing",{
   expect_that( f$Locus1, is_equivalent_to(c(5,6)))  
   expect_that( f$Locus2, is_equivalent_to(c(4,5)))
 })
+
+test_that( "genotype_counts() needs a data.frame", {
+  expect_error( genotype_counts( locus( c( "A", "B" ) ) ), "data.frames" )
+})

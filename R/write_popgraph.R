@@ -63,6 +63,6 @@ write_popgraph <- function(graph, file, format = "pgraph",
       a <- to_matrix(graph, mode = "edge weight")
       write.csv(a, file = file)
     },
-    write.graph(graph, file, format = format)
+    igraph::write_graph(graph, file, format = format)
   )
 }

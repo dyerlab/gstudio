@@ -13,3 +13,13 @@ test_that("permute_popgraph input validation and edge bootstrapping", {
   expect_true(inherits(boot_g, "popgraph") || inherits(boot_g, "igraph"))
   expect_true(igraph::ecount(boot_g) > 0)
 })
+
+
+test_that( "permute_popgraph() accepts character groups and reports progress", {
+  s <- simulate_small_graph()
+  set.seed( 20 )
+  expect_message( A <- permute_popgraph( s$data, as.character( s$groups ),
+                                         nboot = 50 ),
+                  "\\[50/50\\]" )
+  expect_s3_class( A, "popgraph" )
+})

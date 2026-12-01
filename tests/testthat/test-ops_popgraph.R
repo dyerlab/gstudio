@@ -14,3 +14,13 @@ test_that("tests", {
   expect_that( length(igraph::E(e3)), equals(3) )
   
 })
+
+test_that( "subtracting popgraphs needs matching, non-empty node sets", {
+  g <- geo_popgraph()
+  empty <- igraph::make_empty_graph( 0, directed = FALSE )
+  class( empty ) <- c( "popgraph", "igraph" )
+  expect_error( empty - g, "missing popgraph" )
+  h <- g
+  igraph::V( h )$name <- c( "a", "b", "c", "d" )
+  expect_error( g - h, "identical node sets" )
+})

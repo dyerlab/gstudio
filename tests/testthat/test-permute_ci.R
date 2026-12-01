@@ -17,3 +17,14 @@ test_that("catching errors", {
   
 })
   
+
+test_that( "permute_ci() permutes strata or whole genotypes", {
+  df <- small_pops()
+  gst <- function( x, s ) Gst( x, stratum = s )$Gst
+  set.seed( 25 )
+  r <- permute_ci( df$L1, stratum = df$Population, FUN = gst, nperm = 5 )
+  expect_length( r, 5 )
+  he <- function( x ) He( x )
+  r2 <- permute_ci( df$L1, allele_perm = FALSE, FUN = he, nperm = 4 )
+  expect_equal( unname( r2 ), rep( unname( He( df$L1 ) ), 4 ) )
+})

@@ -69,3 +69,30 @@ test_that("a wider confidence level gives intervals at least as wide", {
   w99 <- r99$conf.high[ok] - r99$conf.low[ok]
   expect_true(all(w99 >= w90 - 1e-12))
 })
+
+
+test_that( "asymmetry_ci() skips and reports failed resamples", {
+  s <- simulate_small_graph()
+  real <- popgraph
+  n <- 0
+  local_mocked_bindings( popgraph = function( ... ) {
+    n <<- n + 1
+    if( n == 1 ) stop( "boom" )
+    g <- real( ... )
+    if( n == 2 ) g <- igraph::delete_edges( g, igraph::E( g ) )
+    g
+  } )
+  set.seed( 13 )
+  expect_warning( ci <- asymmetry_ci( s$graph, s$data, s$groups, nboot = 4,
+                                      pendants = "keep" ),
+                  "1 of 4 bootstrap resamples failed" )
+  expect_s3_class( ci, "data.frame" )
+})
+
+
+test_that( "asymmetry_ci() stops when no resample works", {
+  s <- simulate_small_graph()
+  local_mocked_bindings( popgraph = function( ... ) stop( "boom" ) )
+  expect_error( asymmetry_ci( s$graph, s$data, s$groups, nboot = 3 ),
+                "None of the 3 bootstrap resamples" )
+})

@@ -32,3 +32,8 @@ test_that("frequency matrix", {
 
   
 })
+
+
+test_that( "frequency_matrix() needs real locus names", {
+  expect_error( frequency_matrix( small_pops(), loci = "Bogus" ), "actual locus" )
+})

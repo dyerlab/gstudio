@@ -542,7 +542,7 @@ Other designs need only different inputs: `migration_matrix()` for island, two-d
 
 Dyer RJ (2007) The evolution of genetic topologies. *Theoretical Population Biology* **71**: 71--79.
 
-Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. *bioRxiv*.
+Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. *bioRxiv*. https://doi.org/10.64898/2026.11.28.769910
 
 ## Without Pipes
 

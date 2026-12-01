@@ -19,3 +19,8 @@ test_that("to_sf produces sf POINT and LINESTRING geometries", {
   expect_true(all(sf::st_geometry_type(edges_sf) == "LINESTRING"))
   expect_equal(sf::st_crs(edges_sf)$epsg, 4326)
 })
+
+
+test_that( "to_sf() needs a longitude", {
+  expect_error( to_sf( geo_popgraph(), Longitude = "Bogus" ), "longitude" )
+})

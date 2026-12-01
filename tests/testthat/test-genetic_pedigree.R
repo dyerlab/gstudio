@@ -153,3 +153,22 @@ test_that("bad pedigrees are caught", {
   ped$Father[1:2] <- ""; ped$Mother[1:2] <- ""
   expect_equal( genetic_pedigree( ped )[["Child"]], 0.25 )
 })
+
+
+test_that( "genetic_pedigree() validates IDs, fathers and labels", {
+  x <- sib_mating()
+  bad <- x
+  bad$ID[2] <- NA
+  expect_error( genetic_pedigree( bad ), "needs an ID" )
+
+  alt <- x
+  alt$AltFather <- c( "Son", NA, NA, NA, NA )
+  expect_error( genetic_pedigree( alt ), "AltFather needs a Mother" )
+
+  expect_error( genetic_pedigree( x, father = "Uncle" ),
+                "\"Father\" or \"AltFather\"" )
+  expect_error( genetic_pedigree( x, father = "AltFather" ),
+                "'AltFather' not found" )
+  expect_error( genetic_pedigree( x, mode = "plot", labels = "Bogus" ),
+                "'Bogus' not found" )
+})

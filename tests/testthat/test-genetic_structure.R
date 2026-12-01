@@ -124,3 +124,22 @@ test_that("p.value is present only with permutations", {
   expect_output(print(fit), "no permutation test")
   expect_false(any(grepl("^Pr", names(anova(fit)))))
 })
+
+
+test_that( "genetic_structure() checks its input", {
+  df <- small_pops()
+  expect_error( genetic_structure( df$L1 ), "data frame" )
+  expect_error( genetic_structure( df, stratum = "Bogus" ), "which stratum" )
+  expect_error( genetic_structure( df, mode = "Bogus" ), "not recognized" )
+  expect_error( genetic_structure( df, locus = "Bogus" ), "not in the data" )
+})
+
+
+test_that( "genetic_structure() adds an NA p.value when none is available", {
+  df <- small_pops()
+  set.seed( 5 )
+  r <- suppressMessages( genetic_structure( df, mode = "Fst", nperm = 9 ) )
+  expect_true( "p.value" %in% names( r ) )
+  r2 <- genetic_structure( df, mode = "Gst_prime", nperm = 0 )
+  expect_false( "p.value" %in% names( r2 ) )
+})

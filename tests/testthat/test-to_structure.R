@@ -16,3 +16,11 @@ test_that("text output", {
   
 })
 
+
+
+test_that( "to_structure() codes missing genotypes as -9", {
+  df <- data.frame( Population = c( "A", "B" ),
+                    L = c( locus( c( "1", "2" ) ), locus() ) )
+  txt <- strsplit( to_structure( df ), "\n" )[[1]]
+  expect_equal( txt[3:4], c( "2 2 -9", "2 2 -9" ) )
+})

@@ -22,3 +22,12 @@ test_that("tests",{
   
   
 })
+
+test_that( "to_kml() needs Longitude and writes to a file", {
+  g <- geo_popgraph()
+  expect_error( to_kml( igraph::delete_vertex_attr( g, "Longitude" ) ),
+                "Longitude" )
+  f <- withr::local_tempfile( fileext = ".kml" )
+  to_kml( g, f )
+  expect_match( paste( readLines( f ), collapse = "" ), "<kml" )
+})

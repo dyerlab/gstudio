@@ -118,3 +118,40 @@ test_that("write_popgraph exports other formats cleanly", {
   write_popgraph(graph, tmp_pg, format = "pgraph")
   expect_true(file.exists(tmp_pg) && file.info(tmp_pg)$size > 0)
 })
+
+
+test_that( "write_popgraph() writes every supported format", {
+  g <- geo_popgraph()
+  dir <- withr::local_tempdir()
+  expect_error( write_popgraph( g, file.path( dir, "x" ), format = "bogus" ),
+                "Unrecognized output format" )
+  for( fmt in c( "json", "html", "kml", "pgraph", "adjacency", "paths",
+                 "weights", "graphml", "pajek" ) ) {
+    f <- file.path( dir, paste0( "g.", fmt ) )
+    write_popgraph( g, f, format = fmt )
+    expect_true( file.exists( f ) && file.size( f ) > 0, label = fmt )
+  }
+  expect_match( paste( readLines( file.path( dir, "g.kml" ) ), collapse = "" ),
+                "Olympia" )
+})
+
+
+test_that( "to_jgf() handles unnamed graphs, graph attributes and bad loci", {
+  g <- geo_popgraph( weights = FALSE )
+  g <- igraph::delete_vertex_attr( g, "name" )
+  igraph::graph_attr( g, "note" ) <- "a graph"
+  f <- withr::local_tempfile( fileext = ".json" )
+  to_jgf( g, f, loci = c( "L1", "L2" ) )
+  doc <- jsonlite::fromJSON( f, simplifyVector = FALSE )
+  expect_equal( names( doc$graph$nodes )[1], "Node-1" )
+  expect_equal( doc$graph$nodes[[2]]$metadata$size, 2 )
+  expect_equal( doc$graph$nodes[[1]]$metadata$Latitude, 47.15 )
+  expect_equal( doc$graph$edges[[1]]$metadata$weight, 1 )
+  expect_equal( doc$graph$metadata$note, "a graph" )
+  expect_equal( doc$graph$metadata$loci[[2]]$name, "L2" )
+
+  expect_error( to_jgf( "x" ), "popgraph" )
+  expect_error( to_jgf( g, f, loci = data.frame( id = "L1" ) ),
+                "'name' column" )
+  expect_error( to_jgf( g, f, loci = 1:2 ), "character vector" )
+})

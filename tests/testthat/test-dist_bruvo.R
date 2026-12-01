@@ -60,3 +60,12 @@ test_that("genetic_distance(mode = 'bruvo') passes repeat_length through", {
   expect_false(isTRUE(all.equal(D, genetic_distance(x, mode = "Bruvo"))))
   expect_warning(genetic_distance(x, mode = "amova", repeat_length = 2), "repeat_length")
 })
+
+
+test_that( "dist_bruvo() needs loci and skips empty ones", {
+  expect_error( dist_bruvo( data.frame( x = 1 ) ), "at least one locus" )
+  df <- small_pops()
+  df$L3 <- locus( rep( NA, nrow( df ) ) )
+  D <- dist_bruvo( df[, c( "L1", "L3" )] )
+  expect_equal( D, dist_bruvo( df$L1 ), ignore_attr = TRUE )
+})

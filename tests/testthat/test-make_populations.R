@@ -30,3 +30,12 @@ test_that("testing", {
 })
 
 
+
+
+test_that( "make_populations() validates input", {
+  fp <- data.frame( Population = "A", Locus = "L", Allele = "1",
+                    Frequency = 1 )
+  expect_error( make_populations( fp[, -1], N = 5 ), "data frame of allele" )
+  expect_error( make_populations( fp, N = 0 ), "empty" )
+  expect_error( make_populations( fp, N = 5, F = 2 ), "inbreeding" )
+})

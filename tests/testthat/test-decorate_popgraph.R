@@ -39,3 +39,15 @@ test_that("factor columns are stored as character labels, not integer codes", {
   expect_equal(V(g2)$Region, c("North", "South", "North"))
   expect_false(is.numeric(V(g2)$Region))
 })
+
+
+test_that( "decorate_graph() needs both arguments and finds a Stratum column", {
+  data( lopho )
+  data( baja )
+  expect_error( decorate_graph( lopho ), "both a graph AND data" )
+  b2 <- baja
+  names( b2 )[names( b2 ) == "Population"] <- "Stratum"
+  g <- decorate_graph( lopho, b2 )
+  expect_equal( igraph::V( g )$Latitude,
+                igraph::V( decorate_graph( lopho, baja ) )$Latitude )
+})

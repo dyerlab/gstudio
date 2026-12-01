@@ -48,3 +48,9 @@ test_that("strata_distance() takes raw data and finds the coordinates", {
   expect_equal(D[1, 2], sqrt((a$X[1] - a$X[2])^2 + (a$Y[1] - a$Y[2])^2))
   expect_error(strata_distance(a), "cannot find column 'Population'")
 })
+
+
+test_that( "strata_distance() rejects unknown metrics", {
+  expect_error( strata_distance( data.frame(), mode = "Manhattan" ),
+                "Unrecognized distance metric" )
+})

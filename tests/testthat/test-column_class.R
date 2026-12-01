@@ -22,3 +22,9 @@ test_that("test",{
   expect_equal( column_class(df_tibble, "locus"), "loc" )
   expect_equal( column_class(df_tibble, "locus", mode = "index"), 4 )
 })
+
+test_that( "column_class() validates its inputs", {
+  expect_error( column_class( 1:3 ), "data.frame" )
+  expect_error( column_class( data.frame( a = 1 ), mode = "bogus" ),
+                "label' or 'index" )
+})
