@@ -55,24 +55,28 @@ covr::report( cov )          # interactive line-by-line HTML
 
 ### Small bugs noticed, not yet fixed
 
-- [ ] `read_population()` "Big Column Import" progress (> 499 loci):
+- [x] `read_population()` "Big Column Import" progress (> 499 loci):
   `ctr` starts at 0 and only increments when `> 0`, so the counter never
   advances and the closing `]` is never printed.
-- [ ] `to_kml()` with no `file` returns the placeholder string
+- [x] `to_kml()` with no `file` returns the placeholder string
   `"the graph contents"` instead of the KML text.
-- [ ] `popgraph()`: `pcfit$x[, pcfit$sdev > tol]` drops to a vector when only
-  one rotated variable survives (needs `drop = FALSE`).
+- [x] `popgraph()`: `pcfit$x[, pcfit$sdev > tol]` drops to a vector when only
+  one rotated variable survives (needs `drop = FALSE`). Also needed
+  `drop = FALSE` on `pop.means[groups, ]`, both `X.s$v[, 1:rank]`, and in
+  `centroid_variance()`.
 
 ### Dead / unreachable branches (remove, or leave and accept < 100%)
 
-- [ ] `Hes()`: the `is.null(stratum)` branches (stratum is always set by
+- [x] `Hes()`: the `is.null(stratum)` branches (stratum is always set by
   `.detect_stratum()` with a default).
-- [ ] `genetic_diversity()`: final "not recognized" `stop()` — modes are
+- [x] `genetic_diversity()`: final "not recognized" `stop()` — modes are
   validated earlier ("Unrecognized mode passed to genetic_diversity()").
-- [ ] `partition()`: `grouped_df` branch (`.plain_df()` already ungroups).
-- [ ] `frequency_matrix()`: `missing(x)` check after `x` is already used.
+- [x] `partition()`: `grouped_df` branch (`.plain_df()` already ungroups).
+- [x] `frequency_matrix()`: `missing(x)` check after `x` is already used
+  (moved to the top rather than removed).
 - [ ] `to_geojson()`: no-properties branch (`name` is always a property).
-- [ ] `mutate_loci()`: `any(is.na(locus_cols))` — `column_class()` never
+  Decided to leave: it's correct general code, just unreachable today.
+- [x] `mutate_loci()`: `any(is.na(locus_cols))` — `column_class()` never
   returns `NA` now.
 
 ### Remaining coverage gaps
@@ -85,6 +89,7 @@ covr::report( cov )          # interactive line-by-line HTML
 
 ### Before committing
 
-- [ ] Run `devtools::check( cran = TRUE )`.
-- [ ] Consider a NEWS entry for the bug fixes above.
+- [x] Run `devtools::check( cran = TRUE )`: 0 errors | 0 warnings | 0 notes
+  (after adding `withr` to Suggests).
+- [x] Consider a NEWS entry for the bug fixes above.
 - [ ] Delete this file (or move items to issues) once done.

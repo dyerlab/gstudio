@@ -202,3 +202,19 @@ test_that( "CDPOP loci 1 and 10 are not confused", {
   expect_equal( as.character( cd[["Locus-1"]] ), "0:1" )
   expect_equal( as.character( cd[["Locus-10"]] ), "1:1" )
 })
+
+test_that( "big column imports (> 499 loci) report progress and close the bracket", {
+  withr::local_seed( 42 )
+  n_loci <- 1000
+  geno <- matrix( sample( c("A:A","A:B","B:B"), 5 * n_loci, replace = TRUE ),
+                  nrow = 5 )
+  df <- data.frame( ID = 1:5, geno, stringsAsFactors = FALSE )
+  f <- withr::local_tempfile( fileext = ".csv" )
+  write.csv( df, f, row.names = FALSE )
+  msgs <- testthat::capture_messages(
+    data <- read_population( f, type = "separated", locus.columns = 2:( n_loci + 1 ) )
+  )
+  out <- paste( msgs, collapse = "" )
+  expect_match( out, "Big Column Import \\[ 0 500 1000 \\]" )
+  expect_equal( length( column_class( data, "locus" ) ), n_loci )
+})

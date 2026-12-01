@@ -30,7 +30,7 @@ centroid_variance <- function( x, grouping ){
 
   
   for( i in 1:K ){
-    xp <- x[ grouping == grps[i],]
+    xp <- x[ grouping == grps[i], , drop = FALSE]
     ret[i] <- sum(diag(cov(xp)))
   }
 

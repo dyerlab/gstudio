@@ -81,3 +81,13 @@ test_that( "popgraph() checks its input", {
   expect_error( suppressWarnings( popgraph( mv, grp ) ),
                 "constant within groups" )
 })
+
+test_that( "popgraph() keeps a matrix when only one rotated variable survives", {
+  withr::local_seed( 1 )
+  groups <- factor( rep( LETTERS[1:4], each = 10 ) )
+  v <- rnorm( 40 ) + as.numeric( groups )
+  x <- cbind( v, 2 * v )   # rank 1: a single non-trivial principal component
+  expect_no_error( suppressWarnings( g <- popgraph( x, groups ) ) )
+  expect_s3_class( g, "popgraph" )
+  expect_equal( length( igraph::V( g ) ), 4 )
+})

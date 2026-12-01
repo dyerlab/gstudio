@@ -188,10 +188,8 @@ genetic_diversity <- function( x, stratum=NULL, loci=NULL, mode=c("A","Ae","A95"
         val <- Pe(x[[locus]], ...)
       else if( mode == "sh")
         val <- Sh(x[[locus]])
-      else if( mode == "pex")
+      else  # mode == "pex"; modes are validated on entry
         val <- Pex(x[[locus]])
-      else
-        stop(paste("The type of diversity measure '", mode, "' you requested was not recognized.", sep=""))
 
       ret <- rbind( ret, data.frame(Locus=locus, Value=val ) )
 

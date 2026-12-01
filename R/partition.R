@@ -25,10 +25,6 @@ partition <- function( x, stratum="Population" ){
   if( !(stratum %in% names(x) ) )
     stop(paste("Cannot find '",stratum,"' in the column names of your Population."))
   
-  if( inherits(x, "grouped_df") ) {
-    x <- as.data.frame(x)
-  }
-
   ret <- list()
   lvls <- sort( unique( x[[stratum]]) )
   

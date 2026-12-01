@@ -18,6 +18,9 @@ test_that("tests",{
   ret <- to_kml(graph)
   
   expect_that( ret, is_a("character")) 
+  expect_length( ret, 1 )
+  expect_match( ret, "^<\\?xml|<kml" )
+  expect_match( ret, paste0( "<name>", V(graph)$name[1], "</name>" ), fixed = TRUE )
   
   
   
@@ -28,6 +31,8 @@ test_that( "to_kml() needs Longitude and writes to a file", {
   expect_error( to_kml( igraph::delete_vertex_attr( g, "Longitude" ) ),
                 "Longitude" )
   f <- withr::local_tempfile( fileext = ".kml" )
-  to_kml( g, f )
+  ret <- withVisible( to_kml( g, f ) )
+  expect_false( ret$visible )
+  expect_identical( ret$value, paste( readLines( f ), collapse = "\n" ) )
   expect_match( paste( readLines( f ), collapse = "" ), "<kml" )
 })

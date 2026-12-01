@@ -54,7 +54,7 @@ popgraph <- function( x, groups, alpha=0.05, tol=1.0e-4 ) {
   
   # rotate all data and keep stuff that is not invariant.
   pcfit <- prcomp(x,retx=TRUE)
-  mv <-pcfit$x[,pcfit$sdev > tol] 
+  mv <- pcfit$x[, pcfit$sdev > tol, drop = FALSE]
   
   P <- ncol(mv)
   Pop.priors <- as.numeric(table(groups)/N)
@@ -78,7 +78,7 @@ popgraph <- function( x, groups, alpha=0.05, tol=1.0e-4 ) {
 
   scaling <- diag(1/sigma.w,,P)
   fac <- 1/(N-K)
-  X <- sqrt(fac) * (mv - pop.means[groups,]) %*% scaling
+  X <- sqrt(fac) * (mv - pop.means[groups,, drop=FALSE]) %*% scaling
   X.s <- svd(X, nu = 0)
   rank <- sum(X.s$d > tol)
   rank_within <- rank
@@ -86,13 +86,13 @@ popgraph <- function( x, groups, alpha=0.05, tol=1.0e-4 ) {
     warning( paste( (P-rank),
                     " variables are collinear and being dropped from the discriminant rotation.",
                     sep=""))
-  scaling <- scaling %*% X.s$v[, 1:rank] %*% diag(1/X.s$d[1:rank],,rank)
+  scaling <- scaling %*% X.s$v[, 1:rank, drop=FALSE] %*% diag(1/X.s$d[1:rank],,rank)
   mu <- colSums(Pop.priors %*% pop.means)
   X <- sqrt((N * Pop.priors)/(K-1)) * scale(pop.means, center=mu, scale=FALSE) %*% scaling
   X.s <- svd(X, nu = 0)
   rank <- sum(X.s$d > tol * X.s$d[1L])
   rank_between <- rank
-  scaling <- scaling %*% X.s$v[, 1L:rank]
+  scaling <- scaling %*% X.s$v[, 1L:rank, drop=FALSE]
   
   means <- colMeans(pop.means)
   LDValues <- scale( mv, center=means, scale=FALSE ) %*% scaling

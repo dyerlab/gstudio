@@ -116,8 +116,9 @@ to_kml <- function( graph, file ) {
   ret <- c(ret, "\t</Document>\n</kml>")
   ret <- paste( ret, collapse="\n")
   
-  if( !missing(file))
+  if( !missing(file) ) {
     write(ret,file)
-  else
-    return("the graph contents")
+    return( invisible(ret) )
+  }
+  return( ret )
 }

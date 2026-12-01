@@ -14,6 +14,8 @@
 #' head(fm)
 
 frequency_matrix <- function( x, stratum="Population", loci=NULL ) {
+  if( missing(x))
+    stop("You must pass a data.frame to this function")
   if( is(x, "data.frame") ) {
     stratum <- .detect_stratum(x, stratum, default = "Population", explicit = !missing(stratum))
     x <- .plain_df(x)
@@ -21,8 +23,6 @@ frequency_matrix <- function( x, stratum="Population", loci=NULL ) {
   
   if( !(stratum %in% names(x)))
     stop("You must pass the name of the column you have your stratum names located")
-  if( missing(x))
-    stop("You must pass a data.frame to this function")
   if( is.null(loci))
     loci <- column_class(x,"locus")
   locus_names <- column_class(x,"locus")

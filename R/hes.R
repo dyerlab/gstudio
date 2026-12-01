@@ -30,47 +30,22 @@ Hes <- function( x, stratum="Population", small.N=FALSE, do.multilocus = TRUE ) 
       stop("Cannot estimate expected heterozygosity if there are no loci...")
     
     ret <- data.frame( Locus=locus_names, Hes=0 )
-    k <- length(locus_names)
-    if( is.null( stratum ) ) {
-      for( i in 1:k) {
-        ret$Hes[i] <- Hes( x[[locus_names[i]]], small.N=small.N )  
-      }
-    } else {
-      hos <- Hos( x, stratum=stratum )
-      cts <- genotype_counts(x, stratum)
-      K <- nrow(cts)
-      if( !is.null(stratum)) {
-        freqs <- frequencies( x, stratum=stratum)
-      }
-      else {
-        freqs <- frequencies( x )        
-      }
+    hos <- Hos( x, stratum=stratum )
+    cts <- genotype_counts(x, stratum)
+    K <- nrow(cts)
+    freqs <- frequencies( x, stratum=stratum)
 
-      for( locus in locus_names ) {
-          nbar <-  harmonic_mean(cts[[locus]])
-          xki <- freqs[ freqs$Locus==locus, ]
-          x2ibar <- unlist(by( xki$Frequency, xki$Allele, function(x) sum(x^2/K) ))
-          hs <- nbar/(nbar-1) * ( 1 - sum(x2ibar) - hos$Hos[ hos$Locus==locus]/(2*nbar) )
-          if( !is.null(stratum)){
-            ret$Hes[ ret$Locus == locus ] <- hs 
-            ret$He <- NULL
-          }
-          else {
-            ret$Hes[ ret$Locus == locus ] <- hs
-          }
-      }
-      
-      if( length(locus_names) > 1 ){
-        if( !is.null( locus_names ) ){
-          hes <- ret$Hes[ !is.na(ret$Hes)]
-          k <- length(hes)
-          if( do.multilocus ) { 
-            ret <- rbind( ret, data.frame(Locus="Multilocus",Hes=sum(hes)/k))
-          }
-        }
-      }
-        
-      
+    for( locus in locus_names ) {
+      nbar <-  harmonic_mean(cts[[locus]])
+      xki <- freqs[ freqs$Locus==locus, ]
+      x2ibar <- unlist(by( xki$Frequency, xki$Allele, function(x) sum(x^2/K) ))
+      hs <- nbar/(nbar-1) * ( 1 - sum(x2ibar) - hos$Hos[ hos$Locus==locus]/(2*nbar) )
+      ret$Hes[ ret$Locus == locus ] <- hs
+    }
+
+    if( length(locus_names) > 1 && do.multilocus ) {
+      hes <- ret$Hes[ !is.na(ret$Hes)]
+      ret <- rbind( ret, data.frame(Locus="Multilocus",Hes=sum(hes)/length(hes)))
     }
     
     return( ret )

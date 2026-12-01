@@ -21,8 +21,6 @@ mutate_loci <- function(data, mutation = NULL) {
     stop("mutation must be a mutation_model object.")
 
   locus_cols <- column_class(data, "locus")
-  if (any(is.na(locus_cols)))
-    return(data)
 
   for (col in locus_cols) {
     data[[col]] <- .mutate_locus_vector(data[[col]], mutation)

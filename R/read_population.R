@@ -130,15 +130,16 @@ read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", h
     locus.columns <- seq(min(locus.columns), (max(locus.columns)-1), by=2 )
   
   ctr <- 0
-  if( length(locus.columns) > 499 ) {
+  big_import <- length(locus.columns) > 499
+  if( big_import ) {
     message("gstudio: Big Column Import [ 0", appendLF = FALSE)
   }
   
   # read them in column-wise
   for( locCol in locus.columns ){
     
-    if( ctr > 0 ) {
-      ctr <- ctr + 1       
+    if( big_import ) {
+      ctr <- ctr + 1
       if( (ctr %% 500 ) == 0 ) {
         message(" ", ctr, appendLF = FALSE)
       }
@@ -164,7 +165,7 @@ read_population <- function( path, type, locus.columns, phased=FALSE, sep=",", h
     ret[[locus_name]] <- tmp  
   }
   
-  if( ctr > 0 ) {
+  if( big_import ) {
     message(" ]")
   }
   

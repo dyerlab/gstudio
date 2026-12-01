@@ -50,6 +50,7 @@ Suggests:
     leaflet,
     leaflet.minicharts,
     parallel,
-    terra
+    terra,
+    withr
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1
