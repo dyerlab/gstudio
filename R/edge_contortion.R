@@ -50,13 +50,9 @@ edge_contortion <- function( graph, latitude="Latitude", longitude="Longitude", 
   C <- G - P
   
   idx <- igraph::ends(graph, E(graph), names=FALSE)
-  igraph::E(graph)$contortion <- 0
-  igraph::E(graph)$stretch <- ""
-  for( i in 1:nrow(idx) ) {
-    val <- C[idx[i,1],idx[i,2]]
-    igraph::E(graph)$contortion[i] <- val
-    igraph::E(graph)$stretch[i] <- ifelse( igraph::E(graph)$contortion[i] > 0 , "Compressed", "Extended")
-  }
+  contortion <- C[idx]
+  igraph::E(graph)$contortion <- contortion
+  igraph::E(graph)$stretch <- ifelse( contortion > 0, "Compressed", "Extended" )
 
   return( graph )
 }

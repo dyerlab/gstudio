@@ -83,7 +83,7 @@ genetic_distance <- function( x, stratum="Population", mode, ... ){
     ret <- dist_amova(x)
   
   else if( mode == "bray"){
-    x[[stratum]] <- 1:length(x[,1])
+    x[[stratum]] <- seq_along(x[,1])
     ret <- dist_bray(x=x,stratum=stratum)
   }
   

@@ -2,7 +2,9 @@
 #'
 #' This function uses a permutation test to look at edge stability.  What we 
 #'  do is resample individuals and re-estimate the topology several times. This
-#'  provides an estimate of edge stability.
+#'  provides an estimate of edge stability.  Every stratum needs at least 4
+#'  individuals (the size below which \code{popgraph} warns); smaller strata
+#'  stop with an error naming them, so drop or merge them first.
 #' @param data The raw multivariate data as submitted to \code{popgraph}
 #' @param groups The grouping of the data into nodes as submitted to \code{popgraph}
 #' @param nboot The number of times to bootstrap the individuals per group (default 999)
@@ -23,7 +25,20 @@ permute_popgraph <- function( data, groups, nboot = 999, ... ){
     stop("You need to have data of the same size to use this function.")
   if( !is(groups,"factor"))
     groups <- factor(groups)
-  
+  groups <- droplevels(groups)
+
+  # Resampling a stratum of fewer than 4 individuals with replacement often
+  # gives copies of one or two genotypes and no estimate of within-stratum
+  # variance (popgraph() warns below this size), so refuse to bootstrap it.
+  n_per <- table(groups)
+  if( any( n_per < 4 ) ) {
+    small <- n_per[ n_per < 4 ]
+    stop( "permute_popgraph() needs at least 4 individuals in every stratum to ",
+          "bootstrap the graph; too few in: ",
+          paste0( names(small), " (n = ", as.integer(small), ")", collapse = ", " ),
+          ". Drop or merge these strata first.", call. = FALSE )
+  }
+
   strata <- levels(groups)
   K <- length(strata)
   A <- matrix(0,K,K)
@@ -57,7 +72,7 @@ permute_popgraph <- function( data, groups, nboot = 999, ... ){
   }
 
   for( rep in 1:nboot){
-    idx <- unlist(lapply(strata_idx, function(ii) sample(ii, length(ii), replace = TRUE)),
+    idx <- unlist(lapply(strata_idx, function(ii) ii[sample.int(length(ii), replace = TRUE)]),
                   use.names = FALSE)
     graph <- withCallingHandlers( popgraph(data[idx, , drop = FALSE], groups[idx]),
                                   warning = rank_warning )

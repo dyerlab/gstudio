@@ -41,7 +41,7 @@ to_mv.locus <- function( x, ploidy=2, alleles=NA, drop.allele=FALSE, leave.as.na
   # asking for vector of values
   if( length(x) > 1 ) {
     ret <- matrix( 0, nrow=length(x), ncol=length(alleles) )
-    for( i in 1:length(x))
+    for( i in seq_along(x))
       ret[i,] <- to_mv.locus( x[i], alleles=alleles, ploidy=ploidy, drop.allele=drop.allele, leave.as.na=leave.as.na ) 
     colnames(ret) <- alleles
     if( drop.allele & ncol(ret)>1)

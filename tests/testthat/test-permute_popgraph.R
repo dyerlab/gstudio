@@ -35,3 +35,25 @@ test_that( "permute_popgraph() muffles per-replicate rank warnings and tallies t
                     "rank-reduction adjustment" )
   )
 })
+
+
+test_that( "permute_popgraph() stops on strata with fewer than 4 individuals", {
+  data(arapat)
+  mv <- to_mv(arapat)
+  groups <- as.character( arapat$Population )
+  small <- names( which( table( groups ) > 4 ) )[1:2]
+  keep <- c( which( groups == small[1] )[1], which( groups == small[2] )[1:3],
+             which( !( groups %in% small ) ) )
+  expect_error( permute_popgraph( mv[keep, ], groups[keep], nboot = 2 ),
+                paste0( "too few in: ", small[1], " \\(n = 1\\), ",
+                        small[2], " \\(n = 3\\)" ) )
+})
+
+
+test_that( "permute_popgraph() ignores unused levels of groups", {
+  s <- simulate_small_graph()
+  groups <- factor( s$groups, levels = c( levels( factor( s$groups ) ), "Empty" ) )
+  set.seed( 2 )
+  expect_s3_class( suppressMessages( permute_popgraph( s$data, groups, nboot = 2 ) ),
+                   "popgraph" )
+})

@@ -105,7 +105,8 @@ mutate_loci <- function(data, mutation = NULL) {
       return(NULL)
     }
     possible <- setdiff(seq_len(mutation$k), num_val)
-    new_val <- sample(possible, 1)
+    # index into possible: sample(n, 1) on a single value n draws from 1:n
+    new_val <- possible[sample.int(length(possible), 1L)]
     return(.zero_pad(new_val, nchar_allele))
   }
 

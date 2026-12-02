@@ -61,7 +61,7 @@ decorate_graph <- function( graph, data, stratum="Population" ) {
   else if( is(data, "matrix") ) {
     
     prob <- rep(0,length(E(graph)))
-    for( i in 1:length(E(graph))){
+    for( i in seq_len( igraph::ecount( graph ) ) ) {
       e <- ends(graph, i, names=FALSE)
       prob[i] <- data[e[1],e[2]]
     }

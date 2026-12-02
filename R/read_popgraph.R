@@ -33,7 +33,7 @@ read_popgraph <- function( file, sep="\t" ) {
   raw1 <- raw[i:j,]
   
   # go through the edges 
-  for( i in 1:length(raw1[,1])){
+  for( i in seq_along(raw1[,1])){
     row <- raw1[i,]    
     fidx <- which( names == row[1,1] )
     tidx <- which( names == row[1,2] )

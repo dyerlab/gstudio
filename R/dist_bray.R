@@ -26,7 +26,7 @@ dist_bray <- function( x, stratum="Population" ) {
   # Special case where x is passed a locus object, this 
   #   will assume that we are talking about individual Bray Curtis distance
   if( is(x,"locus") ) {
-    x <- data.frame(Locus=x,Population=1:length(x))
+    x <- data.frame(Locus=x,Population=seq_along(x))
     stratum <- "Population"
   }
   

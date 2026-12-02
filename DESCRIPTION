@@ -25,8 +25,8 @@ Description: Provides classes and functions for the spatial analysis of
     supported through 'sf', 'ggplot2', and interactive 'leaflet' maps.
 URL: https://github.com/dyerlab/gstudio, https://dyerlab.github.io/gstudio/
 BugReports: https://github.com/dyerlab/gstudio/issues
-Version: 1.16.0
-Date: 2026-11-28
+Version: 1.16.1
+Date: 2026-12-02
 LazyLoad: true
 Encoding: UTF-8
 Depends:

@@ -74,8 +74,21 @@ covr::report( cov )          # interactive line-by-line HTML
 - [x] `partition()`: `grouped_df` branch (`.plain_df()` already ungroups).
 - [x] `frequency_matrix()`: `missing(x)` check after `x` is already used
   (moved to the top rather than removed).
-- [ ] `to_geojson()`: no-properties branch (`name` is always a property).
-  Decided to leave: it's correct general code, just unreachable today.
+- [x] `to_geojson()`: no-properties branch (`name` is always a property).
+  Rewritten 2026-12-02: features are built as separate node / edge lists
+  and joined with `paste( collapse = ",\n" )`, so the output is always
+  valid JSON. Fixed a zero-edge graph (`1:nrow(dfe)` ran on rows 1 and 0,
+  writing NA / empty features), string escaping and NA -> `null` via
+  `jsonlite`; edges keep lowercase `from` / `to` as properties.
+- [x] Same zero-length `1:n` pattern elsewhere (2026-12-02): `to_json()`
+  (also rewritten with `jsonlite`), `decorate_graph()`
+  matrix branch, `edge_contortion()` (vectorized), `spiderplot_data()`
+  (vectorized with `match()`), and a `bins` length check in
+  `genetic_autocorrelation()`. `to_html()` never passed
+  `forJS = TRUE`, so its page had no `myjson` to parse; removed it (and
+  `write_popgraph( format = "html" )`, `to_json( forJS = )` and the D3
+  templates). The other `1:K`
+  loops count strata / loci / individuals and are never zero there.
 - [x] `mutate_loci()`: `any(is.na(locus_cols))` — `column_class()` never
   returns `NA` now.
 

@@ -128,7 +128,7 @@ locus <- function( x, type="codom", phased=FALSE ){
 #'
 as.list.locus <- function( x, ... ) {
   ret <- list()
-  for( i in 1:length( x )) { 
+  for( i in seq_along( x )) { 
     ret[[i]] <- x[i]
   }
   ret
@@ -386,7 +386,7 @@ rep.locus <- function( x, times,... ){
     # mother and offspring different
     else {
       mom_allele <- which( off==int)[1]
-      offidx <- 1:length(off)
+      offidx <- seq_along(off)
       
       ret <- locus( off[ offidx[ offidx != mom_allele]])
       return(ret) 

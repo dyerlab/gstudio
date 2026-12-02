@@ -16,7 +16,10 @@ A textual version of the popgraph
 }
 \description{
 This is a convenience function to convert a population graph
-  object into GeoJSON format for inclusion into ArcGIS Online
+  object into GeoJSON format for inclusion into ArcGIS Online.
+  Nodes become \code{Point} features (with the stratum name as the
+  \code{name} property) and edges become \code{LineString} features
+  (with \code{from}, \code{to} and any edge attributes as properties).
 }
 \examples{
 data(lopho)

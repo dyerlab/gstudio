@@ -33,8 +33,8 @@ parent_finder <- function( df, ID="ID", OffID="OffID"){
   
   ret <- data.frame( ID=NULL, OffID=NULL, ParentID=NULL, T=NULL)
   
-  for( i in 1:nrow(offs)){
-    for( j in 1:nrow(adults)) {
+  for( i in seq_len(nrow(offs))){
+    for( j in seq_len(nrow(adults))) {
       t <- transition_probability( offs[i,], adults[j,], multilocus=TRUE )
       if( t > 0 ) {
         ret <- rbind( ret, data.frame(ID=offs[[ID]][i], OffID=offs[[OffID]][i], ParentID=adults[[ID]][j], T=t ))

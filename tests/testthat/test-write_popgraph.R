@@ -125,7 +125,7 @@ test_that( "write_popgraph() writes every supported format", {
   dir <- withr::local_tempdir()
   expect_error( write_popgraph( g, file.path( dir, "x" ), format = "bogus" ),
                 "Unrecognized output format" )
-  for( fmt in c( "json", "html", "kml", "pgraph", "adjacency", "paths",
+  for( fmt in c( "json", "kml", "pgraph", "adjacency", "paths",
                  "weights", "graphml", "pajek" ) ) {
     f <- file.path( dir, paste0( "g.", fmt ) )
     write_popgraph( g, f, format = fmt )

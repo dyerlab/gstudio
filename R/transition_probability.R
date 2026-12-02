@@ -48,7 +48,7 @@
 #' transition_probability( off, mom, freqs = freqs )
 transition_probability <- function( off, mom, dad , freqs, multilocus=TRUE){
   
-  if( class(off) != class(mom) )
+  if( !identical( class(off), class(mom) ) )
     stop("You need to pass either a set of 'locus' or 'data.frame' objects to this function.")
   
   ret <- NA

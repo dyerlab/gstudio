@@ -47,10 +47,10 @@ to_genepop <- function( df, stratum="Population") {
     ctr <- ctr + 1
     
     pop <- pops[[popname]]
-    for( i in 1:nrow(pop)){
+    for( i in seq_len(nrow(pop))){
       row <- paste(popname,",",sep="")
       l <- character(length(loci))
-      for( j in 1:length(l))
+      for( j in seq_along(l))
         l[j] <- to_fixed_locus(pop[[loci[j]]][i], digits=digits)
       
       ret[ctr] <- paste(row,paste(l,collapse=" "),sep=" ")

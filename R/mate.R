@@ -36,7 +36,7 @@ mate <- function( mom, dad=NULL, N=1 ){
     
   if( is.null(dad) ) {
     dad <- mom  
-    dad <- dad[ order(sample(1:nrow(mom),size=nrow(mom),replace=FALSE)),]
+    dad <- dad[ order(sample.int(nrow(mom),size=nrow(mom),replace=FALSE)),]
   }
     
   

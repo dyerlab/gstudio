@@ -43,10 +43,10 @@ alleles.locus <- function ( x, all=TRUE ) {
       ncol <- max( unlist( lapply(lst,length)))
       if( ncol ){
         ret <- matrix(NA,nrow=length(lst), ncol=ncol)
-        for( i in 1:length(lst)){
+        for( i in seq_along(lst)){
           rep <- lst[[i]]
           if( length(rep) > 0)
-            ret[i,1:length(rep)] <- lst[[i]]
+            ret[i,seq_along(rep)] <- lst[[i]]
         }
       }
     }  

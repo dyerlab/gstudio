@@ -86,7 +86,7 @@ paternity <- function( offspring, mother, fathers, ID="ID", OffID="OffID", stric
       ret <- rbind( ret, oret )
   }
   ret <- ret[ order( ret[,1], ret[,2], -ret[,4]),]
-  rownames(ret) <- 1:length(rownames(ret))
+  rownames(ret) <- seq_along(rownames(ret))
   
   if( strict )
     ret <- ret[ret$Fij==1,]

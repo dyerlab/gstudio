@@ -1,3 +1,17 @@
+gstudio 1.16.1 - 20261202
+------------------
+* [CHANGE] (1.16.1) permute_popgraph() stops with an error naming every stratum with fewer than 4 individuals (the size below which popgraph() warns), since resampling such strata with replacement gives no estimate of within-stratum variance.  Unused factor levels in groups are dropped first.
+* [FIX] (1.16.1) permute_popgraph(): a stratum of one individual is resampled from itself; sample() on its single row index drew from every row up to that index, so other strata's individuals entered the bootstrap.
+* [FIX] (1.16.1) mutate_loci() and simulate_pop() under mutation_model(model = "kam", k = 2): every mutation changes the allele; half of them left it unchanged, for the same sample() reason.
+* [FIX] (1.16.1) transition_probability() compares the classes of off and mom as a whole, so objects with more than one class no longer give a condition of length > 1.
+* [FIX] (1.16.1) to_geojson(): the output is always valid JSON.  A graph with no edges no longer writes NA / empty LineString features, strings are escaped, and missing values are written as null.  Edge features keep from and to as properties.
+* [FIX] (1.16.1) to_json(): a graph with no edges no longer fails, and the output is always valid JSON (strings escaped, missing values written as null).  Links come from the edge list, so they follow edge order.  With file = the text is also returned invisibly.
+* [REMOVE] (1.16.1) to_html(), write_popgraph(format = "html") and to_json(forJS = ), with their D3 v2 page templates.  The page had not drawn since the popgraph merge (it never defined the myjson string its script parsed) and laid nodes out by force, not by location.  forJS = TRUE only served that page, wrapping the JSON as var myjson = '...'.  For an interactive view, pass to_json() to your own D3 code or use a package such as visNetwork.
+* [FIX] (1.16.1) decorate_graph() with a matrix and edge_contortion() accept graphs with no edges.
+* [FIX] (1.16.1) spiderplot_data(): an empty paternity() result returns an empty table; an offspring with no assigned father gets NA end coordinates instead of an error; df must have every named column (ID, OffID, longitude, latitude).
+* [FIX] (1.16.1) genetic_autocorrelation() gives a clear error when bins has fewer than two boundaries.
+* [CHANGE] (1.16.1) Loops over 1:length(), 1:nrow() and 1:ncol() use seq_along() and seq_len(), so empty inputs give empty loops instead of iterating over c(1, 0).
+
 gstudio 1.16.0 - 20261128
 ------------------
 * [ADD] (1.16.0) hwe.test(method = c("chisq", "exact"), B = 10000): an exact test of HWE conditional on the observed allele counts, exact for two alleles (Wigginton et al. 2005) and a Monte Carlo p-value from B permutations for more (Guo & Thompson 1992).  When expected genotype counts are below 5, the chi-square warning names the affected tests and the call to re-run with method = "exact".

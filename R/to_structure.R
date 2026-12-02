@@ -32,11 +32,11 @@ to_structure <- function( df, stratum="Population") {
   
   pop <- as.character(as.numeric(factor(df[[stratum]])))
   
-  for( i in 1:nrow(df)){
+  for( i in seq_len(nrow(df))){
     t <- character(length(locus_names))
     b <- character(length(locus_names))
     
-    for( j in 1:length(locus_names)){
+    for( j in seq_along(locus_names)){
       a <- alleles( df[[locus_names[j]]][i] )
       if( length(a)==2 ){
         t[j] <- as.character(a[1])

@@ -54,3 +54,11 @@ null_design_data <- function() {
   d <- droplevels( d[d$Population %in% levels( d$Population )[1:8], ] )
   list( d = d, lat = tapply( d$Latitude, d$Population, mean ) )
 }
+
+
+# The same popgraph with every edge removed (class kept).
+edgeless <- function( graph ) {
+  e <- igraph::delete_edges( graph, igraph::E( graph ) )
+  class( e ) <- class( graph )
+  e
+}

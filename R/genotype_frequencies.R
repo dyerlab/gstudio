@@ -46,7 +46,7 @@ genotype_frequencies <- function( x, suppress_warnings=FALSE ) {
   f <- frequencies( x ) 
   expected.freq <- f$Frequency %*% t(f$Frequency)
   
-  for( i in 1:nrow(f)){
+  for( i in seq_len(nrow(f))){
     for( j in i:nrow(f)){
       g <- paste(sort(c(f$Allele[i],f$Allele[j])),collapse=":")
       if( !(g %in% ret$Genotype ) )

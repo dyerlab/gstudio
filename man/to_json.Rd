@@ -4,18 +4,20 @@
 \alias{to_json}
 \title{Converts to json representation}
 \usage{
-to_json(graph, file, forJS = FALSE)
+to_json(graph, file)
 }
 \arguments{
 \item{graph}{An object of type \code{igraph}}
 
 \item{file}{A file to write the output to (default missing)}
-
-\item{forJS}{A flag to indicate putting a 'var myjson = ' part 
-the file.}
 }
 \value{
-A textual json representation of the graph
+A textual json representation of the graph, with
+ \code{nodes} (every vertex attribute, plus \code{group = "All"} when
+ the graph has none) and \code{links} (zero-based \code{source} and
+ \code{target} indices and the edge \code{weight}, 1 when the graph
+ is unweighted).  When \code{file} is given the text is also written
+ there and returned invisibly.
 }
 \description{
 This is a nice function that takes a graph structure

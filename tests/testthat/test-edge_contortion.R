@@ -28,3 +28,27 @@ test_that( "edge_contortion() needs coordinates on the nodes", {
   P <- matrix( 1, igraph::vcount( lopho ), igraph::vcount( lopho ) )
   expect_error( edge_contortion( lopho, P = P ), "latitude & longitude" )
 })
+
+test_that( "edge_contortion() matches the element-wise contortion", {
+  g <- geo_popgraph()
+  coords <- cbind( igraph::V( g )$Longitude, igraph::V( g )$Latitude )
+  P <- as.matrix( dist( coords ) )
+  out <- edge_contortion( g, P = P )
+
+  G <- as.matrix( igraph::as_adjacency_matrix( g, attr = "weight" ) )
+  G <- G / sum( G )
+  P[G == 0] <- 0
+  C <- G - P / sum( P )
+  ends <- igraph::ends( g, igraph::E( g ), names = FALSE )
+  expect_equal( igraph::E( out )$contortion, C[ends] )
+  expect_equal( igraph::E( out )$stretch,
+                ifelse( C[ends] > 0, "Compressed", "Extended" ) )
+})
+
+test_that( "edge_contortion() handles a graph with no edges", {
+  g <- edgeless( geo_popgraph() )
+  igraph::E( g )$weight <- numeric( 0 )
+  coords <- cbind( igraph::V( g )$Longitude, igraph::V( g )$Latitude )
+  out <- edge_contortion( g, P = as.matrix( dist( coords ) ) )
+  expect_equal( igraph::ecount( out ), 0 )
+})

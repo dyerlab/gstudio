@@ -93,3 +93,10 @@ test_that( "transition_probability() input checks", {
                                         freqs = freqs ),
                 "only defined for diploid" )
 })
+
+
+test_that( "transition_probability() compares multi-class objects as a whole", {
+  off <- data.frame( L = locus( c( "1", "2" ) ) )
+  mom <- structure( off, class = c( "tbl_df", "tbl", "data.frame" ) )
+  expect_error( transition_probability( off, mom ), "'locus' or 'data.frame'" )
+})

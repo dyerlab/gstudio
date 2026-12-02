@@ -30,7 +30,7 @@ Hi <- function( x ) {
   
   ret <- length( locus_names) - rowSums( is.na( x[,locus_names,drop=FALSE] ) )  
   
-  for( i in 1:nrow(x)){ 
+  for( i in seq_len(nrow(x))){ 
     row <- x[i,locus_names,drop=FALSE]
     nHet <- sum(is_heterozygote(locus(as.vector(unlist( row )), type="separated") ))
     if( ret[i] > 0 ) { 

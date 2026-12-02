@@ -31,3 +31,9 @@ test_that("genetic_autocorrelation calculates autocorrelation and permutations",
   expect_true(all(!is.na(res_perm$p.value)))
   expect_true(all(res_perm$p.value > 0 & res_perm$p.value <= 1))
 })
+
+test_that( "genetic_autocorrelation() needs at least one distance class", {
+  P <- matrix( c( 0, 1, 1, 0 ), 2, 2 )
+  expect_error( genetic_autocorrelation( P, P, bins = 1 ),
+                "at least two bin boundaries" )
+})

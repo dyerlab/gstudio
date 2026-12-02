@@ -22,7 +22,9 @@ A weighted graph where edge weights represent the proportion of times the
 \description{
 This function uses a permutation test to look at edge stability.  What we 
  do is resample individuals and re-estimate the topology several times. This
- provides an estimate of edge stability.
+ provides an estimate of edge stability.  Every stratum needs at least 4
+ individuals (the size below which \code{popgraph} warns); smaller strata
+ stop with an error naming them, so drop or merge them first.
 }
 \examples{
 data(arapat)

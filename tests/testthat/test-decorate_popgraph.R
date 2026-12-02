@@ -51,3 +51,11 @@ test_that( "decorate_graph() needs both arguments and finds a Stratum column", {
   expect_equal( igraph::V( g )$Latitude,
                 igraph::V( decorate_graph( lopho, baja ) )$Latitude )
 })
+
+test_that( "decorate_graph() with a matrix handles a graph with no edges", {
+  g <- edgeless( geo_popgraph() )
+  m <- matrix( 1, 4, 4 )
+  out <- decorate_graph( g, m )
+  expect_equal( igraph::ecount( out ), 0 )
+  expect_true( "probability" %in% igraph::edge_attr_names( out ) )
+})

@@ -119,3 +119,13 @@ test_that( "mutate_loci() rejects bare lists and skips non-numeric alleles", {
                       class = "mutation_model" )
   expect_equal( mutate_loci( df, bogus ), df )
 })
+
+test_that("KAM with k = 2 always changes the allele", {
+  # possible states are setdiff(1:2, current), a single value; sample() on a
+  # single number n draws from 1:n, so half the mutations used to be no-ops
+  set.seed(3)
+  pop <- data.frame(Population = rep("A", 50),
+                    Loc1 = rep(locus(c("01", "01")), 50))
+  result <- mutate_loci(pop, mutation_model(rate = 1.0, model = "kam", k = 2))
+  expect_setequal(alleles(result$Loc1, all = FALSE), "02")
+})

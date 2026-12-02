@@ -25,7 +25,6 @@ write_popgraph(
   \item{json}{Save as JSON format}
   \item{kml}{Save to KML format to view in GoogleEarth}
   \item{graphml}{Save as Graph Markup Language}
-  \item{html}{Save to an interactive html format viewable in your browser}
   \item{pajek}{Save as input to Pajek}
   \item{pgraph}{Save as input for GeneticStudio (default)}
   \item{adjacency}{Saves as an adjacency matrix in csv format}

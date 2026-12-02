@@ -11,7 +11,6 @@
 #'    \item{json}{Save as JSON format}
 #'    \item{kml}{Save to KML format to view in GoogleEarth}
 #'    \item{graphml}{Save as Graph Markup Language}
-#'    \item{html}{Save to an interactive html format viewable in your browser}
 #'    \item{pajek}{Save as input to Pajek}
 #'    \item{pgraph}{Save as input for GeneticStudio (default)}
 #'    \item{adjacency}{Saves as an adjacency matrix in csv format}
@@ -38,7 +37,7 @@ write_popgraph <- function(graph, file, format = "pgraph",
   if (!is(graph, "popgraph"))
     stop("This requires a popgraph object")
 
-  if (!(format %in% c("jgf","json","kml","graphml","html","pajek","pgraph",
+  if (!(format %in% c("jgf","json","kml","graphml","pajek","pgraph",
                        "adjacency","paths","weights")))
     stop("Unrecognized output format.")
 
@@ -48,7 +47,6 @@ write_popgraph <- function(graph, file, format = "pgraph",
   switch(format,
     jgf       = to_jgf(graph, file, label = label, loci = loci, ...),
     json      = to_json(graph, file),
-    html      = to_html(graph, file),
     kml       = to_kml(graph, file),
     pgraph    = to_pgraph(graph, file),
     adjacency = {

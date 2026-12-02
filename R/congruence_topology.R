@@ -29,7 +29,7 @@ congruence_topology <- function( graph1, graph2, warn.nonoverlap=TRUE ) {
     warning("These two topologies have non-overlapping node sets!  Careful on interpretation.")
   
   nodes <- igraph::V(graph1)$name
-  for( i in 1:length(nodes)){
+  for( i in seq_along(nodes)){
     if( !(nodes[i] %in% igraph::V(graph2)$name))
       nodes[i] <- NA
   }

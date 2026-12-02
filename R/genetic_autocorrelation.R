@@ -49,6 +49,9 @@ genetic_autocorrelation <- function(P, G, bins, perms = 0) {
   if (any(dim(P) != dim(G)))
     stop("Need both P and G to have the same dimensionality for genetic_autocorrelation()")
 
+  if (length(bins) < 2)
+    stop("Need at least two bin boundaries (one distance class) for genetic_autocorrelation()")
+
   C <- dist2cov(G)
   ret <- data.frame(
     From = bins[1:(length(bins) - 1)],
