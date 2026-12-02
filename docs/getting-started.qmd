@@ -8,8 +8,8 @@ The `gstudio` package is available from GitHub and can be installed using the `d
 
 ```{r}
 #| eval: false
-install.packages( "devtools" )
-devtools::install_github( "dyerlab/gstudio" )
+install.packages( "pak" )
+pak::pak( "dyerlab/gstudio" )
 ```
 
 Once installed, load the package, along with dplyr for the pipelines used throughout this book:

@@ -64,7 +64,7 @@
     "href": "getting-started.html",
     "title": "1  Getting Started",
     "section": "",
-    "text": "1.1 Installation\nThis chapter covers the installation of gstudio, loading bundled datasets, and a quick tour of the package’s core utilities.\nThe gstudio package is available from GitHub and can be installed using the devtools package:\ninstall.packages( \"devtools\" )\ndevtools::install_github( \"dyerlab/gstudio\" )\nOnce installed, load the package, along with dplyr for the pipelines used throughout this book:\nlibrary( gstudio )\nlibrary( dplyr )\ndata( arapat )",
+    "text": "1.1 Installation\nThis chapter covers the installation of gstudio, loading bundled datasets, and a quick tour of the package’s core utilities.\nThe gstudio package is available from GitHub and can be installed using the devtools package:\ninstall.packages( \"pak\" )\npak::pak( \"dyerlab/gstudio\" )\nOnce installed, load the package, along with dplyr for the pipelines used throughout this book:\nlibrary( gstudio )\nlibrary( dplyr )\ndata( arapat )",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Getting Started</span>"
     ]

@@ -15,6 +15,10 @@ A logical flag indicating if \code{x} is NA
 \description{
 Convenience function to determine if the \code{locus} object is NA
 }
+\examples{
+ x <- locus( c("A:A", "A:B", "", "B:B"), type = "separated" )
+ is.na( x )
+}
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}
 }

@@ -19,6 +19,14 @@ Provides an overload of the \code{summary} object so that when you
  put this into a \code{data.frame} and ask for a summary, it will 
  provide you a summary of genotype counts.
 }
+\examples{
+ x <- locus( c("A:A", "A:B", "A:B", "", "B:B"), type = "separated" )
+ summary( x )
+
+ # A data.frame summary shows genotype counts for each locus column
+ data(arapat)
+ summary( arapat[, c("Species", "LTRS", "WNT")] )
+}
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}
 }

@@ -190,6 +190,13 @@ print.locus <- function(x, ... ) {
 #' @param object The \code{locus} object to summarize (typically a vector).
 #' @param \dots Ignored
 #' @return A summary of the vector of \code{locus} objects in \code{object}
+#' @examples
+#'  x <- locus( c("A:A", "A:B", "A:B", "", "B:B"), type = "separated" )
+#'  summary( x )
+#'
+#'  # A data.frame summary shows genotype counts for each locus column
+#'  data(arapat)
+#'  summary( arapat[, c("Species", "LTRS", "WNT")] )
 #' @method summary locus
 #' @export
 #' @author Rodney J. Dyer \email{rjdyer@@vcu.edu}

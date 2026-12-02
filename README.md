@@ -19,7 +19,8 @@ gene flow.
 The current version is 1.16.1, for R 4.1 or later:
 
 ```r
-remotes::install_github( "dyerlab/gstudio" )
+# install.packages( "pak" )
+pak::pak( "dyerlab/gstudio" )
 ```
 
 ## Design

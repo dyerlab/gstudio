@@ -2,24 +2,25 @@
 % Please edit documentation in R/read012.R
 \name{from012}
 \alias{from012}
-\title{Imports from 012 files}
+\title{Imports from 012 files (not yet implemented)}
 \usage{
 from012(fileName)
 }
 \arguments{
-\item{fileName}{The name of the base file with the 012 encoding. This is
-typically something like 'out.012'.  This function will infer that there 
-are 2 more files in the same location, one ending in `.indiv` that will be 
-the names of the locales where the individuals were sampled, and `.pos` 
-which will indicate the contig onto which the}
+\item{fileName}{The name of the base file with the 012 encoding, typically
+something like 'out.012'.  The importer will expect two more files in the
+same location: one ending in \code{.indiv} with the names of the
+individuals, and one ending in \code{.pos} with the contig and position
+of each marker.}
 }
 \value{
-A data.frame with formatted genotypes
+\code{NULL} until the importer is implemented.
 }
 \description{
-This function reads in data that is stored in 012 format into gstudio
- and
+Placeholder for an importer of data stored in 012 format (as written by
+ \code{vcftools --012}).  It is not yet implemented and returns \code{NULL}.
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}
 }
+\keyword{internal}
