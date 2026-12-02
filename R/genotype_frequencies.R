@@ -40,7 +40,12 @@ genotype_frequencies <- function( x, suppress_warnings=FALSE ) {
   
   # remove missing data
   x <- x[ !is.na(x)]
-  
+
+  # No genotypes: an empty table rather than an error
+  if( length(x) == 0 )
+    return( data.frame( Genotype=character(0), Observed=numeric(0), Expected=numeric(0),
+                        stringsAsFactors=FALSE ) )
+
   t <- table( x )
   ret <- data.frame( Genotype=names(t), Observed=as.numeric(t), Expected=0,stringsAsFactors=FALSE)
   f <- frequencies( x ) 

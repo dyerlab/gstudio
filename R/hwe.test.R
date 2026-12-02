@@ -1,19 +1,23 @@
 #' Test for Hardy-Weinberg Equilibrium
 #'
-#' Tests observed genotype counts against Hardy-Weinberg expectations.  Two
-#'  methods are available and \emph{you} choose which one to use:
+#' Tests observed genotype counts at diploid loci against Hardy-Weinberg
+#'  expectations.  Two methods are available:
 #'  \describe{
-#'    \item{\code{"chisq"}}{(default) A chi-square goodness-of-fit test, in the
-#'      style of \code{\link[stats]{chisq.test}}.  When any expected genotype
-#'      count is below five, a continuity correction of 0.5 is applied and the
-#'      method says so.}
-#'    \item{\code{"exact"}}{An exact test conditional on the observed allele
-#'      counts.  For loci with two alleles the p-value is computed exactly
+#'    \item{\code{"exact"}}{(default) An exact test conditional on the observed
+#'      allele counts.  For loci with two alleles the p-value is computed exactly
 #'      (Wigginton et al. 2005).  For loci with three or more alleles it is
 #'      estimated from \code{B} random permutations of the observed alleles
 #'      (Guo & Thompson 1992), so call \code{set.seed()} first if you need the
 #'      result to be reproducible.}
+#'    \item{\code{"chisq"}}{A chi-square goodness-of-fit test, in the style of
+#'      \code{\link[stats]{chisq.test}}.  When any expected genotype count is
+#'      below five, a continuity correction of 0.5 is applied and the method
+#'      says so.}
 #'  }
+#'
+#'  Only diploid data can be tested: \code{hwe.test()} stops if a locus holds
+#'  haploid or polyploid genotypes.  Tests for other ploidies are not yet
+#'  implemented.
 #'
 #' @section Which method should I use?:
 #'  The chi-square test is an approximation that only holds when every
@@ -24,8 +28,9 @@
 #'  locus is in equilibrium.  When any expected count is below five,
 #'  \code{hwe.test()} warns you, names the affected loci, and suggests
 #'  re-running with \code{method = "exact"}.  The exact test is valid at any
-#'  sample size and with any allele frequencies; the chi-square test is faster
-#'  and is fine for large samples of common alleles.
+#'  sample size and with any allele frequencies, which is why it is the
+#'  default; the chi-square test is faster and is fine for large samples of
+#'  common alleles.
 #'
 #' @param x A \code{locus} vector, or a \code{data.frame} with one or more
 #'  \code{locus} columns.
@@ -33,7 +38,7 @@
 #'  locus is then tested within each stratum.  If not given, it is taken from
 #'  \code{dplyr::group_by()} when \code{x} is grouped.
 #' @param loci The loci to test (default \code{NULL} uses all).
-#' @param method Either \code{"chisq"} (default) or \code{"exact"}.  See
+#' @param method Either \code{"exact"} (default) or \code{"chisq"}.  See
 #'  \emph{Which method should I use?} below.
 #' @param B Number of random permutations used by \code{method = "exact"} for
 #'  loci with three or more alleles (default 10000).  Ignored otherwise.
@@ -49,6 +54,13 @@
 #'  \code{Locus}, \code{statistic}, \code{df}, \code{p.value} and
 #'  \code{method} (\code{statistic} and \code{df} are \code{NA} for exact
 #'  tests).
+#'
+#'  A locus with no genotypes (or a stratum with none at a locus) cannot be
+#'  tested.  That test returns \code{NA} for \code{statistic}, \code{df} and
+#'  \code{p.value}, the remaining tests still run, and a warning names every
+#'  empty test (even with \code{suppress_warnings = TRUE}).  A locus with a
+#'  single allele (in that stratum) has nothing to test and also returns
+#'  \code{NA}, without a warning; its \code{method} says it is monomorphic.
 #' @references
 #'  Guo SW, Thompson EA (1992) Performing the exact test of Hardy-Weinberg
 #'  proportion for multiple alleles. \emph{Biometrics} 48: 361-372.
@@ -63,18 +75,19 @@
 #'  data(arapat)
 #'  hwe.test( arapat$LTRS )
 #'  sonora <- arapat[ arapat$Species=="Mainland",]
-#'  hwe.test( sonora )
+#'  set.seed(1)
+#'  hwe.test( sonora, B = 2000 )
 #'  hwe.test( arapat, stratum="Species", loci="LTRS", suppress_warnings=TRUE )
 #'
-#'  # A locus in equilibrium that carries one rare allele: the chi-square
-#'  # test warns that its approximation is unreliable here ...
+#'  # A locus in equilibrium that carries one rare allele.  The exact test
+#'  # (the default) handles it ...
 #'  x <- locus( c( rep("A:A", 81), rep("A:B", 18), "B:B", "A:C" ),
 #'              type = "separated" )
-#'  hwe.test( x )
-#'  # ... so re-run it with the exact test, as the warning suggests
 #'  set.seed(1)
-#'  hwe.test( x, method = "exact", B = 2000 )
-hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
+#'  hwe.test( x, B = 2000 )
+#'  # ... while the chi-square test warns that its approximation is unreliable
+#'  hwe.test( x, method = "chisq" )
+hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("exact", "chisq"),
                       B=10000, suppress_warnings=FALSE ){
 
   dname <- deparse1(substitute(x))
@@ -100,13 +113,24 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
   if( !all(loci %in% all_loci) )
     stop("You are asking for loci not present in the data passed to hwe.test().")
 
+  # Diploid data only (missing genotypes are ignored)
+  not_diploid <- loci[ !vapply( loci, function(l) {
+    g <- as.character( x[[l]] )
+    g <- g[ !is.na(g) & g != "" ]
+    all( nchar(g) - nchar( gsub(":", "", g, fixed=TRUE) ) == 1 )
+  }, logical(1) ) ]
+  if( length(not_diploid) )
+    stop( "hwe.test() only tests diploid loci, and these hold haploid or polyploid genotypes: ",
+          paste( not_diploid, collapse=", " ),
+          ".  Tests for other ploidies are not yet implemented.", call.=FALSE )
+
   # A single test: return the htest itself
   if( is.null(stratum) && length(loci) == 1 ) {
     res <- .hwe_one( x[[loci]], method=method, B=B )
     res$data.name <- if( identical(loci, dname) ) dname else paste0(dname, "$", loci)
-    if( !suppress_warnings )
-      .hwe_warn( res$data.name, res$n < 50, res$small_expected, method, dname )
-    res$n <- res$small_expected <- NULL
+    .hwe_warn( res$data.name, res$tested & res$n < 50 & !suppress_warnings,
+               res$small_expected & !suppress_warnings, method, dname, res$n == 0 )
+    res$n <- res$small_expected <- res$tested <- NULL
     return( res )
   }
 
@@ -119,14 +143,15 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
   }
 
   rows <- list()
-  labels <- few <- small <- c()
+  labels <- few <- small <- empty <- c()
   for( pop in seq_along(pops) ) {
     for( locus in loci ) {
       label <- if( is.null(stratum) ) locus else paste(locus, "in", names(pops)[pop])
       r <- .hwe_one( pops[[pop]][[locus]], method=method, B=B )
       labels <- c( labels, label )
-      few <- c( few, r$n < 50 )
+      few <- c( few, r$tested & r$n < 50 )
       small <- c( small, r$small_expected )
+      empty <- c( empty, r$n == 0 )
       row <- data.frame( Locus=locus,
                          statistic=if( is.null(r$statistic) ) NA_real_ else unname(r$statistic),
                          df=if( is.null(r$parameter) ) NA_real_ else unname(r$parameter),
@@ -137,8 +162,8 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
       rows[[length(rows) + 1]] <- row
     }
   }
-  if( !suppress_warnings )
-    .hwe_warn( labels, few, small, method, dname )
+  .hwe_warn( labels, few & !suppress_warnings, small & !suppress_warnings,
+             method, dname, empty )
 
   ret <- do.call( rbind, rows )
   rownames(ret) <- NULL
@@ -148,8 +173,11 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
 
 # One warning per call, naming the tests that are affected and, for the
 # chi-square test with small expectations, telling the user how to re-run it.
-.hwe_warn <- function( labels, few, small, method, dname ) {
+.hwe_warn <- function( labels, few, small, method, dname, empty=rep(FALSE, length(labels)) ) {
   msgs <- c()
+  if( any(empty) )
+    msgs <- c( msgs, paste0( "No genotypes for: ", paste( labels[empty], collapse=", " ),
+                             ".  Not tested (NA)." ) )
   if( any(few) )
     msgs <- c( msgs, paste0( "Fewer than 50 genotypes for: ",
                              paste( labels[few], collapse=", " ), "." ) )
@@ -166,11 +194,29 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
 }
 
 
-# HWE test of one locus vector, returned as an htest with two extra
-# components (n, small_expected) used for warnings and removed by the caller.
-.hwe_one <- function( x, method="chisq", B=10000 ) {
+# HWE test of one locus vector, returned as an htest with three extra
+# components (n, small_expected, tested) used for warnings and removed by the caller.
+.hwe_one <- function( x, method="exact", B=10000 ) {
   data <- genotype_frequencies( x, suppress_warnings=TRUE )
+
   ell <- length( unique( unlist( strsplit( data$Genotype, ":", fixed=TRUE ) ) ) )
+
+  # Nothing to test (no genotypes, or a single allele): NA
+  if( ell < 2 ) {
+    chisq <- method == "chisq"
+    res <- list( statistic = if( chisq ) c( "X-squared" = NA_real_ ),
+                 parameter = if( chisq ) c( df = NA_real_ ),
+                 p.value   = NA_real_,
+                 method    = paste0( if( chisq ) "Chi-square test" else "Exact test",
+                                     " for Hardy-Weinberg equilibrium (",
+                                     if( nrow(data) == 0 ) "no genotypes" else "monomorphic locus",
+                                     "; not tested)" ),
+                 observed  = stats::setNames( data$Observed, data$Genotype ),
+                 expected  = stats::setNames( data$Expected, data$Genotype ),
+                 n = sum( data$Observed ), small_expected = FALSE, tested = FALSE )
+    class(res) <- "htest"
+    return( res )
+  }
   small_expected <- any( data$Expected < 5 )
 
   res <- if( method == "exact" ) .hwe_exact( data, ell, B ) else .hwe_chisq( data, ell, small_expected )
@@ -178,6 +224,7 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
   res$expected <- stats::setNames( data$Expected, data$Genotype )
   res$n <- sum( data$Observed )
   res$small_expected <- small_expected
+  res$tested <- TRUE
   class(res) <- "htest"
   return( res )
 }
@@ -207,8 +254,6 @@ hwe.test <- function( x, stratum=NULL, loci=NULL, method=c("chisq", "exact"),
 # Monte Carlo permutation of alleles for three or more.
 .hwe_exact <- function( data, ell, B ) {
   base <- "Exact test for Hardy-Weinberg equilibrium"
-  if( ell < 2 )
-    return( list( p.value=1, method=paste0( base, " (monomorphic locus)" ) ) )
 
   geno <- strsplit( data$Genotype, ":", fixed=TRUE )
   a1 <- rep( vapply( geno, `[`, "", 1 ), data$Observed )

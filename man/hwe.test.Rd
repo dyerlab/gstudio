@@ -8,7 +8,7 @@ hwe.test(
   x,
   stratum = NULL,
   loci = NULL,
-  method = c("chisq", "exact"),
+  method = c("exact", "chisq"),
   B = 10000,
   suppress_warnings = FALSE
 )
@@ -23,7 +23,7 @@ locus is then tested within each stratum.  If not given, it is taken from
 
 \item{loci}{The loci to test (default \code{NULL} uses all).}
 
-\item{method}{Either \code{"chisq"} (default) or \code{"exact"}.  See
+\item{method}{Either \code{"exact"} (default) or \code{"chisq"}.  See
 \emph{Which method should I use?} below.}
 
 \item{B}{Number of random permutations used by \code{method = "exact"} for
@@ -43,22 +43,34 @@ For a single test (one locus, no stratum), an object of class
  \code{Locus}, \code{statistic}, \code{df}, \code{p.value} and
  \code{method} (\code{statistic} and \code{df} are \code{NA} for exact
  tests).
+
+ A locus with no genotypes (or a stratum with none at a locus) cannot be
+ tested.  That test returns \code{NA} for \code{statistic}, \code{df} and
+ \code{p.value}, the remaining tests still run, and a warning names every
+ empty test (even with \code{suppress_warnings = TRUE}).  A locus with a
+ single allele (in that stratum) has nothing to test and also returns
+ \code{NA}, without a warning; its \code{method} says it is monomorphic.
 }
 \description{
-Tests observed genotype counts against Hardy-Weinberg expectations.  Two
- methods are available and \emph{you} choose which one to use:
+Tests observed genotype counts at diploid loci against Hardy-Weinberg
+ expectations.  Two methods are available:
  \describe{
-   \item{\code{"chisq"}}{(default) A chi-square goodness-of-fit test, in the
-     style of \code{\link[stats]{chisq.test}}.  When any expected genotype
-     count is below five, a continuity correction of 0.5 is applied and the
-     method says so.}
-   \item{\code{"exact"}}{An exact test conditional on the observed allele
-     counts.  For loci with two alleles the p-value is computed exactly
+   \item{\code{"exact"}}{(default) An exact test conditional on the observed
+     allele counts.  For loci with two alleles the p-value is computed exactly
      (Wigginton et al. 2005).  For loci with three or more alleles it is
      estimated from \code{B} random permutations of the observed alleles
      (Guo & Thompson 1992), so call \code{set.seed()} first if you need the
      result to be reproducible.}
+   \item{\code{"chisq"}}{A chi-square goodness-of-fit test, in the style of
+     \code{\link[stats]{chisq.test}}.  When any expected genotype count is
+     below five, a continuity correction of 0.5 is applied and the method
+     says so.}
  }
+}
+\details{
+Only diploid data can be tested: \code{hwe.test()} stops if a locus holds
+ haploid or polyploid genotypes.  Tests for other ploidies are not yet
+ implemented.
 }
 \section{Which method should I use?}{
 
@@ -70,25 +82,27 @@ Tests observed genotype counts against Hardy-Weinberg expectations.  Two
  locus is in equilibrium.  When any expected count is below five,
  \code{hwe.test()} warns you, names the affected loci, and suggests
  re-running with \code{method = "exact"}.  The exact test is valid at any
- sample size and with any allele frequencies; the chi-square test is faster
- and is fine for large samples of common alleles.
+ sample size and with any allele frequencies, which is why it is the
+ default; the chi-square test is faster and is fine for large samples of
+ common alleles.
 }
 
 \examples{
  data(arapat)
  hwe.test( arapat$LTRS )
  sonora <- arapat[ arapat$Species=="Mainland",]
- hwe.test( sonora )
+ set.seed(1)
+ hwe.test( sonora, B = 2000 )
  hwe.test( arapat, stratum="Species", loci="LTRS", suppress_warnings=TRUE )
 
- # A locus in equilibrium that carries one rare allele: the chi-square
- # test warns that its approximation is unreliable here ...
+ # A locus in equilibrium that carries one rare allele.  The exact test
+ # (the default) handles it ...
  x <- locus( c( rep("A:A", 81), rep("A:B", 18), "B:B", "A:C" ),
              type = "separated" )
- hwe.test( x )
- # ... so re-run it with the exact test, as the warning suggests
  set.seed(1)
- hwe.test( x, method = "exact", B = 2000 )
+ hwe.test( x, B = 2000 )
+ # ... while the chi-square test warns that its approximation is unreliable
+ hwe.test( x, method = "chisq" )
 }
 \references{
 Guo SW, Thompson EA (1992) Performing the exact test of Hardy-Weinberg

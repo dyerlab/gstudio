@@ -73,7 +73,7 @@ test_that("every test returns an htest that broom can tidy", {
     directional_test       = directional_test(g, orientation = deme),
     asymmetry_existence    = asymmetry_significance(g, nperm = 19),
     genetic_isolation      = genetic_isolation(gravity, axis = deme, nperm = 19),
-    hwe.test               = hwe.test(gravity$L01, suppress_warnings = TRUE))
+    hwe.test               = hwe.test(gravity$L01, method = "chisq", suppress_warnings = TRUE))
   for (nm in names(tests)) {
     expect_s3_class(tests[[nm]], "htest")
     td <- broom::tidy(tests[[nm]])

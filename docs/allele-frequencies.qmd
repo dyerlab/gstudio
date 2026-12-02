@@ -103,27 +103,33 @@ arapat |>
 
 ## Hardy-Weinberg Equilibrium
 
-The `hwe.test()` function tests for HWE with one of two methods, chosen by `method =`:
+The `hwe.test()` function tests diploid loci for HWE with one of two methods, chosen by `method =`:
 
-- `"chisq"` (default): a chi-square goodness-of-fit test.  When any expected genotype count is below five, a continuity correction of 0.5 is applied and the method says so.
-- `"exact"`: an exact test conditional on the observed allele counts.  For two alleles the p-value is exact (Wigginton et al. 2005); for three or more it is estimated from `B` random permutations of the alleles (Guo & Thompson 1992), so call `set.seed()` first for reproducible results.
+- `"exact"` (default): an exact test conditional on the observed allele counts.  For two alleles the p-value is exact (Wigginton et al. 2005); for three or more it is estimated from `B` random permutations of the alleles (Guo & Thompson 1992), so call `set.seed()` first for reproducible results.
+- `"chisq"`: a chi-square goodness-of-fit test.  When any expected genotype count is below five, a continuity correction of 0.5 is applied and the method says so.
+
+Haploid and polyploid loci stop with an error; tests for other ploidies are not yet implemented.
 
 A single locus gives a standard test, printed like `chisq.test()`:
 
 ```{r}
+set.seed( 1 )
 arapat |>
   filter( Species == "Mainland" ) |>
   pull( LTRS ) |>
   hwe.test()
 ```
 
-Several loci, or a `stratum`, give a table with one row per test: the chi-square statistic, degrees of freedom, p-value and method.  Significant p-values indicate departures from HWE expectations.
+Several loci, or a `stratum`, give a table with one row per test: the statistic and degrees of freedom (chi-square only; `NA` for the exact test), p-value and method.  Significant p-values indicate departures from HWE expectations.
 
 ```{r}
 #| warning: false
+set.seed( 1 )
 arapat |>
   hwe.test( stratum = "Species", loci = c( "LTRS", "WNT" ) )
 ```
+
+Some tests cannot be run.  A locus with a single allele in a stratum has nothing to test, and a stratum with no genotypes at a locus has no data.  Both give `NA`, the method says why, and the other tests still run.  Empty strata are also named in a warning.
 
 ### Chi-square or exact?
 
@@ -146,31 +152,30 @@ In versions up to and including the `v1.16.0` release archived on Zenodo, the co
 With the corrected chi-square test, this locus is consistent with HWE, but `hwe.test()` still warns that the approximation is unreliable and names the code to run instead:
 
 ```{r}
-hwe.test( x )
+hwe.test( x, method = "chisq" )
 ```
 
-The exact test is valid at any sample size and for any allele frequencies:
+The exact test, the default, is valid at any sample size and for any allele frequencies:
 
 ```{r}
 set.seed( 1 )
-hwe.test( x, method = "exact", B = 2000 )
+hwe.test( x, B = 2000 )
 ```
 
 As a rule of thumb:
 
-- If `hwe.test()` warns about expected counts below 5 (common with microsatellites, rare alleles or small strata), use `method = "exact"`.
-- Use the chi-square test for large samples of common alleles, where it agrees with the exact test and is faster.
+- Use the default exact test, especially when expected counts are below 5 (common with microsatellites, rare alleles or small strata).
+- The chi-square test is fine for large samples of common alleles, where it agrees with the exact test and is much faster.
 - With many alleles, increase `B` until the p-values you care about are stable; the smallest p-value that `B` permutations can report is about $1 / B$.
 
-The same tests on the beetle data, all with the exact test:
+The same tests on the beetle data with the chi-square test, for comparison:
 
 ```{r}
 #| warning: false
-set.seed( 1 )
 arapat |>
   hwe.test( stratum = "Species",
             loci = c( "LTRS", "WNT" ),
-            method = "exact" )
+            method = "chisq" )
 ```
 
 ### Interpreting Results
@@ -233,7 +238,7 @@ genotype_counts( arapat, stratum = "Species" )
 genotype_frequencies( arapat$LTRS )
 hwe.test( arapat[arapat$Species == "Mainland", ] )
 hwe.test( arapat[arapat$Species == "Mainland", ],
-          method = "exact" )
+          method = "chisq" )
 rare <- rarefaction.test( arapat,
                           stratum = "Species",
                           mode = c( "A", "Ae" ),

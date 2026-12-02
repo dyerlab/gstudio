@@ -31,3 +31,9 @@ test_that( "genotype_frequencies() on a data.frame stacks loci", {
   expect_equal( sum( gf$Observed[gf$Locus == "L1"] ), 12 )
   expect_equal( sum( gf$Expected[gf$Locus == "L2"] ), 12 )
 })
+
+test_that("genotype_frequencies() of a locus with no genotypes is an empty table", {
+  g <- genotype_frequencies(locus(rep("", 3)))
+  expect_equal(nrow(g), 0)
+  expect_named(g, c("Genotype", "Observed", "Expected"))
+})
