@@ -32,14 +32,15 @@ test_that("k and the harmonic mean size are counted per locus from genotyped ind
   expect_true(is.na(genetic_structure(one, mode = "Dest")$Dest))
 })
 
-test_that("multilocus = 'average' applies the estimator to mean Hs and Ht", {
+test_that("multilocus defaults to 'average'; 'harmonic' takes the harmonic mean of loci", {
   df <- data.frame(Population = rep(c("P1","P2"), each = 4),
                    L1 = c(AA,AB,AB,AA,BB,AB,AB,BB),
                    L2 = c(AA,AA,AB,AA,AB,BB,AB,BB))
   k <- 2
   for (m in c("Dest", "Gst_prime")) {
-    h <- genetic_structure(df, mode = m)
-    a <- genetic_structure(df, mode = m, multilocus = "average")
+    h <- genetic_structure(df, mode = m, multilocus = "harmonic")
+    a <- genetic_structure(df, mode = m)
+    expect_equal(a, genetic_structure(df, mode = m, multilocus = "average"))
     expect_equal(h[1:2, ], a[1:2, ])                       # per-locus rows unchanged
     expect_equal(h[[m]][3], 1 / mean(1 / h[[m]][1:2]))      # harmonic mean
     hs <- a$Hs[3]; ht <- a$Ht[3]
@@ -72,9 +73,9 @@ test_that("Hs, Ht, Gst and Dest agree with mmod", {
   expect_equal(gs$Gst[per], unname(ds$per.locus[, "Gst"]))
   expect_equal(gd$Dest[per], unname(ds$per.locus[, "D"]))
   expect_equal(gs$Gst[length(loci) + 1], unname(ds$global["Gst_est"]))
-  expect_equal(gd$Dest[length(loci) + 1], dj$global.harm_mean)
-  expect_equal(genetic_structure(arapat, mode = "Dest", multilocus = "average")$Dest[length(loci) + 1],
-               dj$global.het)
+  expect_equal(gd$Dest[length(loci) + 1], dj$global.het)
+  expect_equal(genetic_structure(arapat, mode = "Dest", multilocus = "harmonic")$Dest[length(loci) + 1],
+               dj$global.harm_mean)
 
   # mmod's Gst_Hedrick() is Meirmans & Hedrick's (2011) G''st, a different estimator
   # (k per locus: populations with at least one genotype, as in both packages)

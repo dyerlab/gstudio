@@ -9,9 +9,10 @@
 #'  estimator.
 #' @param size.correct A flag indicating that the estimate should be corrected for
 #'  based upon sample sizes (default=FALSE).
-#' @param multilocus How the multilocus estimate is formed: \code{"harmonic"} (harmonic
-#'  mean of per-locus estimates, monomorphic loci and negative estimates excluded) or
-#'  \code{"average"} (the estimator applied to the across-locus means of Hs and Ht).
+#' @param multilocus How the multilocus estimate is formed: \code{"average"} (the
+#'  default; the estimator applied to the across-locus means of Hs and Ht) or
+#'  \code{"harmonic"} (harmonic mean of per-locus estimates, monomorphic loci and
+#'  negative estimates excluded).
 #'  Only used for a \code{data.frame} with more than one locus.
 #' @return A \code{data.frame} with Dest, Hs, Ht and P.  If more than one locus is
 #'  provided, a \code{Multilocus} row is added.  Estimators, assumptions and
@@ -31,7 +32,7 @@
 #'  locus2 <- locus( raw_alleles, type="column")
 #'  df <- data.frame( Population, TPI=locus, PGM=locus2 )
 #'  Dest( df, nperm=99)
-Dest <- function( x, stratum="Population", nperm=0, size.correct=FALSE, multilocus=c("harmonic","average") ) {
+Dest <- function( x, stratum="Population", nperm=0, size.correct=FALSE, multilocus=c("average","harmonic") ) {
 
   if( is(x,"data.frame") ) {
     stratum <- .detect_stratum(x, stratum, default = "Population")

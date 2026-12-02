@@ -75,14 +75,14 @@
 # Multilocus estimate from per-locus results (vectors over loci).  k is the
 # number of strata in the whole data set.
 #  - gst: always the Culley et al. (2001) ratio of averages, 1 - mean(Hs)/mean(Ht)
+#  - gst_prime, dest with multilocus = "average" (default): the estimator applied
+#    to the across-locus means of Hs and Ht (mmod's global values, hierfstat's Dest).
 #  - gst_prime, dest with multilocus = "harmonic": harmonic mean of the
 #    per-locus estimates; loci with no estimate (monomorphic) or a negative
 #    estimate are left out.
-#  - gst_prime, dest with multilocus = "average": the estimator applied to the
-#    across-locus means of Hs and Ht (mmod's global values, hierfstat's Dest).
 # Hs and Ht are reported as arithmetic means across loci (monomorphic loci
 # contribute Hs = Ht = 0, as in mmod and hierfstat).
-.structure_multilocus <- function( mode, est, hs, ht, k, multilocus = "harmonic" ) {
+.structure_multilocus <- function( mode, est, hs, ht, k, multilocus = "average" ) {
   hs.tot <- mean( hs, na.rm = TRUE )
   ht.tot <- mean( ht, na.rm = TRUE )
   ok <- is.finite(ht.tot) && ht.tot > 0 && k >= 2
@@ -98,7 +98,7 @@
 }
 
 .structure_multilocus_arg <- function( multilocus ) {
-  match.arg( multilocus[1], c( "harmonic", "average" ) )
+  match.arg( multilocus[1], c( "average", "harmonic" ) )
 }
 
 # Single-locus estimate plus (optionally) its permutation p-value.
@@ -128,7 +128,7 @@
 # per locus and, with more than one locus, a Multilocus row.  `est_name` is
 # the name of the estimate column.  The Multilocus p-value comes from
 # permuting strata across individuals (the same permutation at every locus).
-.structure_table <- function( mode, est_name, x, stratum, nperm, size.correct, multilocus = "harmonic" ) {
+.structure_table <- function( mode, est_name, x, stratum, nperm, size.correct, multilocus = "average" ) {
 
   multilocus <- .structure_multilocus_arg( multilocus )
   locus_names <- column_class( x, "locus" )

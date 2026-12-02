@@ -32,7 +32,7 @@ arapat |>
   genetic_structure( stratum = "Species", mode = "Gst" )
 ```
 
-The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, `Locus`, the estimate (named `Gst`, `Gst_prime`, `Dest` or `Fst`), `Hs` and `Ht` (plus `p.value` when you ask for permutations, below), and the `Multilocus` row reports mean `Hs` and `Ht` across loci. For `Gst` and `Fst` the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al. (2002); for `Gst_prime` and `Dest` it is, by default, the harmonic mean of the per-locus values (see [How the estimates are computed](#how-the-estimates-are-computed)). Monomorphic loci have no estimate (`NA`).
+The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, `Locus`, the estimate (named `Gst`, `Gst_prime`, `Dest` or `Fst`), `Hs` and `Ht` (plus `p.value` when you ask for permutations, below), and the `Multilocus` row reports mean `Hs` and `Ht` across loci. For `Gst` and `Fst` the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al. (2002); for `Gst_prime` and `Dest` it is, by default, the same estimator applied to mean(Hs) and mean(Ht) (see [How the estimates are computed](#how-the-estimates-are-computed)). Monomorphic loci have no estimate (`NA`).
 
 ## Hedrick's Correction
 
@@ -64,12 +64,12 @@ The multilocus `Gst_prime` and `Dest` can be computed in two ways:
 
 ```{r}
 arapat |>
-  genetic_structure(stratum = "Population", mode = "Dest")                         # harmonic mean of loci
+  genetic_structure(stratum = "Population", mode = "Dest")                          # from mean Hs and Ht
 arapat |>
-  genetic_structure(stratum = "Population", mode = "Dest", multilocus = "average") # from mean Hs and Ht
+  genetic_structure(stratum = "Population", mode = "Dest", multilocus = "harmonic") # harmonic mean of loci
 ```
 
-The harmonic mean leaves out negative per-locus estimates, which pushes it up when several loci show no structure. The `"average"` form keeps them and usually gives a larger value.
+The default, `"average"`, is what mmod and hierfstat report. Like the multilocus `Gst`, it weights each locus by its diversity and keeps every polymorphic locus. `"harmonic"` is the harmonic mean of the per-locus estimates, as Jost (2008) suggested for D. Every locus counts equally, negative per-locus estimates have to be left out, and the result is pulled towards the smallest values.
 
 **Comparison with other packages.** Per-locus Hs, Ht, `Gst` and `Dest`, and the multilocus `Gst` and both multilocus `Dest` values, match **mmod** (`diff_stats()`, `D_Jost()`). They differ in two places:
 

@@ -40,9 +40,10 @@
 #' @param locus An optional parameter specifying the locus or loci to be used
 #'  in the analysis. If this is not specified, then all loci are used.
 #' @param multilocus For \code{mode = "Gst_prime"} and \code{mode = "Dest"} only:
-#'  how the \code{Multilocus} row is computed.  \code{"harmonic"} (the default)
-#'  takes the harmonic mean of the per-locus estimates; \code{"average"} applies
-#'  the estimator to the across-locus means of Hs and Ht.  See the section
+#'  how the \code{Multilocus} row is computed.  \code{"average"} (the default)
+#'  applies the estimator to the across-locus means of Hs and Ht, as \pkg{mmod}
+#'  and \pkg{hierfstat} do; \code{"harmonic"} takes the harmonic mean of the
+#'  per-locus estimates (Jost 2008).  See the section
 #'  \emph{Multilocus estimates} below.  Ignored by the other modes.
 #' @return An object of type \code{data.frame} with columns \code{Locus}, the
 #'  estimate (named for the mode: \code{Gst}, \code{Gst_prime}, \code{Dest} or
@@ -122,25 +123,29 @@
 #'    heterozygosities, and averaging the numerator and denominator separately
 #'    weights each locus by its diversity.  Averaging the per-locus ratios would
 #'    give every locus equal weight, however little variation it has.}
+#'   \item{\code{Gst_prime} and \code{Dest}, \code{multilocus = "average"} (default)}{The
+#'    estimator applied to mean(Hs) and mean(Ht), with k the number of strata in
+#'    the data.  This is \pkg{mmod}'s \code{D_Jost()$global.het} (and
+#'    \code{diff_stats()$global["D_het"]}), and the same summary
+#'    \pkg{hierfstat}'s \code{basic.stats()} uses for its overall \code{Dest}
+#'    (built from its own Hs and Ht, below).  As for \code{Gst}, averaging Hs and
+#'    Ht weights each locus by its diversity, so nearly monomorphic loci, whose
+#'    per-locus estimates are the noisiest, count for little.  Every polymorphic
+#'    locus is kept, including those with negative estimates, and the multilocus
+#'    \code{Gst}, \code{Gst_prime} and \code{Dest} all come from the same Hs and Ht.}
 #'   \item{\code{Gst_prime} and \code{Dest}, \code{multilocus = "harmonic"}}{The
-#'    harmonic mean of the per-locus estimates.  These statistics are not ratios
-#'    of quantities that add up across loci, so plugging averaged Hs and Ht into
-#'    the formula has no simple interpretation.  The harmonic mean of per-locus
-#'    values is one of the two summaries \pkg{mmod} reports (\code{D_Jost()$global.harm_mean},
-#'    \code{diff_stats()$global["D_mean"]}).  Loci with no estimate are left out.
+#'    harmonic mean of the per-locus estimates, as Jost (2008) suggested for D.
+#'    This is the other summary \pkg{mmod} reports (\code{D_Jost()$global.harm_mean},
+#'    \code{diff_stats()$global["D_mean"]}).  Every locus counts equally, however
+#'    little variation it has.  Loci with no estimate are left out.
 #'    \strong{Negative} per-locus estimates are also left out, because the
 #'    harmonic mean is undefined for negative values.  A negative estimate is
 #'    sampling noise around zero differentiation, so dropping it biases the
 #'    multilocus value upward when several loci show little or no structure.
 #'    \pkg{mmod} returns \code{NA} in that case instead.  A locus with an
-#'    estimate of exactly zero makes the harmonic mean zero.}
-#'   \item{\code{Gst_prime} and \code{Dest}, \code{multilocus = "average"}}{The
-#'    estimator applied to mean(Hs) and mean(Ht), with k the number of strata in
-#'    the data.  This is \pkg{mmod}'s \code{D_Jost()$global.het} (and
-#'    \code{diff_stats()$global["D_het"]}), and the same summary
-#'    \pkg{hierfstat}'s \code{basic.stats()} uses for its overall \code{Dest}
-#'    (built from its own Hs and Ht, below).  It keeps negative and near-zero
-#'    loci and in practice is often larger than the harmonic mean.}
+#'    estimate of exactly zero makes the harmonic mean zero.  The harmonic mean is
+#'    pulled towards the smallest per-locus values, so it is often smaller than
+#'    the \code{"average"} estimate.}
 #'  }
 #'
 #' @section Agreement with other software:
@@ -214,13 +219,13 @@
 #'  genetic_structure( df, mode="Gst")
 #'  genetic_structure( df, mode="Fst")
 #'  genetic_structure( df, mode="Dest")
-#'  # Dest from the across-locus means of Hs and Ht (as mmod's D_het, hierfstat's Dest)
-#'  genetic_structure( df, mode="Dest", multilocus="average")
+#'  # Dest as the harmonic mean of the per-locus estimates (Jost 2008)
+#'  genetic_structure( df, mode="Dest", multilocus="harmonic")
 #'  genetic_structure( df, mode="PhiST", nperm=99)
 #'  data(cornus_florida)
 #'  genetic_structure( cornus_florida, mode="PhiFT" )
 #'  genetic_structure( df, mode="Gst_prime", pairwise=TRUE)
-genetic_structure <- function( x, stratum="Population", mode=c("Gst", "Gst_prime", "Dest", "Fst", "PhiST", "PhiFT")[1], nperm=0, size.correct=TRUE, pairwise=FALSE, locus, offspring="OffID", multilocus=c("harmonic","average") ) {
+genetic_structure <- function( x, stratum="Population", mode=c("Gst", "Gst_prime", "Dest", "Fst", "PhiST", "PhiFT")[1], nperm=0, size.correct=TRUE, pairwise=FALSE, locus, offspring="OffID", multilocus=c("average","harmonic") ) {
   
   if( !inherits(x,"data.frame") )
       stop("You need to pass a data frame to the function genetic_structure()...")
