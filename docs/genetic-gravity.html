@@ -392,9 +392,9 @@ p_{ij} = e_{ij} \, \frac{w_{j\mid i}}{w_{j\mid i} + w_{i\mid j}}, \qquad p_{ij} 
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH da18314 UNW- 25 81 -- 
+<pre><code>IGRAPH 5819cba UNW- 25 81 -- 
 + attr: name (v/c), size (v/n), weight (e/n)
-+ edges from da18314 (vertex names):
++ edges from 5819cba (vertex names):
  [1] Pop01--Pop02 Pop01--Pop05 Pop02--Pop04 Pop02--Pop05 Pop03--Pop04
  [6] Pop03--Pop05 Pop03--Pop06 Pop03--Pop07 Pop03--Pop09 Pop04--Pop05
 [11] Pop04--Pop06 Pop05--Pop06 Pop05--Pop09 Pop06--Pop07 Pop06--Pop09
@@ -728,10 +728,10 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 <span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>beetles</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 5cb508d UNW- 27 34 -- 
+<pre><code>IGRAPH e19fba2 UNW- 27 34 -- 
 + attr: name (v/c), size (v/n), Latitude (v/n), Longitude (v/n), weight
 | (e/n)
-+ edges from 5cb508d (vertex names):
++ edges from e19fba2 (vertex names):
  [1] 12 --161 153--58  159--171 159--173 159--89  160--169 160--SFr 161--162
  [9] 161--165 161--93  161--SFr 162--166 162--93  163--Aqu 164--165 164--169
 [17] 164--51  164--SFr 165--168 168--64  169--SFr 171--173 171--175 173--89 
@@ -1127,7 +1127,8 @@ Reference
   null graphs fragmented: 15%; rule dR2 &gt; 0 fires in 32.8% of null graphs
 
   Directional isolation: observed dR2 = 0.1963; cutoff (95%) = 0.0904 [connected null graphs: 0.0895]; one-sided p = 0.0040
-  Source-sink gradient: observed r(S, x) = -0.547; design-null two-sided p = 0.1760 (degree share 0.85)</code></pre>
+  Source-sink gradient: observed r(S, x) = -0.547; design-null two-sided p = 0.1760
+  Graph structure (percentile in null): degree share 0.85 (99.7%); cor(S, S0) 0.94 (99.6%); var(degree) 2.53 (100.0%)</code></pre>
 </div>
 </div>
 <p>Under symmetric migration with this design, <span class="math inline">\(\Delta R^2 &gt; 0\)</span> arises in a large fraction of the null data sets, so the observed value alone would mean little; against the calibrated cutoff, the southward expansion is significant. Because the null depends on its migration model, check the cutoff’s sensitivity to <code>Ne</code>, <code>ngen</code> and the kernel (for example a two-dimensional, great-circle <code>kernel_distance</code>).</p>
@@ -1391,7 +1392,7 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 <section id="references" class="level2" data-number="9.17">
 <h2 data-number="9.17" class="anchored" data-anchor-id="references"><span class="header-section-number">9.17</span> References</h2>
 <p>DiLeo MF, Siu JC, Rhodes MK, López-Villalobos A, Redwine A, Ksiazek K, Dyer RJ (2014) The gravity of pollination: integrating at-site features into spatial analysis of contemporary pollen movement. <em>Molecular Ecology</em> <strong>23</strong>. https://doi.org/10.1111/mec.12839</p>
-<p>Dyer RJ (2026) Genetic gravity: extracting directional gene flow from Population Graphs. <em>bioRxiv</em>.</p>
+<p>Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. <em>bioRxiv</em>. https://doi.org/10.64898/2026.11.28.769910</p>
 <p>Dyer RJ, Nason JD (2004) Population Graphs: the graph theoretic shape of genetic structure. <em>Molecular Ecology</em> <strong>13</strong>: 1713–1727.</p>
 <p>Dyer RJ, Nason JD, Garrick RC (2010) Landscape modelling of gene flow: improved power using conditional genetic distance derived from the topology of population networks. <em>Molecular Ecology</em> <strong>19</strong>: 3746–3759.</p>
 <p>Falconer DS (1981) <em>Introduction to Quantitative Genetics</em>, 2nd ed.&nbsp;Longman.</p>

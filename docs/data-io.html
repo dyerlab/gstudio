@@ -1636,12 +1636,12 @@ NA</code></pre>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  ID PGM TPI
-1  1 H:I A:A
-2  2 H:I A:C
+1  1 H:I A:C
+2  2 H:J A:B
 3  3 H:H A:B
-4  4 J:J A:A
-5  5 I:J A:B
-6  6 H:I A:C</code></pre>
+4  4 H:J B:C
+5  5 H:H A:B
+6  6 H:H A:A</code></pre>
 </div>
 </div>
 </section>
@@ -1665,11 +1665,11 @@ NA</code></pre>
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Population ID  Loc1  Loc2
-1          A  1 02:02 02:02
+1          A  1 01:02 01:02
 2          A  2 01:02 02:02
-3          A  3 02:02 01:02
-4          A  4 01:02 01:02
-5          A  5 01:02 02:02
+3          A  3 01:02 02:02
+4          A  4 02:02 02:02
+5          A  5 02:02 02:02
 6          A  6 02:02 02:02</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pops <span class="sc">|&gt;</span></span>
@@ -1691,7 +1691,7 @@ NA</code></pre>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>loci</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "A:A" "A:B" "A:B" "B:B" "A:A" "A:A" "B:B" "A:B" "B:B" "A:B"</code></pre>
+<pre><code> [1] "B:B" "A:A" "A:B" "A:A" "A:A" "A:A" "A:B" "A:A" "A:B" "A:B"</code></pre>
 </div>
 </div>
 </section>

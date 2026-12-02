@@ -240,15 +240,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#basic-usage" id="toc-basic-usage" class="nav-link" data-scroll-target="#basic-usage"><span class="header-section-number">6.2</span> Basic Usage</a></li>
   <li><a href="#hedricks-correction" id="toc-hedricks-correction" class="nav-link" data-scroll-target="#hedricks-correction"><span class="header-section-number">6.3</span> Hedrick’s Correction</a></li>
   <li><a href="#josts-d" id="toc-josts-d" class="nav-link" data-scroll-target="#josts-d"><span class="header-section-number">6.4</span> Jost’s D</a></li>
-  <li><a href="#permutation-testing" id="toc-permutation-testing" class="nav-link" data-scroll-target="#permutation-testing"><span class="header-section-number">6.5</span> Permutation Testing</a></li>
-  <li><a href="#pairwise-structure" id="toc-pairwise-structure" class="nav-link" data-scroll-target="#pairwise-structure"><span class="header-section-number">6.6</span> Pairwise Structure</a></li>
-  <li><a href="#restricting-to-specific-loci" id="toc-restricting-to-specific-loci" class="nav-link" data-scroll-target="#restricting-to-specific-loci"><span class="header-section-number">6.7</span> Restricting to Specific Loci</a></li>
-  <li><a href="#analysis-of-molecular-variance" id="toc-analysis-of-molecular-variance" class="nav-link" data-scroll-target="#analysis-of-molecular-variance"><span class="header-section-number">6.8</span> Analysis of Molecular Variance</a>
+  <li><a href="#how-the-estimates-are-computed" id="toc-how-the-estimates-are-computed" class="nav-link" data-scroll-target="#how-the-estimates-are-computed"><span class="header-section-number">6.5</span> How the estimates are computed</a></li>
+  <li><a href="#permutation-testing" id="toc-permutation-testing" class="nav-link" data-scroll-target="#permutation-testing"><span class="header-section-number">6.6</span> Permutation Testing</a></li>
+  <li><a href="#pairwise-structure" id="toc-pairwise-structure" class="nav-link" data-scroll-target="#pairwise-structure"><span class="header-section-number">6.7</span> Pairwise Structure</a></li>
+  <li><a href="#restricting-to-specific-loci" id="toc-restricting-to-specific-loci" class="nav-link" data-scroll-target="#restricting-to-specific-loci"><span class="header-section-number">6.8</span> Restricting to Specific Loci</a></li>
+  <li><a href="#analysis-of-molecular-variance" id="toc-analysis-of-molecular-variance" class="nav-link" data-scroll-target="#analysis-of-molecular-variance"><span class="header-section-number">6.9</span> Analysis of Molecular Variance</a>
   <ul class="collapse">
-  <li><a href="#twogener-phift" id="toc-twogener-phift" class="nav-link" data-scroll-target="#twogener-phift"><span class="header-section-number">6.8.1</span> TwoGener PhiFT</a></li>
+  <li><a href="#twogener-phift" id="toc-twogener-phift" class="nav-link" data-scroll-target="#twogener-phift"><span class="header-section-number">6.9.1</span> TwoGener PhiFT</a></li>
   </ul></li>
-  <li><a href="#multilocus-assignment" id="toc-multilocus-assignment" class="nav-link" data-scroll-target="#multilocus-assignment"><span class="header-section-number">6.9</span> Multilocus Assignment</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">6.10</span> Without Pipes</a></li>
+  <li><a href="#multilocus-assignment" id="toc-multilocus-assignment" class="nav-link" data-scroll-target="#multilocus-assignment"><span class="header-section-number">6.10</span> Multilocus Assignment</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">6.11</span> Without Pipes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -338,18 +339,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Locus       Gst        Hs        Ht
-1       LTRS 0.3536942 0.3229669 0.4997122
-2        WNT 0.6028903 0.2595040 0.6534819
-3         EN 0.1823664 0.3678145 0.4498525
-4         EF 0.3653913 0.2772276 0.4368481
-5        ZMP 0.4961044 0.1712607 0.3398734
-6        AML 0.2723689 0.6045761 0.8308826
-7       ATPS 0.5856500 0.2983785 0.7201122
-8       MP20 0.2358115 0.6267430 0.8201419
-9 Multilocus 0.3835972 0.3660589 0.5938631</code></pre>
+1       LTRS 0.2871074 0.3229669 0.4530373
+2        WNT 0.5907898 0.2597570 0.6347764
+3         EN 0.4391096 0.3678655 0.6558599
+4         EF 0.1598461 0.2773037 0.3300629
+5        ZMP 0.1553647 0.1719355 0.2035618
+6        AML 0.2950395 0.6066805 0.8605880
+7       ATPS 0.6044655 0.2983785 0.7543679
+8       MP20 0.2817042 0.6270123 0.8729165
+9 Multilocus 0.3847230 0.3664875 0.5956464</code></pre>
 </div>
 </div>
-<p>The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, <code>Locus</code>, the estimate (named <code>Gst</code>, <code>Gst_prime</code>, <code>Dest</code> or <code>Fst</code>), <code>Hs</code> and <code>Ht</code> (plus <code>p.value</code> when you ask for permutations, below), and the <code>Multilocus</code> row reports mean <code>Hs</code> and <code>Ht</code> across loci. For <code>Gst</code> and <code>Fst</code> the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al.&nbsp;(2001); for <code>Gst_prime</code> and <code>Dest</code> it is the harmonic mean of the per-locus values. Monomorphic loci have no estimate (<code>NA</code>) and are left out of the multilocus value.</p>
+<p>The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, <code>Locus</code>, the estimate (named <code>Gst</code>, <code>Gst_prime</code>, <code>Dest</code> or <code>Fst</code>), <code>Hs</code> and <code>Ht</code> (plus <code>p.value</code> when you ask for permutations, below), and the <code>Multilocus</code> row reports mean <code>Hs</code> and <code>Ht</code> across loci. For <code>Gst</code> and <code>Fst</code> the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al.&nbsp;(2002); for <code>Gst_prime</code> and <code>Dest</code> it is, by default, the same estimator applied to mean(Hs) and mean(Ht) (see <a href="#how-the-estimates-are-computed">How the estimates are computed</a>). Monomorphic loci have no estimate (<code>NA</code>).</p>
 </section>
 <section id="hedricks-correction" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="hedricks-correction"><span class="header-section-number">6.3</span> Hedrick’s Correction</h2>
@@ -359,15 +360,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst_prime"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Locus Gst_prime        Hs        Ht
-1       LTRS 0.6067798 0.3229669 0.4997122
-2        WNT 0.9198112 0.2595040 0.6534819
-3         EN 0.3415214 0.3678145 0.4498525
-4         EF 0.5756163 0.2772276 0.4368481
-5        ZMP 0.6498859 0.1712607 0.3398734
-6        AML 0.8970188 0.6045761 0.8308826
-7       ATPS 0.9592390 0.2983785 0.7201122
-8       MP20 0.8297450 0.6267430 0.8201419
-9 Multilocus 0.6503121 0.3660589 0.5938631</code></pre>
+1       LTRS 0.4925469 0.3229669 0.4530373
+2        WNT 0.9017588 0.2597570 0.6347764
+3         EN 0.8224141 0.3678655 0.6558599
+4         EF 0.2518472 0.2773037 0.3300629
+5        ZMP 0.2037535 0.1719355 0.2035618
+6        AML 0.9776706 0.6066805 0.8605880
+7       ATPS 0.9900570 0.2983785 0.7543679
+8       MP20 0.9920440 0.6270123 0.8729165
+9 Multilocus 0.7185669 0.3664875 0.5956464</code></pre>
 </div>
 </div>
 </section>
@@ -378,87 +379,134 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>       Locus      Dest        Hs        Ht
-1       LTRS 0.3915879 0.3229669 0.4997122
-2        WNT 0.7980690 0.2595040 0.6534819
-3         EN 0.1946532 0.3678145 0.4498525
-4         EF 0.3312672 0.2772276 0.4368481
-5        ZMP 0.3051852 0.1712607 0.3398734
-6        AML 0.8584706 0.6045761 0.8308826
-7       ATPS 0.9016266 0.2983785 0.7201122
-8       MP20 0.7772081 0.6267430 0.8201419
-9 Multilocus 0.4255295 0.3660589 0.5938631</code></pre>
+<pre><code>       Locus       Dest        Hs        Ht
+1       LTRS 0.28817728 0.3229669 0.4530373
+2        WNT 0.75992492 0.2597570 0.6347764
+3         EN 0.68338564 0.3678655 0.6558599
+4         EF 0.10950506 0.2773037 0.3300629
+5        ZMP 0.05728959 0.1719355 0.2035618
+6        AML 0.96832534 0.6066805 0.8605880
+7       ATPS 0.97486192 0.2983785 0.7543679
+8       MP20 0.98892373 0.6270123 0.8729165
+9 Multilocus 0.54259118 0.3664875 0.5956464</code></pre>
 </div>
 </div>
 </section>
-<section id="permutation-testing" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="permutation-testing"><span class="header-section-number">6.5</span> Permutation Testing</h2>
-<p>Use the <code>nperm</code> parameter to test the null hypothesis that the structure parameter equals zero:</p>
+<section id="how-the-estimates-are-computed" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="how-the-estimates-are-computed"><span class="header-section-number">6.5</span> How the estimates are computed</h2>
+<p><code>Gst</code>, <code>Gst_prime</code> and <code>Dest</code> share the same per-locus Hs and Ht:</p>
+<ul>
+<li><strong>Hs</strong> is the unweighted mean of 1 - sum(p^2) over strata, and <strong>Ht</strong> is 1 - sum(pbar^2), where pbar is the <em>unweighted</em> mean of the stratum allele frequencies (Nei 1973, 1987). Each stratum counts equally, whatever its sample size.</li>
+<li>Each locus uses only the individuals genotyped at it. The number of strata k and the harmonic mean stratum size are counted per locus.</li>
+<li>With <code>size.correct = TRUE</code>, the Nei &amp; Chesser (1983) correction is applied in the form given by Jost (2008). It uses expected heterozygosity only, so it assumes Hardy-Weinberg proportions within strata and diploid data.</li>
+</ul>
+<p>The multilocus <code>Gst_prime</code> and <code>Dest</code> can be computed in two ways:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>(<span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span>)                          <span class="co"># from mean Hs and Ht</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Locus      Dest        Hs        Ht
+1       LTRS 0.3582375 0.2318696 0.4999870
+2        WNT 0.4621619 0.3693893 0.6533606
+3         EN 0.2662818 0.2571611 0.4498937
+4         EF 0.3132481 0.1943049 0.4402160
+5        ZMP 0.2285313 0.1820934 0.3640918
+6        AML 0.6152250 0.5963970 0.8383368
+7       ATPS 0.6519081 0.2085116 0.7112591
+8       MP20 0.5887620 0.5672863 0.8155193
+9 Multilocus 0.4121356 0.3258767 0.5965830</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>(<span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span>, <span class="at">multilocus =</span> <span class="st">"harmonic"</span>) <span class="co"># harmonic mean of loci</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Locus      Dest        Hs        Ht
+1       LTRS 0.3582375 0.2318696 0.4999870
+2        WNT 0.4621619 0.3693893 0.6533606
+3         EN 0.2662818 0.2571611 0.4498937
+4         EF 0.3132481 0.1943049 0.4402160
+5        ZMP 0.2285313 0.1820934 0.3640918
+6        AML 0.6152250 0.5963970 0.8383368
+7       ATPS 0.6519081 0.2085116 0.7112591
+8       MP20 0.5887620 0.5672863 0.8155193
+9 Multilocus 0.3784905 0.3258767 0.5965830</code></pre>
+</div>
+</div>
+<p>The default, <code>"average"</code>, is what mmod and hierfstat report. Like the multilocus <code>Gst</code>, it weights each locus by its diversity and keeps every polymorphic locus. <code>"harmonic"</code> is the harmonic mean of the per-locus estimates, as Jost (2008) suggested for D. Every locus counts equally, negative per-locus estimates have to be left out, and the result is pulled towards the smallest values.</p>
+<p><strong>Comparison with other packages.</strong> Per-locus Hs, Ht, <code>Gst</code> and <code>Dest</code>, and the multilocus <code>Gst</code> and both multilocus <code>Dest</code> values, match <strong>mmod</strong> (<code>diff_stats()</code>, <code>D_Jost()</code>). They differ in two places:</p>
+<ul>
+<li>mmod’s <code>Gst_Hedrick()</code> is Meirmans &amp; Hedrick’s (2011) G’’st, whereas <code>Gst_prime</code> here is Hedrick’s (2005) G’st.</li>
+<li><strong>hierfstat</strong>’s <code>basic.stats()</code> uses Nei’s (1987) estimators, which include observed heterozygosity. Where there is a heterozygote deficit (Fis &gt; 0), its Hs is larger and its <code>Fst</code>/<code>Dest</code> smaller. Under Hardy-Weinberg proportions both approaches estimate the same quantities.</li>
+</ul>
+<p><code>?genetic_structure</code> has the full details.</p>
+</section>
+<section id="permutation-testing" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="permutation-testing"><span class="header-section-number">6.6</span> Permutation Testing</h2>
+<p>Use the <code>nperm</code> parameter to test the null hypothesis that the structure parameter equals zero:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Locus       Gst        Hs        Ht p.value
-1       LTRS 0.3536942 0.3229669 0.4997122   0.001
-2        WNT 0.6028903 0.2595040 0.6534819   0.001
-3         EN 0.1823664 0.3678145 0.4498525   0.001
-4         EF 0.3653913 0.2772276 0.4368481   0.001
-5        ZMP 0.4961044 0.1712607 0.3398734   0.001
-6        AML 0.2723689 0.6045761 0.8308826   0.001
-7       ATPS 0.5856500 0.2983785 0.7201122   0.001
-8       MP20 0.2358115 0.6267430 0.8201419   0.001
-9 Multilocus 0.3835972 0.3660589 0.5938631   0.001</code></pre>
+1       LTRS 0.2871074 0.3229669 0.4530373   0.001
+2        WNT 0.5907898 0.2597570 0.6347764   0.001
+3         EN 0.4391096 0.3678655 0.6558599   0.001
+4         EF 0.1598461 0.2773037 0.3300629   0.001
+5        ZMP 0.1553647 0.1719355 0.2035618   0.001
+6        AML 0.2950395 0.6066805 0.8605880   0.001
+7       ATPS 0.6044655 0.2983785 0.7543679   0.001
+8       MP20 0.2817042 0.6270123 0.8729165   0.001
+9 Multilocus 0.3847230 0.3664875 0.5956464   0.001</code></pre>
 </div>
 </div>
 <p>The resulting <code>p.value</code> column indicates the probability of observing a value as extreme as the estimate under random permutation of individuals among strata.</p>
 </section>
-<section id="pairwise-structure" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="pairwise-structure"><span class="header-section-number">6.6</span> Pairwise Structure</h2>
+<section id="pairwise-structure" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="pairwise-structure"><span class="header-section-number">6.7</span> Pairwise Structure</h2>
 <p>Set <code>pairwise = TRUE</code> to compute structure between all pairs of strata:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>pw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>pw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Cape  Mainland Peninsula
-Cape             NA 0.2955307 0.3609387
-Mainland  0.2955307        NA 0.2024045
-Peninsula 0.3609387 0.2024045        NA</code></pre>
+Cape             NA 0.3751192  0.345840
+Mainland  0.3751192        NA  0.246395
+Peninsula 0.3458400 0.2463950        NA</code></pre>
 </div>
 </div>
 <p>This returns a symmetric matrix of pairwise multilocus estimates.</p>
 </section>
-<section id="restricting-to-specific-loci" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="restricting-to-specific-loci"><span class="header-section-number">6.7</span> Restricting to Specific Loci</h2>
+<section id="restricting-to-specific-loci" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="restricting-to-specific-loci"><span class="header-section-number">6.8</span> Restricting to Specific Loci</h2>
 <p>Use the <code>locus</code> parameter to restrict the analysis:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">locus =</span> <span class="st">"LTRS"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">locus =</span> <span class="st">"LTRS"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Locus       Gst        Hs        Ht
-1  LTRS 0.3536942 0.3229669 0.4997122</code></pre>
+1  LTRS 0.2871074 0.3229669 0.4530373</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Locus       Gst        Hs        Ht
-1       LTRS 0.3536942 0.3229669 0.4997122
-2        WNT 0.6028903 0.2595040 0.6534819
-3 Multilocus 0.4949065 0.2912354 0.5765971</code></pre>
+1       LTRS 0.2871074 0.3229669 0.4530373
+2        WNT 0.5907898 0.2597570 0.6347764
+3 Multilocus 0.4643164 0.2913619 0.5439068</code></pre>
 </div>
 </div>
 </section>
-<section id="analysis-of-molecular-variance" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="analysis-of-molecular-variance"><span class="header-section-number">6.8</span> Analysis of Molecular Variance</h2>
+<section id="analysis-of-molecular-variance" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="analysis-of-molecular-variance"><span class="header-section-number">6.9</span> Analysis of Molecular Variance</h2>
 <p><code>mode = "PhiST"</code> partitions the squared AMOVA distances among individuals (those of <code>genetic_distance(mode = "AMOVA")</code>) into variance among and within strata (Excoffier et al.&nbsp;1992). PhiST is sigma2_among / (sigma2_among + sigma2_within). The result is still a per-locus table, but it prints as an AMOVA table for the multilocus estimate:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"PhiST"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"PhiST"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Analysis of Molecular Variance (PhiST)
@@ -475,7 +523,7 @@ PhiST = 0.5314;  p = 0.001 (999 permutations)</code></pre>
 </div>
 <p>The multilocus sums of squares and variance components are sums over loci. When loci were genotyped in different numbers of individuals their degrees of freedom differ, so the multilocus <code>Df</code> is left blank. Significance comes from permuting strata across individuals, not from an F distribution. <code>anova()</code> returns the table itself, <code>as.data.frame()</code> the per-locus estimates, and <code>plot()</code> the permutation null distribution:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Molecular Variance (PhiST)
 
@@ -486,7 +534,7 @@ Total            2678.29        10.6678 100.000
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Locus     PhiST sigma2_among sigma2_within p.value
 1       LTRS 0.5349341    0.5710106     0.4964303   0.001
@@ -499,23 +547,23 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 8       MP20 0.4884087    0.7911063     0.8286566   0.001
 9 Multilocus 0.5314274    5.6691450     4.9986250   0.001</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( fit )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="genetic-structure_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="genetic-structure_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>As usual for AMOVA, sigma2_among and so PhiST can be negative when there is no structure; read that as an estimate of zero.</p>
-<section id="twogener-phift" class="level3" data-number="6.8.1">
-<h3 data-number="6.8.1" class="anchored" data-anchor-id="twogener-phift"><span class="header-section-number">6.8.1</span> TwoGener PhiFT</h3>
+<section id="twogener-phift" class="level3" data-number="6.9.1">
+<h3 data-number="6.9.1" class="anchored" data-anchor-id="twogener-phift"><span class="header-section-number">6.9.1</span> TwoGener PhiFT</h3>
 <p><code>mode = "PhiFT"</code> is the TwoGener analysis of pollen pools (Smouse et al.&nbsp;2001). Pass mothers and their offspring together. Mothers have <code>OffID == "0"</code>, and the maternal family column is <code>stratum</code> (default <code>"ID"</code> for this mode). Each mother’s contribution is removed from her offspring with <code>minus_mom()</code>, and the paternal gametes are partitioned among families:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( cornus_florida )</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>cornus_florida <span class="sc">|&gt;</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">mode =</span> <span class="st">"PhiFT"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( cornus_florida )</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>cornus_florida <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">mode =</span> <span class="st">"PhiFT"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 TwoGener Analysis of Molecular Variance (PhiFT)
@@ -527,24 +575,24 @@ Among families   1  2.043 2.043 0.01733   1.0
 Within families 38 64.466 1.696 1.69648  99.0
 Total           39 66.509       1.71381 100.0
 
-PhiFT = 0.01011;  Nep = 49.44;  p = 0.24 (999 permutations)</code></pre>
+PhiFT = 0.01011;  Nep = 49.44;  p = 0.247 (999 permutations)</code></pre>
 </div>
 </div>
 <p><code>Nep</code> = 1 / (2 PhiFT) is the effective number of pollen donors. A mother not genotyped at a locus is reconstructed from her offspring when one genotype is at least 20 times as likely as the next best. Those reconstructions are listed in <code>attr(result, "maternal_inference")</code>.</p>
 </section>
 </section>
-<section id="multilocus-assignment" class="level2" data-number="6.9">
-<h2 data-number="6.9" class="anchored" data-anchor-id="multilocus-assignment"><span class="header-section-number">6.9</span> Multilocus Assignment</h2>
+<section id="multilocus-assignment" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="multilocus-assignment"><span class="header-section-number">6.10</span> Multilocus Assignment</h2>
 <p>The <code>multilocus_assignment()</code> function estimates the probability that an individual originates from each population based on multilocus genotype frequencies:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute stratum-level frequencies</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign the first individual</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>( <span class="dv">1</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( freqs )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute stratum-level frequencies</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign the first individual</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>( <span class="dv">1</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( freqs )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in multilocus_assignment(slice(arapat, 1), freqs): This individual has
 missing genotypes, cannot compre assignment probability to individuals who do
@@ -552,26 +600,26 @@ not have missing data.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Stratum  Probability Posterior
-3 Peninsula 3.205128e-07         1</code></pre>
+3 Peninsula 2.786283e-06         1</code></pre>
 </div>
 </div>
 <p>The <code>Posterior</code> column gives the relative probability of assignment to each stratum given the individual’s multilocus genotype.</p>
 </section>
-<section id="without-pipes" class="level2" data-number="6.10">
-<h2 data-number="6.10" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">6.10</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">6.11</span> Without Pipes</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">genetic_structure</span>( arapat,</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat,</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[<span class="dv">1</span>, ], freqs )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">genetic_structure</span>( arapat,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat,</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[<span class="dv">1</span>, ], freqs )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -1043,171 +1091,197 @@ not have missing data.</code></pre>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Population Structure</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>This chapter covers the estimation of genetic structure statistics --- measures of how genetic variation is partitioned among populations.</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The `genetic_structure()` Wrapper</span></span>
-<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genetic_structure()`</span> function dispatches to specific structure estimators based on the <span class="in">`mode`</span> parameter:</span>
-<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Mode <span class="pp">|</span> Statistic <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|-----------|-------------|</span></span>
-<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Gst"`</span> <span class="pp">|</span> Nei's Gst <span class="pp">|</span> Proportion of total diversity among populations <span class="pp">|</span></span>
-<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Gst_prime"`</span> <span class="pp">|</span> Hedrick's G'st <span class="pp">|</span> Gst corrected for marker diversity <span class="pp">|</span></span>
-<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Dest"`</span> <span class="pp">|</span> Jost's D <span class="pp">|</span> True differentiation measure <span class="pp">|</span></span>
-<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Fst"`</span> <span class="pp">|</span> Wright's Fst <span class="pp">|</span> Fixation index <span class="pp">|</span></span>
-<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"PhiST"`</span> <span class="pp">|</span> Excoffier's Phi_ST <span class="pp">|</span> AMOVA of squared distances among individuals <span class="pp">|</span></span>
-<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"PhiFT"`</span> <span class="pp">|</span> TwoGener Phi_FT <span class="pp">|</span> Differentiation of pollen pools among mothers <span class="pp">|</span></span>
-<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Basic Usage</span></span>
-<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>Estimate Gst across species:</span>
-<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
-<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a>The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, <span class="in">`Locus`</span>, the estimate (named <span class="in">`Gst`</span>, <span class="in">`Gst_prime`</span>, <span class="in">`Dest`</span> or <span class="in">`Fst`</span>), <span class="in">`Hs`</span> and <span class="in">`Ht`</span> (plus <span class="in">`p.value`</span> when you ask for permutations, below), and the <span class="in">`Multilocus`</span> row reports mean <span class="in">`Hs`</span> and <span class="in">`Ht`</span> across loci. For <span class="in">`Gst`</span> and <span class="in">`Fst`</span> the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al. (2001); for <span class="in">`Gst_prime`</span> and <span class="in">`Dest`</span> it is the harmonic mean of the per-locus values. Monomorphic loci have no estimate (<span class="in">`NA`</span>) and are left out of the multilocus value.</span>
-<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hedrick's Correction</span></span>
-<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a>For highly polymorphic markers, <span class="in">`Gst`</span> is constrained to small values. Hedrick's correction accounts for this:</span>
-<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-47"><a href="#cb29-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-48"><a href="#cb29-48" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-49"><a href="#cb29-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst_prime"</span> )</span>
-<span id="cb29-50"><a href="#cb29-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-51"><a href="#cb29-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-52"><a href="#cb29-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## Jost's D</span></span>
-<span id="cb29-53"><a href="#cb29-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-54"><a href="#cb29-54" aria-hidden="true" tabindex="-1"></a>An alternative differentiation measure that is independent of within-population diversity:</span>
-<span id="cb29-55"><a href="#cb29-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-58"><a href="#cb29-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-59"><a href="#cb29-59" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-60"><a href="#cb29-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span> )</span>
-<span id="cb29-61"><a href="#cb29-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-62"><a href="#cb29-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-63"><a href="#cb29-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## Permutation Testing</span></span>
-<span id="cb29-64"><a href="#cb29-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-65"><a href="#cb29-65" aria-hidden="true" tabindex="-1"></a>Use the <span class="in">`nperm`</span> parameter to test the null hypothesis that the structure parameter equals zero:</span>
-<span id="cb29-66"><a href="#cb29-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-69"><a href="#cb29-69" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-70"><a href="#cb29-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb29-71"><a href="#cb29-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
-<span id="cb29-72"><a href="#cb29-72" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-73"><a href="#cb29-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb29-74"><a href="#cb29-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-75"><a href="#cb29-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-76"><a href="#cb29-76" aria-hidden="true" tabindex="-1"></a>The resulting <span class="in">`p.value`</span> column indicates the probability of observing a value as extreme as the estimate under random permutation of individuals among strata.</span>
-<span id="cb29-77"><a href="#cb29-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-78"><a href="#cb29-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pairwise Structure</span></span>
-<span id="cb29-79"><a href="#cb29-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-80"><a href="#cb29-80" aria-hidden="true" tabindex="-1"></a>Set <span class="in">`pairwise = TRUE`</span> to compute structure between all pairs of strata:</span>
-<span id="cb29-81"><a href="#cb29-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-84"><a href="#cb29-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-85"><a href="#cb29-85" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-86"><a href="#cb29-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
-<span id="cb29-87"><a href="#cb29-87" aria-hidden="true" tabindex="-1"></a>pw</span>
-<span id="cb29-88"><a href="#cb29-88" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-89"><a href="#cb29-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-90"><a href="#cb29-90" aria-hidden="true" tabindex="-1"></a>This returns a symmetric matrix of pairwise multilocus estimates.</span>
-<span id="cb29-91"><a href="#cb29-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-92"><a href="#cb29-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Restricting to Specific Loci</span></span>
-<span id="cb29-93"><a href="#cb29-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-94"><a href="#cb29-94" aria-hidden="true" tabindex="-1"></a>Use the <span class="in">`locus`</span> parameter to restrict the analysis:</span>
-<span id="cb29-95"><a href="#cb29-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-98"><a href="#cb29-98" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-99"><a href="#cb29-99" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-100"><a href="#cb29-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">locus =</span> <span class="st">"LTRS"</span> )</span>
-<span id="cb29-101"><a href="#cb29-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-102"><a href="#cb29-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-105"><a href="#cb29-105" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-106"><a href="#cb29-106" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-107"><a href="#cb29-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb29-108"><a href="#cb29-108" aria-hidden="true" tabindex="-1"></a>                     <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb29-109"><a href="#cb29-109" aria-hidden="true" tabindex="-1"></a>                     <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb29-110"><a href="#cb29-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-111"><a href="#cb29-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-112"><a href="#cb29-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Analysis of Molecular Variance</span></span>
-<span id="cb29-113"><a href="#cb29-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-114"><a href="#cb29-114" aria-hidden="true" tabindex="-1"></a><span class="in">`mode = "PhiST"`</span> partitions the squared AMOVA distances among individuals (those of <span class="in">`genetic_distance(mode = "AMOVA")`</span>) into variance among and within strata (Excoffier et al. 1992). PhiST is sigma2_among / (sigma2_among + sigma2_within). The result is still a per-locus table, but it prints as an AMOVA table for the multilocus estimate:</span>
-<span id="cb29-115"><a href="#cb29-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-118"><a href="#cb29-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-119"><a href="#cb29-119" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb29-120"><a href="#cb29-120" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
-<span id="cb29-121"><a href="#cb29-121" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-122"><a href="#cb29-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"PhiST"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb29-123"><a href="#cb29-123" aria-hidden="true" tabindex="-1"></a>fit</span>
-<span id="cb29-124"><a href="#cb29-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-125"><a href="#cb29-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-126"><a href="#cb29-126" aria-hidden="true" tabindex="-1"></a>The multilocus sums of squares and variance components are sums over loci. When loci were genotyped in different numbers of individuals their degrees of freedom differ, so the multilocus <span class="in">`Df`</span> is left blank. Significance comes from permuting strata across individuals, not from an F distribution. <span class="in">`anova()`</span> returns the table itself, <span class="in">`as.data.frame()`</span> the per-locus estimates, and <span class="in">`plot()`</span> the permutation null distribution:</span>
-<span id="cb29-127"><a href="#cb29-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-130"><a href="#cb29-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-131"><a href="#cb29-131" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>( fit )</span>
-<span id="cb29-132"><a href="#cb29-132" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>( fit )</span>
-<span id="cb29-133"><a href="#cb29-133" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( fit )</span>
-<span id="cb29-134"><a href="#cb29-134" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-135"><a href="#cb29-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-136"><a href="#cb29-136" aria-hidden="true" tabindex="-1"></a>As usual for AMOVA, sigma2_among and so PhiST can be negative when there is no structure; read that as an estimate of zero.</span>
-<span id="cb29-137"><a href="#cb29-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-138"><a href="#cb29-138" aria-hidden="true" tabindex="-1"></a><span class="fu">### TwoGener PhiFT</span></span>
-<span id="cb29-139"><a href="#cb29-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-140"><a href="#cb29-140" aria-hidden="true" tabindex="-1"></a><span class="in">`mode = "PhiFT"`</span> is the TwoGener analysis of pollen pools (Smouse et al. 2001). Pass mothers and their offspring together. Mothers have <span class="in">`OffID == "0"`</span>, and the maternal family column is <span class="in">`stratum`</span> (default <span class="in">`"ID"`</span> for this mode). Each mother's contribution is removed from her offspring with <span class="in">`minus_mom()`</span>, and the paternal gametes are partitioned among families:</span>
-<span id="cb29-141"><a href="#cb29-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-144"><a href="#cb29-144" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-145"><a href="#cb29-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb29-146"><a href="#cb29-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
-<span id="cb29-147"><a href="#cb29-147" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( cornus_florida )</span>
-<span id="cb29-148"><a href="#cb29-148" aria-hidden="true" tabindex="-1"></a>cornus_florida <span class="sc">|&gt;</span></span>
-<span id="cb29-149"><a href="#cb29-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">mode =</span> <span class="st">"PhiFT"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb29-150"><a href="#cb29-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-151"><a href="#cb29-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-152"><a href="#cb29-152" aria-hidden="true" tabindex="-1"></a><span class="in">`Nep`</span> = 1 / (2 PhiFT) is the effective number of pollen donors. A mother not genotyped at a locus is reconstructed from her offspring when one genotype is at least 20 times as likely as the next best. Those reconstructions are listed in <span class="in">`attr(result, "maternal_inference")`</span>.</span>
-<span id="cb29-153"><a href="#cb29-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-154"><a href="#cb29-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multilocus Assignment</span></span>
-<span id="cb29-155"><a href="#cb29-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-156"><a href="#cb29-156" aria-hidden="true" tabindex="-1"></a>The <span class="in">`multilocus_assignment()`</span> function estimates the probability that an individual originates from each population based on multilocus genotype frequencies:</span>
-<span id="cb29-157"><a href="#cb29-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-160"><a href="#cb29-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-161"><a href="#cb29-161" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute stratum-level frequencies</span></span>
-<span id="cb29-162"><a href="#cb29-162" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-163"><a href="#cb29-163" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb29-164"><a href="#cb29-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-165"><a href="#cb29-165" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign the first individual</span></span>
-<span id="cb29-166"><a href="#cb29-166" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
-<span id="cb29-167"><a href="#cb29-167" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>( <span class="dv">1</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb29-168"><a href="#cb29-168" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( freqs )</span>
-<span id="cb29-169"><a href="#cb29-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb29-170"><a href="#cb29-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-171"><a href="#cb29-171" aria-hidden="true" tabindex="-1"></a>The <span class="in">`Posterior`</span> column gives the relative probability of assignment to each stratum given the individual's multilocus genotype.</span>
-<span id="cb29-172"><a href="#cb29-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-173"><a href="#cb29-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
-<span id="cb29-174"><a href="#cb29-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-177"><a href="#cb29-177" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb29-178"><a href="#cb29-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb29-179"><a href="#cb29-179" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
-<span id="cb29-180"><a href="#cb29-180" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
-<span id="cb29-181"><a href="#cb29-181" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">genetic_structure</span>( arapat,</span>
-<span id="cb29-182"><a href="#cb29-182" aria-hidden="true" tabindex="-1"></a>                         <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb29-183"><a href="#cb29-183" aria-hidden="true" tabindex="-1"></a>                         <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb29-184"><a href="#cb29-184" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
-<span id="cb29-185"><a href="#cb29-185" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat,</span>
-<span id="cb29-186"><a href="#cb29-186" aria-hidden="true" tabindex="-1"></a>                   <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
-<span id="cb29-187"><a href="#cb29-187" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
-<span id="cb29-188"><a href="#cb29-188" aria-hidden="true" tabindex="-1"></a>                   <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
-<span id="cb29-189"><a href="#cb29-189" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb29-190"><a href="#cb29-190" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[<span class="dv">1</span>, ], freqs )</span>
-<span id="cb29-191"><a href="#cb29-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Population Structure</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>This chapter covers the estimation of genetic structure statistics --- measures of how genetic variation is partitioned among populations.</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## The `genetic_structure()` Wrapper</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>The <span class="in">`genetic_structure()`</span> function dispatches to specific structure estimators based on the <span class="in">`mode`</span> parameter:</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Mode <span class="pp">|</span> Statistic <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|-----------|-------------|</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Gst"`</span> <span class="pp">|</span> Nei's Gst <span class="pp">|</span> Proportion of total diversity among populations <span class="pp">|</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Gst_prime"`</span> <span class="pp">|</span> Hedrick's G'st <span class="pp">|</span> Gst corrected for marker diversity <span class="pp">|</span></span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Dest"`</span> <span class="pp">|</span> Jost's D <span class="pp">|</span> True differentiation measure <span class="pp">|</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"Fst"`</span> <span class="pp">|</span> Wright's Fst <span class="pp">|</span> Fixation index <span class="pp">|</span></span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"PhiST"`</span> <span class="pp">|</span> Excoffier's Phi_ST <span class="pp">|</span> AMOVA of squared distances among individuals <span class="pp">|</span></span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`"PhiFT"`</span> <span class="pp">|</span> TwoGener Phi_FT <span class="pp">|</span> Differentiation of pollen pools among mothers <span class="pp">|</span></span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Basic Usage</span></span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a>Estimate Gst across species:</span>
+<span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-34"><a href="#cb33-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-35"><a href="#cb33-35" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-36"><a href="#cb33-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
+<span id="cb33-37"><a href="#cb33-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-38"><a href="#cb33-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-39"><a href="#cb33-39" aria-hidden="true" tabindex="-1"></a>The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, <span class="in">`Locus`</span>, the estimate (named <span class="in">`Gst`</span>, <span class="in">`Gst_prime`</span>, <span class="in">`Dest`</span> or <span class="in">`Fst`</span>), <span class="in">`Hs`</span> and <span class="in">`Ht`</span> (plus <span class="in">`p.value`</span> when you ask for permutations, below), and the <span class="in">`Multilocus`</span> row reports mean <span class="in">`Hs`</span> and <span class="in">`Ht`</span> across loci. For <span class="in">`Gst`</span> and <span class="in">`Fst`</span> the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al. (2002); for <span class="in">`Gst_prime`</span> and <span class="in">`Dest`</span> it is, by default, the same estimator applied to mean(Hs) and mean(Ht) (see <span class="co">[</span><span class="ot">How the estimates are computed</span><span class="co">](#how-the-estimates-are-computed)</span>). Monomorphic loci have no estimate (<span class="in">`NA`</span>).</span>
+<span id="cb33-40"><a href="#cb33-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-41"><a href="#cb33-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hedrick's Correction</span></span>
+<span id="cb33-42"><a href="#cb33-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-43"><a href="#cb33-43" aria-hidden="true" tabindex="-1"></a>For highly polymorphic markers, <span class="in">`Gst`</span> is constrained to small values. Hedrick's correction accounts for this:</span>
+<span id="cb33-44"><a href="#cb33-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-47"><a href="#cb33-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-48"><a href="#cb33-48" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-49"><a href="#cb33-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst_prime"</span> )</span>
+<span id="cb33-50"><a href="#cb33-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-51"><a href="#cb33-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-52"><a href="#cb33-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## Jost's D</span></span>
+<span id="cb33-53"><a href="#cb33-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-54"><a href="#cb33-54" aria-hidden="true" tabindex="-1"></a>An alternative differentiation measure that is independent of within-population diversity:</span>
+<span id="cb33-55"><a href="#cb33-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-58"><a href="#cb33-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-59"><a href="#cb33-59" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-60"><a href="#cb33-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span> )</span>
+<span id="cb33-61"><a href="#cb33-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-62"><a href="#cb33-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-63"><a href="#cb33-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## How the estimates are computed</span></span>
+<span id="cb33-64"><a href="#cb33-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-65"><a href="#cb33-65" aria-hidden="true" tabindex="-1"></a><span class="in">`Gst`</span>, <span class="in">`Gst_prime`</span> and <span class="in">`Dest`</span> share the same per-locus Hs and Ht:</span>
+<span id="cb33-66"><a href="#cb33-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-67"><a href="#cb33-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Hs** is the unweighted mean of 1 - sum(p^2) over strata, and **Ht** is 1 - sum(pbar^2), where pbar is the *unweighted* mean of the stratum allele frequencies (Nei 1973, 1987). Each stratum counts equally, whatever its sample size.</span>
+<span id="cb33-68"><a href="#cb33-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Each locus uses only the individuals genotyped at it. The number of strata k and the harmonic mean stratum size are counted per locus.</span>
+<span id="cb33-69"><a href="#cb33-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>With <span class="in">`size.correct = TRUE`</span>, the Nei &amp; Chesser (1983) correction is applied in the form given by Jost (2008). It uses expected heterozygosity only, so it assumes Hardy-Weinberg proportions within strata and diploid data.</span>
+<span id="cb33-70"><a href="#cb33-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-71"><a href="#cb33-71" aria-hidden="true" tabindex="-1"></a>The multilocus <span class="in">`Gst_prime`</span> and <span class="in">`Dest`</span> can be computed in two ways:</span>
+<span id="cb33-72"><a href="#cb33-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-75"><a href="#cb33-75" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-76"><a href="#cb33-76" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-77"><a href="#cb33-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>(<span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span>)                          <span class="co"># from mean Hs and Ht</span></span>
+<span id="cb33-78"><a href="#cb33-78" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-79"><a href="#cb33-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>(<span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">mode =</span> <span class="st">"Dest"</span>, <span class="at">multilocus =</span> <span class="st">"harmonic"</span>) <span class="co"># harmonic mean of loci</span></span>
+<span id="cb33-80"><a href="#cb33-80" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-81"><a href="#cb33-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-82"><a href="#cb33-82" aria-hidden="true" tabindex="-1"></a>The default, <span class="in">`"average"`</span>, is what mmod and hierfstat report. Like the multilocus <span class="in">`Gst`</span>, it weights each locus by its diversity and keeps every polymorphic locus. <span class="in">`"harmonic"`</span> is the harmonic mean of the per-locus estimates, as Jost (2008) suggested for D. Every locus counts equally, negative per-locus estimates have to be left out, and the result is pulled towards the smallest values.</span>
+<span id="cb33-83"><a href="#cb33-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-84"><a href="#cb33-84" aria-hidden="true" tabindex="-1"></a>**Comparison with other packages.** Per-locus Hs, Ht, `Gst` and `Dest`, and the multilocus `Gst` and both multilocus `Dest` values, match **mmod** (<span class="in">`diff_stats()`</span>, <span class="in">`D_Jost()`</span>). They differ in two places:</span>
+<span id="cb33-85"><a href="#cb33-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-86"><a href="#cb33-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>mmod's <span class="in">`Gst_Hedrick()`</span> is Meirmans &amp; Hedrick's (2011) G''st, whereas <span class="in">`Gst_prime`</span> here is Hedrick's (2005) G'st.</span>
+<span id="cb33-87"><a href="#cb33-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**hierfstat**'s <span class="in">`basic.stats()`</span> uses Nei's (1987) estimators, which include observed heterozygosity. Where there is a heterozygote deficit (Fis &gt; 0), its Hs is larger and its <span class="in">`Fst`</span>/<span class="in">`Dest`</span> smaller. Under Hardy-Weinberg proportions both approaches estimate the same quantities.</span>
+<span id="cb33-88"><a href="#cb33-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-89"><a href="#cb33-89" aria-hidden="true" tabindex="-1"></a><span class="in">`?genetic_structure`</span> has the full details.</span>
+<span id="cb33-90"><a href="#cb33-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-91"><a href="#cb33-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Permutation Testing</span></span>
+<span id="cb33-92"><a href="#cb33-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-93"><a href="#cb33-93" aria-hidden="true" tabindex="-1"></a>Use the <span class="in">`nperm`</span> parameter to test the null hypothesis that the structure parameter equals zero:</span>
+<span id="cb33-94"><a href="#cb33-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-97"><a href="#cb33-97" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-98"><a href="#cb33-98" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb33-99"><a href="#cb33-99" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb33-100"><a href="#cb33-100" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-101"><a href="#cb33-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb33-102"><a href="#cb33-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-103"><a href="#cb33-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-104"><a href="#cb33-104" aria-hidden="true" tabindex="-1"></a>The resulting <span class="in">`p.value`</span> column indicates the probability of observing a value as extreme as the estimate under random permutation of individuals among strata.</span>
+<span id="cb33-105"><a href="#cb33-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-106"><a href="#cb33-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pairwise Structure</span></span>
+<span id="cb33-107"><a href="#cb33-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-108"><a href="#cb33-108" aria-hidden="true" tabindex="-1"></a>Set <span class="in">`pairwise = TRUE`</span> to compute structure between all pairs of strata:</span>
+<span id="cb33-109"><a href="#cb33-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-112"><a href="#cb33-112" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-113"><a href="#cb33-113" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-114"><a href="#cb33-114" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb33-115"><a href="#cb33-115" aria-hidden="true" tabindex="-1"></a>pw</span>
+<span id="cb33-116"><a href="#cb33-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-117"><a href="#cb33-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-118"><a href="#cb33-118" aria-hidden="true" tabindex="-1"></a>This returns a symmetric matrix of pairwise multilocus estimates.</span>
+<span id="cb33-119"><a href="#cb33-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-120"><a href="#cb33-120" aria-hidden="true" tabindex="-1"></a><span class="fu">## Restricting to Specific Loci</span></span>
+<span id="cb33-121"><a href="#cb33-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-122"><a href="#cb33-122" aria-hidden="true" tabindex="-1"></a>Use the <span class="in">`locus`</span> parameter to restrict the analysis:</span>
+<span id="cb33-123"><a href="#cb33-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-126"><a href="#cb33-126" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-127"><a href="#cb33-127" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-128"><a href="#cb33-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">locus =</span> <span class="st">"LTRS"</span> )</span>
+<span id="cb33-129"><a href="#cb33-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-130"><a href="#cb33-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-133"><a href="#cb33-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-134"><a href="#cb33-134" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-135"><a href="#cb33-135" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb33-136"><a href="#cb33-136" aria-hidden="true" tabindex="-1"></a>                     <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb33-137"><a href="#cb33-137" aria-hidden="true" tabindex="-1"></a>                     <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb33-138"><a href="#cb33-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-139"><a href="#cb33-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-140"><a href="#cb33-140" aria-hidden="true" tabindex="-1"></a><span class="fu">## Analysis of Molecular Variance</span></span>
+<span id="cb33-141"><a href="#cb33-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-142"><a href="#cb33-142" aria-hidden="true" tabindex="-1"></a><span class="in">`mode = "PhiST"`</span> partitions the squared AMOVA distances among individuals (those of <span class="in">`genetic_distance(mode = "AMOVA")`</span>) into variance among and within strata (Excoffier et al. 1992). PhiST is sigma2_among / (sigma2_among + sigma2_within). The result is still a per-locus table, but it prints as an AMOVA table for the multilocus estimate:</span>
+<span id="cb33-143"><a href="#cb33-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-146"><a href="#cb33-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-147"><a href="#cb33-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb33-148"><a href="#cb33-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb33-149"><a href="#cb33-149" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-150"><a href="#cb33-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"PhiST"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb33-151"><a href="#cb33-151" aria-hidden="true" tabindex="-1"></a>fit</span>
+<span id="cb33-152"><a href="#cb33-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-153"><a href="#cb33-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-154"><a href="#cb33-154" aria-hidden="true" tabindex="-1"></a>The multilocus sums of squares and variance components are sums over loci. When loci were genotyped in different numbers of individuals their degrees of freedom differ, so the multilocus <span class="in">`Df`</span> is left blank. Significance comes from permuting strata across individuals, not from an F distribution. <span class="in">`anova()`</span> returns the table itself, <span class="in">`as.data.frame()`</span> the per-locus estimates, and <span class="in">`plot()`</span> the permutation null distribution:</span>
+<span id="cb33-155"><a href="#cb33-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-158"><a href="#cb33-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-159"><a href="#cb33-159" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>( fit )</span>
+<span id="cb33-160"><a href="#cb33-160" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>( fit )</span>
+<span id="cb33-161"><a href="#cb33-161" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( fit )</span>
+<span id="cb33-162"><a href="#cb33-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-163"><a href="#cb33-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-164"><a href="#cb33-164" aria-hidden="true" tabindex="-1"></a>As usual for AMOVA, sigma2_among and so PhiST can be negative when there is no structure; read that as an estimate of zero.</span>
+<span id="cb33-165"><a href="#cb33-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-166"><a href="#cb33-166" aria-hidden="true" tabindex="-1"></a><span class="fu">### TwoGener PhiFT</span></span>
+<span id="cb33-167"><a href="#cb33-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-168"><a href="#cb33-168" aria-hidden="true" tabindex="-1"></a><span class="in">`mode = "PhiFT"`</span> is the TwoGener analysis of pollen pools (Smouse et al. 2001). Pass mothers and their offspring together. Mothers have <span class="in">`OffID == "0"`</span>, and the maternal family column is <span class="in">`stratum`</span> (default <span class="in">`"ID"`</span> for this mode). Each mother's contribution is removed from her offspring with <span class="in">`minus_mom()`</span>, and the paternal gametes are partitioned among families:</span>
+<span id="cb33-169"><a href="#cb33-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-172"><a href="#cb33-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-173"><a href="#cb33-173" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb33-174"><a href="#cb33-174" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb33-175"><a href="#cb33-175" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( cornus_florida )</span>
+<span id="cb33-176"><a href="#cb33-176" aria-hidden="true" tabindex="-1"></a>cornus_florida <span class="sc">|&gt;</span></span>
+<span id="cb33-177"><a href="#cb33-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">mode =</span> <span class="st">"PhiFT"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb33-178"><a href="#cb33-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-179"><a href="#cb33-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-180"><a href="#cb33-180" aria-hidden="true" tabindex="-1"></a><span class="in">`Nep`</span> = 1 / (2 PhiFT) is the effective number of pollen donors. A mother not genotyped at a locus is reconstructed from her offspring when one genotype is at least 20 times as likely as the next best. Those reconstructions are listed in <span class="in">`attr(result, "maternal_inference")`</span>.</span>
+<span id="cb33-181"><a href="#cb33-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-182"><a href="#cb33-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multilocus Assignment</span></span>
+<span id="cb33-183"><a href="#cb33-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-184"><a href="#cb33-184" aria-hidden="true" tabindex="-1"></a>The <span class="in">`multilocus_assignment()`</span> function estimates the probability that an individual originates from each population based on multilocus genotype frequencies:</span>
+<span id="cb33-185"><a href="#cb33-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-188"><a href="#cb33-188" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-189"><a href="#cb33-189" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute stratum-level frequencies</span></span>
+<span id="cb33-190"><a href="#cb33-190" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-191"><a href="#cb33-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb33-192"><a href="#cb33-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-193"><a href="#cb33-193" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign the first individual</span></span>
+<span id="cb33-194"><a href="#cb33-194" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
+<span id="cb33-195"><a href="#cb33-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>( <span class="dv">1</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb33-196"><a href="#cb33-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( freqs )</span>
+<span id="cb33-197"><a href="#cb33-197" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb33-198"><a href="#cb33-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-199"><a href="#cb33-199" aria-hidden="true" tabindex="-1"></a>The <span class="in">`Posterior`</span> column gives the relative probability of assignment to each stratum given the individual's multilocus genotype.</span>
+<span id="cb33-200"><a href="#cb33-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-201"><a href="#cb33-201" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
+<span id="cb33-202"><a href="#cb33-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-205"><a href="#cb33-205" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb33-206"><a href="#cb33-206" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb33-207"><a href="#cb33-207" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span>
+<span id="cb33-208"><a href="#cb33-208" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span>, <span class="at">nperm =</span> <span class="dv">999</span> )</span>
+<span id="cb33-209"><a href="#cb33-209" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">genetic_structure</span>( arapat,</span>
+<span id="cb33-210"><a href="#cb33-210" aria-hidden="true" tabindex="-1"></a>                         <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb33-211"><a href="#cb33-211" aria-hidden="true" tabindex="-1"></a>                         <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb33-212"><a href="#cb33-212" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pairwise =</span> <span class="cn">TRUE</span> )</span>
+<span id="cb33-213"><a href="#cb33-213" aria-hidden="true" tabindex="-1"></a><span class="fu">genetic_structure</span>( arapat,</span>
+<span id="cb33-214"><a href="#cb33-214" aria-hidden="true" tabindex="-1"></a>                   <span class="at">stratum =</span> <span class="st">"Species"</span>,</span>
+<span id="cb33-215"><a href="#cb33-215" aria-hidden="true" tabindex="-1"></a>                   <span class="at">mode =</span> <span class="st">"Gst"</span>,</span>
+<span id="cb33-216"><a href="#cb33-216" aria-hidden="true" tabindex="-1"></a>                   <span class="at">locus =</span> <span class="fu">c</span>( <span class="st">"LTRS"</span>, <span class="st">"WNT"</span> ) )</span>
+<span id="cb33-217"><a href="#cb33-217" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb33-218"><a href="#cb33-218" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[<span class="dv">1</span>, ], freqs )</span>
+<span id="cb33-219"><a href="#cb33-219" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

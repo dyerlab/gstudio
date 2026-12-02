@@ -362,12 +362,12 @@ window.Quarto = {
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Population ID  Loc1  Loc2  Loc3
-1          A  1 01:02 01:02 02:02
-2          A  2 02:02 02:02 02:02
-3          A  3 02:02 01:02 01:02
-4          A  4 01:02 01:02 02:02
-5          A  5 02:02 01:02 01:02
-6          A  6 02:02 01:02 01:02</code></pre>
+1          A  1 02:02 01:02 02:02
+2          A  2 01:02 01:02 01:01
+3          A  3 02:02 01:02 01:01
+4          A  4 02:02 01:01 02:02
+5          A  5 02:02 02:02 01:01
+6          A  6 02:02 02:02 01:02</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pop <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>( Population )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -506,12 +506,12 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Population ID  Loc1  Loc2  Loc3
-1          A  1 02:02 02:02 01:02
-2          A  2 02:02 02:02 02:02
-3          A  3 02:02 02:02 02:02
-4          A  4 02:02 02:02 01:02
-5          A  5 01:02 02:02 02:02
-6          A  6 01:02 02:02 01:02</code></pre>
+1          A  1 02:02 01:01 02:02
+2          A  2 01:02 01:02 02:02
+3          A  3 02:02 01:02 01:02
+4          A  4 02:02 01:02 01:02
+5          A  5 01:02 01:02 02:02
+6          A  6 02:02 01:02 02:02</code></pre>
 </div>
 </div>
 </section>
@@ -581,11 +581,11 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>final <span class="sc">|&gt;</span></span>
 <span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_structure</span>( <span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">mode =</span> <span class="st">"Gst"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>       Locus        Gst        Hs        Ht
-1       Loc1 0.06759165 0.4671380 0.5010016
-2       Loc2 0.09801442 0.2709091 0.3003475
-3       Loc3 0.02873663 0.1434343 0.1476781
-4 Multilocus 0.07117360 0.2938272 0.3163424</code></pre>
+<pre><code>       Locus         Gst         Hs         Ht
+1       Loc1 0.172541341 0.37239057 0.45004130
+2       Loc2 0.079623498 0.25232323 0.27415219
+3       Loc3 0.000280623 0.08316498 0.08318833
+4 Multilocus 0.123241604 0.23595960 0.26912727</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -599,12 +599,12 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <pre><code># A tibble: 6 × 3
   Generation Stratum mean_He
   &lt;chr&gt;      &lt;chr&gt;     &lt;dbl&gt;
-1 Final      A         0.196
-2 Final      B         0.37 
-3 Final      C         0.307
-4 Start      A         0.377
+1 Final      A         0.207
+2 Final      B         0.305
+3 Final      C         0.189
+4 Start      A         0.387
 5 Start      B         0.470
-6 Start      C         0.435</code></pre>
+6 Start      C         0.376</code></pre>
 </div>
 </div>
 </section>
@@ -953,7 +953,7 @@ slope_ratio     0.877        -0.033      0.133</code></pre>
 <section id="references" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="references"><span class="header-section-number">10.7</span> References</h2>
 <p>Dyer RJ (2007) The evolution of genetic topologies. <em>Theoretical Population Biology</em> <strong>71</strong>: 71–79.</p>
-<p>Dyer RJ (2026) Genetic gravity: extracting directional gene flow from Population Graphs. <em>bioRxiv</em>.</p>
+<p>Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. <em>bioRxiv</em>. https://doi.org/10.64898/2026.11.28.769910</p>
 </section>
 <section id="without-pipes" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">10.8</span> Without Pipes</h2>
@@ -1997,7 +1997,7 @@ slope_ratio     0.877        -0.033      0.133</code></pre>
 <span id="cb45-600"><a href="#cb45-600" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-601"><a href="#cb45-601" aria-hidden="true" tabindex="-1"></a>Dyer RJ (2007) The evolution of genetic topologies. *Theoretical Population Biology* **71**: 71--79.</span>
 <span id="cb45-602"><a href="#cb45-602" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-603"><a href="#cb45-603" aria-hidden="true" tabindex="-1"></a>Dyer RJ (2026) Genetic gravity: extracting directional gene flow from Population Graphs. *bioRxiv*.</span>
+<span id="cb45-603"><a href="#cb45-603" aria-hidden="true" tabindex="-1"></a>Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. *bioRxiv*. https://doi.org/10.64898/2026.11.28.769910</span>
 <span id="cb45-604"><a href="#cb45-604" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-605"><a href="#cb45-605" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
 <span id="cb45-606"><a href="#cb45-606" aria-hidden="true" tabindex="-1"></a></span>
