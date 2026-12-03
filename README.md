@@ -244,7 +244,7 @@ convention (`Stratum`, `from`/`to`, `statistic`, `p.value`).  See
 
 ## Citation
 
-Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24635402
+Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24780545
 
 The package succeeds GeneticStudio: Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. *Molecular Ecology Resources*, 9, 110–113. https://doi.org/10.1111/j.1755-0998.2008.02384.x
 

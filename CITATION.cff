@@ -3,8 +3,8 @@ message: "If you use gstudio, please cite it as below."
 title: "gstudio: Tools Related to the Spatial Analysis of Genetic Marker Data"
 type: software
 version: 1.16.1
-doi: 10.5281/zenodo.24635402
-date-released: 2026-12-01
+doi: 10.5281/zenodo.24780545
+date-released: 2026-12-03
 license: GPL-2.0-or-later
 repository-code: "https://github.com/dyerlab/gstudio"
 url: "https://dyerlab.github.io/gstudio/"
