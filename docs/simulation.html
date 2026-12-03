@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; Individual-Based Simulation – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<title>11&nbsp; Individual-Based Simulation – gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,7 +149,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./simulation.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./simulation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -221,38 +221,44 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -265,44 +271,44 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#building-populations-from-frequencies" id="toc-building-populations-from-frequencies" class="nav-link active" data-scroll-target="#building-populations-from-frequencies"><span class="header-section-number">10.1</span> Building Populations from Frequencies</a>
+  <li><a href="#building-populations-from-frequencies" id="toc-building-populations-from-frequencies" class="nav-link active" data-scroll-target="#building-populations-from-frequencies"><span class="header-section-number">11.1</span> Building Populations from Frequencies</a>
   <ul class="collapse">
-  <li><a href="#allele-frequency-specification" id="toc-allele-frequency-specification" class="nav-link" data-scroll-target="#allele-frequency-specification"><span class="header-section-number">10.1.1</span> Allele Frequency Specification</a></li>
-  <li><a href="#creating-populations" id="toc-creating-populations" class="nav-link" data-scroll-target="#creating-populations"><span class="header-section-number">10.1.2</span> Creating Populations</a></li>
+  <li><a href="#allele-frequency-specification" id="toc-allele-frequency-specification" class="nav-link" data-scroll-target="#allele-frequency-specification"><span class="header-section-number">11.1.1</span> Allele Frequency Specification</a></li>
+  <li><a href="#creating-populations" id="toc-creating-populations" class="nav-link" data-scroll-target="#creating-populations"><span class="header-section-number">11.1.2</span> Creating Populations</a></li>
   </ul></li>
-  <li><a href="#migration-models" id="toc-migration-models" class="nav-link" data-scroll-target="#migration-models"><span class="header-section-number">10.2</span> Migration Models</a>
+  <li><a href="#migration-models" id="toc-migration-models" class="nav-link" data-scroll-target="#migration-models"><span class="header-section-number">11.2</span> Migration Models</a>
   <ul class="collapse">
-  <li><a href="#island-model" id="toc-island-model" class="nav-link" data-scroll-target="#island-model"><span class="header-section-number">10.2.1</span> Island Model</a></li>
-  <li><a href="#d-stepping-stone" id="toc-d-stepping-stone" class="nav-link" data-scroll-target="#d-stepping-stone"><span class="header-section-number">10.2.2</span> 1D Stepping Stone</a></li>
-  <li><a href="#directional-stepping-stone" id="toc-directional-stepping-stone" class="nav-link" data-scroll-target="#directional-stepping-stone"><span class="header-section-number">10.2.3</span> Directional Stepping Stone</a></li>
-  <li><a href="#d-stepping-stone-1" id="toc-d-stepping-stone-1" class="nav-link" data-scroll-target="#d-stepping-stone-1"><span class="header-section-number">10.2.4</span> 2D Stepping Stone</a></li>
-  <li><a href="#distance-based" id="toc-distance-based" class="nav-link" data-scroll-target="#distance-based"><span class="header-section-number">10.2.5</span> Distance-Based</a></li>
+  <li><a href="#island-model" id="toc-island-model" class="nav-link" data-scroll-target="#island-model"><span class="header-section-number">11.2.1</span> Island Model</a></li>
+  <li><a href="#d-stepping-stone" id="toc-d-stepping-stone" class="nav-link" data-scroll-target="#d-stepping-stone"><span class="header-section-number">11.2.2</span> 1D Stepping Stone</a></li>
+  <li><a href="#directional-stepping-stone" id="toc-directional-stepping-stone" class="nav-link" data-scroll-target="#directional-stepping-stone"><span class="header-section-number">11.2.3</span> Directional Stepping Stone</a></li>
+  <li><a href="#d-stepping-stone-1" id="toc-d-stepping-stone-1" class="nav-link" data-scroll-target="#d-stepping-stone-1"><span class="header-section-number">11.2.4</span> 2D Stepping Stone</a></li>
+  <li><a href="#distance-based" id="toc-distance-based" class="nav-link" data-scroll-target="#distance-based"><span class="header-section-number">11.2.5</span> Distance-Based</a></li>
   </ul></li>
-  <li><a href="#migration-events" id="toc-migration-events" class="nav-link" data-scroll-target="#migration-events"><span class="header-section-number">10.3</span> Migration Events</a></li>
-  <li><a href="#mutation-models" id="toc-mutation-models" class="nav-link" data-scroll-target="#mutation-models"><span class="header-section-number">10.4</span> Mutation Models</a></li>
-  <li><a href="#forward-time-simulation" id="toc-forward-time-simulation" class="nav-link" data-scroll-target="#forward-time-simulation"><span class="header-section-number">10.5</span> Forward-Time Simulation</a>
+  <li><a href="#migration-events" id="toc-migration-events" class="nav-link" data-scroll-target="#migration-events"><span class="header-section-number">11.3</span> Migration Events</a></li>
+  <li><a href="#mutation-models" id="toc-mutation-models" class="nav-link" data-scroll-target="#mutation-models"><span class="header-section-number">11.4</span> Mutation Models</a></li>
+  <li><a href="#forward-time-simulation" id="toc-forward-time-simulation" class="nav-link" data-scroll-target="#forward-time-simulation"><span class="header-section-number">11.5</span> Forward-Time Simulation</a>
   <ul class="collapse">
-  <li><a href="#basic-simulation" id="toc-basic-simulation" class="nav-link" data-scroll-target="#basic-simulation"><span class="header-section-number">10.5.1</span> Basic Simulation</a></li>
-  <li><a href="#with-migration" id="toc-with-migration" class="nav-link" data-scroll-target="#with-migration"><span class="header-section-number">10.5.2</span> With Migration</a></li>
-  <li><a href="#with-mutation" id="toc-with-mutation" class="nav-link" data-scroll-target="#with-mutation"><span class="header-section-number">10.5.3</span> With Mutation</a></li>
-  <li><a href="#with-mixed-mating-selfing" id="toc-with-mixed-mating-selfing" class="nav-link" data-scroll-target="#with-mixed-mating-selfing"><span class="header-section-number">10.5.4</span> With Mixed Mating (Selfing)</a></li>
-  <li><a href="#census-snapshots" id="toc-census-snapshots" class="nav-link" data-scroll-target="#census-snapshots"><span class="header-section-number">10.5.5</span> Census Snapshots</a></li>
-  <li><a href="#complete-worked-example" id="toc-complete-worked-example" class="nav-link" data-scroll-target="#complete-worked-example"><span class="header-section-number">10.5.6</span> Complete Worked Example</a></li>
+  <li><a href="#basic-simulation" id="toc-basic-simulation" class="nav-link" data-scroll-target="#basic-simulation"><span class="header-section-number">11.5.1</span> Basic Simulation</a></li>
+  <li><a href="#with-migration" id="toc-with-migration" class="nav-link" data-scroll-target="#with-migration"><span class="header-section-number">11.5.2</span> With Migration</a></li>
+  <li><a href="#with-mutation" id="toc-with-mutation" class="nav-link" data-scroll-target="#with-mutation"><span class="header-section-number">11.5.3</span> With Mutation</a></li>
+  <li><a href="#with-mixed-mating-selfing" id="toc-with-mixed-mating-selfing" class="nav-link" data-scroll-target="#with-mixed-mating-selfing"><span class="header-section-number">11.5.4</span> With Mixed Mating (Selfing)</a></li>
+  <li><a href="#census-snapshots" id="toc-census-snapshots" class="nav-link" data-scroll-target="#census-snapshots"><span class="header-section-number">11.5.5</span> Census Snapshots</a></li>
+  <li><a href="#complete-worked-example" id="toc-complete-worked-example" class="nav-link" data-scroll-target="#complete-worked-example"><span class="header-section-number">11.5.6</span> Complete Worked Example</a></li>
   </ul></li>
-  <li><a href="#a-simulation-study-directional-gene-flow" id="toc-a-simulation-study-directional-gene-flow" class="nav-link" data-scroll-target="#a-simulation-study-directional-gene-flow"><span class="header-section-number">10.6</span> A Simulation Study: Directional Gene Flow</a>
+  <li><a href="#a-simulation-study-directional-gene-flow" id="toc-a-simulation-study-directional-gene-flow" class="nav-link" data-scroll-target="#a-simulation-study-directional-gene-flow"><span class="header-section-number">11.6</span> A Simulation Study: Directional Gene Flow</a>
   <ul class="collapse">
-  <li><a href="#the-design" id="toc-the-design" class="nav-link" data-scroll-target="#the-design"><span class="header-section-number">10.6.1</span> The Design</a></li>
-  <li><a href="#a-common-ancestor" id="toc-a-common-ancestor" class="nav-link" data-scroll-target="#a-common-ancestor"><span class="header-section-number">10.6.2</span> A Common Ancestor</a></li>
-  <li><a href="#from-a-census-to-a-population-graph" id="toc-from-a-census-to-a-population-graph" class="nav-link" data-scroll-target="#from-a-census-to-a-population-graph"><span class="header-section-number">10.6.3</span> From a Census to a Population Graph</a></li>
-  <li><a href="#burn-in" id="toc-burn-in" class="nav-link" data-scroll-target="#burn-in"><span class="header-section-number">10.6.4</span> Burn-in</a></li>
-  <li><a href="#the-forward-phase" id="toc-the-forward-phase" class="nav-link" data-scroll-target="#the-forward-phase"><span class="header-section-number">10.6.5</span> The Forward Phase</a></li>
-  <li><a href="#trajectories" id="toc-trajectories" class="nav-link" data-scroll-target="#trajectories"><span class="header-section-number">10.6.6</span> Trajectories</a></li>
-  <li><a href="#the-source-sink-score-through-time" id="toc-the-source-sink-score-through-time" class="nav-link" data-scroll-target="#the-source-sink-score-through-time"><span class="header-section-number">10.6.7</span> The Source-Sink Score Through Time</a></li>
-  <li><a href="#testing-one-census" id="toc-testing-one-census" class="nav-link" data-scroll-target="#testing-one-census"><span class="header-section-number">10.6.8</span> Testing One Census</a></li>
-  <li><a href="#scaling-up" id="toc-scaling-up" class="nav-link" data-scroll-target="#scaling-up"><span class="header-section-number">10.6.9</span> Scaling Up</a></li>
+  <li><a href="#the-design" id="toc-the-design" class="nav-link" data-scroll-target="#the-design"><span class="header-section-number">11.6.1</span> The Design</a></li>
+  <li><a href="#a-common-ancestor" id="toc-a-common-ancestor" class="nav-link" data-scroll-target="#a-common-ancestor"><span class="header-section-number">11.6.2</span> A Common Ancestor</a></li>
+  <li><a href="#from-a-census-to-a-population-graph" id="toc-from-a-census-to-a-population-graph" class="nav-link" data-scroll-target="#from-a-census-to-a-population-graph"><span class="header-section-number">11.6.3</span> From a Census to a Population Graph</a></li>
+  <li><a href="#burn-in" id="toc-burn-in" class="nav-link" data-scroll-target="#burn-in"><span class="header-section-number">11.6.4</span> Burn-in</a></li>
+  <li><a href="#the-forward-phase" id="toc-the-forward-phase" class="nav-link" data-scroll-target="#the-forward-phase"><span class="header-section-number">11.6.5</span> The Forward Phase</a></li>
+  <li><a href="#trajectories" id="toc-trajectories" class="nav-link" data-scroll-target="#trajectories"><span class="header-section-number">11.6.6</span> Trajectories</a></li>
+  <li><a href="#the-source-sink-score-through-time" id="toc-the-source-sink-score-through-time" class="nav-link" data-scroll-target="#the-source-sink-score-through-time"><span class="header-section-number">11.6.7</span> The Source-Sink Score Through Time</a></li>
+  <li><a href="#testing-one-census" id="toc-testing-one-census" class="nav-link" data-scroll-target="#testing-one-census"><span class="header-section-number">11.6.8</span> Testing One Census</a></li>
+  <li><a href="#scaling-up" id="toc-scaling-up" class="nav-link" data-scroll-target="#scaling-up"><span class="header-section-number">11.6.9</span> Scaling Up</a></li>
   </ul></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10.7</span> References</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">10.8</span> Without Pipes</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11.7</span> References</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">11.8</span> Without Pipes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -311,7 +317,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-simulation" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-simulation" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -328,17 +334,17 @@ window.Quarto = {
 </header>
 
 
-<p><code>gstudio</code> includes a forward-time, individual-based simulator: populations of diploid individuals, scored at any number of codominant loci, pass through migration, mating, mutation and drift one generation at a time. Because every census is an ordinary <code>data.frame</code> of <code>locus</code> columns, each one can be analysed with the rest of the package, from <code>genetic_structure()</code> to <code>population_graph()</code>. The first part of this chapter introduces the building blocks; the second uses them for a complete simulation study, the design behind the genetic gravity simulations (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 9</span></a>; Dyer 2026).</p>
+<p><code>gstudio</code> includes a forward-time, individual-based simulator: populations of diploid individuals, scored at any number of codominant loci, pass through migration, mating, mutation and drift one generation at a time. Because every census is an ordinary <code>data.frame</code> of <code>locus</code> columns, each one can be analysed with the rest of the package, from <code>genetic_structure()</code> to <code>population_graph()</code>. The first part of this chapter introduces the building blocks; the second uses them for a complete simulation study, the design behind the genetic gravity simulations (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 10</span></a>; Dyer 2026).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( tidyr )</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="building-populations-from-frequencies" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="building-populations-from-frequencies"><span class="header-section-number">10.1</span> Building Populations from Frequencies</h2>
-<section id="allele-frequency-specification" class="level3" data-number="10.1.1">
-<h3 data-number="10.1.1" class="anchored" data-anchor-id="allele-frequency-specification"><span class="header-section-number">10.1.1</span> Allele Frequency Specification</h3>
+<section id="building-populations-from-frequencies" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="building-populations-from-frequencies"><span class="header-section-number">11.1</span> Building Populations from Frequencies</h2>
+<section id="allele-frequency-specification" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="allele-frequency-specification"><span class="header-section-number">11.1.1</span> Allele Frequency Specification</h3>
 <p>The simulation tools start with specifying allele frequencies per population and locus. The <code>make_populations()</code> function requires a data.frame with <code>Population</code>, <code>Locus</code>, <code>Allele</code>, and <code>Frequency</code> columns:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>( <span class="at">Allele =</span> <span class="fu">c</span>( <span class="st">"01"</span>, <span class="st">"02"</span> ),</span>
@@ -352,8 +358,8 @@ window.Quarto = {
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, Locus, Allele, Frequency )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="creating-populations" class="level3" data-number="10.1.2">
-<h3 data-number="10.1.2" class="anchored" data-anchor-id="creating-populations"><span class="header-section-number">10.1.2</span> Creating Populations</h3>
+<section id="creating-populations" class="level3" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="creating-populations"><span class="header-section-number">11.1.2</span> Creating Populations</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> freqs <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_populations</span>( <span class="at">N =</span> <span class="dv">30</span> )</span>
@@ -385,11 +391,11 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="migration-models" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="migration-models"><span class="header-section-number">10.2</span> Migration Models</h2>
+<section id="migration-models" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="migration-models"><span class="header-section-number">11.2</span> Migration Models</h2>
 <p>The <code>migration_matrix()</code> function creates a K x K migration matrix where rows sum to 1. Element <code>[i,j]</code> is the proportion of population <em>i</em> that originates from population <em>j</em>.</p>
-<section id="island-model" class="level3" data-number="10.2.1">
-<h3 data-number="10.2.1" class="anchored" data-anchor-id="island-model"><span class="header-section-number">10.2.1</span> Island Model</h3>
+<section id="island-model" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="island-model"><span class="header-section-number">11.2.1</span> Island Model</h3>
 <p>Equal migration among all populations:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">migration_matrix</span>( <span class="dv">3</span>, <span class="at">model =</span> <span class="st">"island"</span>, <span class="at">m =</span> <span class="fl">0.05</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -402,8 +408,8 @@ Pop3 0.025 0.025 0.950</code></pre>
 </div>
 <p>A count names the populations <code>Pop1</code>, <code>Pop2</code>, …. For simulations, pass the population names instead (as below), so the matrix matches the <code>Population</code> column that <code>simulate_pop()</code> migrates between.</p>
 </section>
-<section id="d-stepping-stone" class="level3" data-number="10.2.2">
-<h3 data-number="10.2.2" class="anchored" data-anchor-id="d-stepping-stone"><span class="header-section-number">10.2.2</span> 1D Stepping Stone</h3>
+<section id="d-stepping-stone" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="d-stepping-stone"><span class="header-section-number">11.2.2</span> 1D Stepping Stone</h3>
 <p>Migration only between adjacent populations:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span> ) <span class="sc">|&gt;</span></span>
@@ -417,8 +423,8 @@ D 0.00 0.00 0.10 0.90</code></pre>
 </div>
 </div>
 </section>
-<section id="directional-stepping-stone" class="level3" data-number="10.2.3">
-<h3 data-number="10.2.3" class="anchored" data-anchor-id="directional-stepping-stone"><span class="header-section-number">10.2.3</span> Directional Stepping Stone</h3>
+<section id="directional-stepping-stone" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="directional-stepping-stone"><span class="header-section-number">11.2.3</span> Directional Stepping Stone</h3>
 <p><code>stepping_stone_1d_asym</code> sets separate rates to the next population downstream (<code>m_fwd</code>, toward higher-indexed populations) and upstream (<code>m_rev</code>):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>( <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span> ) <span class="sc">|&gt;</span></span>
@@ -434,8 +440,8 @@ D 0.00 0.00 0.01 0.99</code></pre>
 </div>
 </div>
 </section>
-<section id="d-stepping-stone-1" class="level3" data-number="10.2.4">
-<h3 data-number="10.2.4" class="anchored" data-anchor-id="d-stepping-stone-1"><span class="header-section-number">10.2.4</span> 2D Stepping Stone</h3>
+<section id="d-stepping-stone-1" class="level3" data-number="11.2.4">
+<h3 data-number="11.2.4" class="anchored" data-anchor-id="d-stepping-stone-1"><span class="header-section-number">11.2.4</span> 2D Stepping Stone</h3>
 <p>Grid-based adjacency:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">migration_matrix</span>( <span class="dv">4</span>, <span class="at">model =</span> <span class="st">"stepping_stone_2d"</span>,</span>
@@ -449,8 +455,8 @@ Pop4 0.00 0.05 0.05 0.90</code></pre>
 </div>
 </div>
 </section>
-<section id="distance-based" class="level3" data-number="10.2.5">
-<h3 data-number="10.2.5" class="anchored" data-anchor-id="distance-based"><span class="header-section-number">10.2.5</span> Distance-Based</h3>
+<section id="distance-based" class="level3" data-number="11.2.5">
+<h3 data-number="11.2.5" class="anchored" data-anchor-id="distance-based"><span class="header-section-number">11.2.5</span> Distance-Based</h3>
 <p>Migration rate decays with distance:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">matrix</span>( <span class="fu">c</span>( <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span> ), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span> )</span>
@@ -464,8 +470,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 </section>
 </section>
-<section id="migration-events" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="migration-events"><span class="header-section-number">10.3</span> Migration Events</h2>
+<section id="migration-events" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="migration-events"><span class="header-section-number">11.3</span> Migration Events</h2>
 <p>A <code>migration_event</code> pairs a migration matrix with a generation interval, allowing temporal regime changes:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Low migration for generations 1-50</span></span>
@@ -479,8 +485,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">migration_event</span>( <span class="at">start =</span> <span class="dv">51</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="mutation-models" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="mutation-models"><span class="header-section-number">10.4</span> Mutation Models</h2>
+<section id="mutation-models" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="mutation-models"><span class="header-section-number">11.4</span> Mutation Models</h2>
 <p>The <code>mutation_model()</code> function defines how alleles mutate during simulation:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Infinite Alleles Model</span></span>
@@ -493,11 +499,11 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>mm_smm <span class="ot">&lt;-</span> <span class="fu">mutation_model</span>( <span class="at">rate =</span> <span class="fl">0.001</span>, <span class="at">model =</span> <span class="st">"smm"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="forward-time-simulation" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="forward-time-simulation"><span class="header-section-number">10.5</span> Forward-Time Simulation</h2>
+<section id="forward-time-simulation" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="forward-time-simulation"><span class="header-section-number">11.5</span> Forward-Time Simulation</h2>
 <p>The <code>simulate_pop()</code> function runs a multi-generation forward-time simulation with non-overlapping generations and a constant size in each population. Each generation it migrates individuals, mates within populations (random mating, or mixed mating with <code>selfing_rate</code>), mutates the offspring, and saves a census if one is due.</p>
-<section id="basic-simulation" class="level3" data-number="10.5.1">
-<h3 data-number="10.5.1" class="anchored" data-anchor-id="basic-simulation"><span class="header-section-number">10.5.1</span> Basic Simulation</h3>
+<section id="basic-simulation" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="basic-simulation"><span class="header-section-number">11.5.1</span> Basic Simulation</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> pop <span class="sc">|&gt;</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_pop</span>( <span class="at">ngen =</span> <span class="dv">20</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span> )</span>
@@ -515,8 +521,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 </div>
 </section>
-<section id="with-migration" class="level3" data-number="10.5.2">
-<h3 data-number="10.5.2" class="anchored" data-anchor-id="with-migration"><span class="header-section-number">10.5.2</span> With Migration</h3>
+<section id="with-migration" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="with-migration"><span class="header-section-number">11.5.2</span> With Migration</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>evt <span class="ot">&lt;-</span> pop <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( Population ) <span class="sc">|&gt;</span></span>
@@ -528,8 +534,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_pop</span>( <span class="at">ngen =</span> <span class="dv">20</span>, <span class="at">migration =</span> evt, <span class="at">verbose =</span> <span class="cn">FALSE</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="with-mutation" class="level3" data-number="10.5.3">
-<h3 data-number="10.5.3" class="anchored" data-anchor-id="with-mutation"><span class="header-section-number">10.5.3</span> With Mutation</h3>
+<section id="with-mutation" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="with-mutation"><span class="header-section-number">11.5.3</span> With Mutation</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>mm <span class="ot">&lt;-</span> <span class="fu">mutation_model</span>( <span class="at">rate =</span> <span class="fl">0.01</span>, <span class="at">model =</span> <span class="st">"iam"</span> )</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -537,15 +543,15 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_pop</span>( <span class="at">ngen =</span> <span class="dv">20</span>, <span class="at">mutation =</span> mm, <span class="at">verbose =</span> <span class="cn">FALSE</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="with-mixed-mating-selfing" class="level3" data-number="10.5.4">
-<h3 data-number="10.5.4" class="anchored" data-anchor-id="with-mixed-mating-selfing"><span class="header-section-number">10.5.4</span> With Mixed Mating (Selfing)</h3>
+<section id="with-mixed-mating-selfing" class="level3" data-number="11.5.4">
+<h3 data-number="11.5.4" class="anchored" data-anchor-id="with-mixed-mating-selfing"><span class="header-section-number">11.5.4</span> With Mixed Mating (Selfing)</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> pop <span class="sc">|&gt;</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_pop</span>( <span class="at">ngen =</span> <span class="dv">20</span>, <span class="at">selfing_rate =</span> <span class="fl">0.3</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="census-snapshots" class="level3" data-number="10.5.5">
-<h3 data-number="10.5.5" class="anchored" data-anchor-id="census-snapshots"><span class="header-section-number">10.5.5</span> Census Snapshots</h3>
+<section id="census-snapshots" class="level3" data-number="11.5.5">
+<h3 data-number="11.5.5" class="anchored" data-anchor-id="census-snapshots"><span class="header-section-number">11.5.5</span> Census Snapshots</h3>
 <p>Save population snapshots at regular intervals:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> pop <span class="sc">|&gt;</span></span>
@@ -557,8 +563,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Snapshots saved as gen_0025.rds, gen_0050.rds, etc.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="complete-worked-example" class="level3" data-number="10.5.6">
-<h3 data-number="10.5.6" class="anchored" data-anchor-id="complete-worked-example"><span class="header-section-number">10.5.6</span> Complete Worked Example</h3>
+<section id="complete-worked-example" class="level3" data-number="11.5.6">
+<h3 data-number="11.5.6" class="anchored" data-anchor-id="complete-worked-example"><span class="header-section-number">11.5.6</span> Complete Worked Example</h3>
 <p>Simulate drift and migration in a 3-population system, then analyze the outcome:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create starting populations</span></span>
@@ -609,11 +615,11 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 </section>
 </section>
-<section id="a-simulation-study-directional-gene-flow" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="a-simulation-study-directional-gene-flow"><span class="header-section-number">10.6</span> A Simulation Study: Directional Gene Flow</h2>
+<section id="a-simulation-study-directional-gene-flow" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="a-simulation-study-directional-gene-flow"><span class="header-section-number">11.6</span> A Simulation Study: Directional Gene Flow</h2>
 <p>The building blocks above are enough for a full simulation study. This section reproduces, for a single lineage, the design used to evaluate genetic gravity (Dyer 2026): what happens to a Population Graph, and to the direction read from it, when gene flow along a stepping stone stops being symmetric?</p>
-<section id="the-design" class="level3" data-number="10.6.1">
-<h3 data-number="10.6.1" class="anchored" data-anchor-id="the-design"><span class="header-section-number">10.6.1</span> The Design</h3>
+<section id="the-design" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="the-design"><span class="header-section-number">11.6.1</span> The Design</h3>
 <p>A metapopulation of <span class="math inline">\(K = 25\)</span> populations of <span class="math inline">\(N = 100\)</span> diploids is scored at <span class="math inline">\(L = 20\)</span> independently segregating, biallelic loci. Generations do not overlap, mating is random within populations, and there is no mutation, so only migration and drift act. Every lineage first runs a 2,000-generation <em>burn-in</em> of symmetric migration along a one-dimensional stepping stone (<span class="math inline">\(m = 0.025\)</span> in each direction). From the end of the burn-in, the same lineage is continued for 1,000 generations under each of three scenarios that differ only in the migration matrix:</p>
 <table class="caption-top table">
 <colgroup>
@@ -671,8 +677,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>                     <span class="at">m_rev    =</span> <span class="fu">c</span>( <span class="fl">0.025</span>, <span class="fl">0.010</span>, <span class="fl">0.010</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="a-common-ancestor" class="level3" data-number="10.6.2">
-<h3 data-number="10.6.2" class="anchored" data-anchor-id="a-common-ancestor"><span class="header-section-number">10.6.2</span> A Common Ancestor</h3>
+<section id="a-common-ancestor" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="a-common-ancestor"><span class="header-section-number">11.6.2</span> A Common Ancestor</h3>
 <p>All populations start from the same allele frequencies, drawn for each locus from <span class="math inline">\(p \sim N( 0.5, 0.1 )\)</span> and kept within <span class="math inline">\([0.01, 0.99]\)</span>, so that all differentiation arises during the simulation:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">2026</span> )</span>
@@ -695,8 +701,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 </div>
 </section>
-<section id="from-a-census-to-a-population-graph" class="level3" data-number="10.6.3">
-<h3 data-number="10.6.3" class="anchored" data-anchor-id="from-a-census-to-a-population-graph"><span class="header-section-number">10.6.3</span> From a Census to a Population Graph</h3>
+<section id="from-a-census-to-a-population-graph" class="level3" data-number="11.6.3">
+<h3 data-number="11.6.3" class="anchored" data-anchor-id="from-a-census-to-a-population-graph"><span class="header-section-number">11.6.3</span> From a Census to a Population Graph</h3>
 <p>Each census will be turned into a Population Graph, from which the summaries of the manuscript are computed: mean degree centrality <span class="math inline">\(\bar{C}_D\)</span> and graph diameter <span class="math inline">\(D_G\)</span> (surrogates for <span class="math inline">\(F_{ST}\)</span> and Slatkin’s <span class="math inline">\(\hat{M}\)</span>; Dyer 2007), the mean absolute and signed edge asymmetry (<span class="math inline">\(\overline{|\Delta|}\)</span> and <span class="math inline">\(\bar{\Delta}\)</span>, with edges oriented downstream, so <span class="math inline">\(\bar{\Delta} &gt; 0\)</span> when upstream populations read as sources), and the source-sink gradient <span class="math inline">\(r( S, x )\)</span> along the stepping stone. The graph itself is kept too, for testing later.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>summarize_census <span class="ot">&lt;-</span> <span class="cf">function</span>( pop ) {</span>
@@ -739,8 +745,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="burn-in" class="level3" data-number="10.6.4">
-<h3 data-number="10.6.4" class="anchored" data-anchor-id="burn-in"><span class="header-section-number">10.6.4</span> Burn-in</h3>
+<section id="burn-in" class="level3" data-number="11.6.4">
+<h3 data-number="11.6.4" class="anchored" data-anchor-id="burn-in"><span class="header-section-number">11.6.4</span> Burn-in</h3>
 <p>The burn-in runs symmetric migration for 2,000 generations, with a census every 25 generations over the last 200 as a reference for the forward phase. With 2,500 individuals and 20 loci, a generation takes well under a tenth of a second. Because this and the next chunk take a few minutes, they are cached: Quarto reruns them only when their code, or the chunks they depend on, change.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>symmetric <span class="ot">&lt;-</span> demes <span class="sc">|&gt;</span></span>
@@ -760,8 +766,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 <span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>burn <span class="ot">&lt;-</span> <span class="fu">attr</span>( burn_censuses, <span class="st">"final"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="the-forward-phase" class="level3" data-number="10.6.5">
-<h3 data-number="10.6.5" class="anchored" data-anchor-id="the-forward-phase"><span class="header-section-number">10.6.5</span> The Forward Phase</h3>
+<section id="the-forward-phase" class="level3" data-number="11.6.5">
+<h3 data-number="11.6.5" class="anchored" data-anchor-id="the-forward-phase"><span class="header-section-number">11.6.5</span> The Forward Phase</h3>
 <p>Each scenario continues the <em>same</em> burn-in population, so the three differ only in the migration matrix applied from generation 2,000:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>run_scenario <span class="ot">&lt;-</span> <span class="cf">function</span>( m_fwd, m_rev ) {</span>
@@ -814,8 +820,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 </div>
 </section>
-<section id="trajectories" class="level3" data-number="10.6.6">
-<h3 data-number="10.6.6" class="anchored" data-anchor-id="trajectories"><span class="header-section-number">10.6.6</span> Trajectories</h3>
+<section id="trajectories" class="level3" data-number="11.6.6">
+<h3 data-number="11.6.6" class="anchored" data-anchor-id="trajectories"><span class="header-section-number">11.6.6</span> Trajectories</h3>
 <p>The burn-in reference is drawn into every panel so each scenario can be compared with symmetric migration at equilibrium:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>burnin <span class="ot">&lt;-</span> trends <span class="sc">|&gt;</span></span>
@@ -862,8 +868,8 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 <p>Under symmetric migration nothing changes systematically: mean degree and <span class="math inline">\(\overline{|\Delta|}\)</span> stay near their burn-in levels, and <span class="math inline">\(r( S, x )\)</span> wanders on either side of zero, at times as far as <span class="math inline">\(\pm 0.4\)</span>. A single census can therefore show a sizable gradient by chance, which is why the source-sink test draws its null from the graph itself. Once migration is redistributed toward one end, <span class="math inline">\(r( S, x )\)</span> turns strongly negative within a few hundred generations (the sources are upstream), the diameter falls as the metapopulation homogenizes, and the asymmetry rises. After about generation 2,700 the lineage enters what the manuscript calls <em>decay</em>: as populations lose their polymorphism the graph becomes erratic, part of the rise in <span class="math inline">\(\overline{|\Delta|}\)</span> is information loss rather than signal, and the gradient no longer holds. <em>Obstructed</em> migration, with half the net bias, moves the same way more slowly, and its gradient is still building at generation 3,000. These are single runs; the manuscript summarizes 50 lineages and, because each lineage moves through these phases at its own pace, compares them phase by phase.</p>
 </section>
-<section id="the-source-sink-score-through-time" class="level3" data-number="10.6.7">
-<h3 data-number="10.6.7" class="anchored" data-anchor-id="the-source-sink-score-through-time"><span class="header-section-number">10.6.7</span> The Source-Sink Score Through Time</h3>
+<section id="the-source-sink-score-through-time" class="level3" data-number="11.6.7">
+<h3 data-number="11.6.7" class="anchored" data-anchor-id="the-source-sink-score-through-time"><span class="header-section-number">11.6.7</span> The Source-Sink Score Through Time</h3>
 <p>The scores of every census, arranged by population and generation, show where the gradient comes from:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy_censuses</span>( <span class="st">"scores"</span> ) <span class="sc">|&gt;</span></span>
@@ -893,9 +899,9 @@ Pop3 0.0500000 0.0500000 0.9000000</code></pre>
 </div>
 <p>Under symmetric migration the scores show no pattern. Under <em>Redistributed</em> migration a band of sources forms upstream and the downstream end becomes a sink. After about generation 2,700 the band moves downstream, while the populations it leaves behind fade to neutral: the lineage collapses from its upstream end. Under <em>Obstructed</em> migration the band of sources holds its place upstream. No single statistic captures that change; the scores do.</p>
 </section>
-<section id="testing-one-census" class="level3" data-number="10.6.8">
-<h3 data-number="10.6.8" class="anchored" data-anchor-id="testing-one-census"><span class="header-section-number">10.6.8</span> Testing One Census</h3>
-<p>A researcher has one sample, not a time series. A single census of each scenario, here generation 2,500, can be tested exactly as field data would be (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 9</span></a>), with position along the stepping stone as the hypothesized axis:</p>
+<section id="testing-one-census" class="level3" data-number="11.6.8">
+<h3 data-number="11.6.8" class="anchored" data-anchor-id="testing-one-census"><span class="header-section-number">11.6.8</span> Testing One Census</h3>
+<p>A researcher has one sample, not a time series. A single census of each scenario, here generation 2,500, can be tested exactly as field data would be (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 10</span></a>), with position along the stepping stone as the hypothesized axis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>censuses[scenarios<span class="sc">$</span>Scenario] <span class="sc">|&gt;</span></span>
@@ -919,8 +925,8 @@ slope_ratio     0.877        -0.033      0.133</code></pre>
 </div>
 <p>At generation 2,500 both asymmetric scenarios are on their plateau. The source-sink test rejects with the sources upstream, and the directional isolation comparison prefers the directional description (<span class="math inline">\(\Delta R^2 &gt; 0\)</span>), with a forward-to-reverse slope ratio far below one: genetic distance accumulates more slowly downstream than upstream. Under symmetric migration neither test points anywhere. With 25 well-sampled populations the rule <span class="math inline">\(\Delta R^2 &gt; 0\)</span> is close to its nominal rate; for smaller designs, calibrate it with <code>popgraph_null()</code>.</p>
 </section>
-<section id="scaling-up" class="level3" data-number="10.6.9">
-<h3 data-number="10.6.9" class="anchored" data-anchor-id="scaling-up"><span class="header-section-number">10.6.9</span> Scaling Up</h3>
+<section id="scaling-up" class="level3" data-number="11.6.9">
+<h3 data-number="11.6.9" class="anchored" data-anchor-id="scaling-up"><span class="header-section-number">11.6.9</span> Scaling Up</h3>
 <p>The study in the manuscript repeats this for 50 lineages, with a census every five generations. Each lineage is independent, so lineages can run in parallel; give each its own seed so that runs are reproducible and do not share random numbers. On a laptop, one lineage of this design takes a few minutes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>run_lineage <span class="ot">&lt;-</span> <span class="cf">function</span>( lineage ) {</span>
@@ -947,16 +953,16 @@ slope_ratio     0.877        -0.033      0.133</code></pre>
 <span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>parallel<span class="sc">::</span><span class="fu">mclapply</span>( <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>, run_lineage, <span class="at">mc.cores =</span> <span class="dv">8</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Other designs need only different inputs: <code>migration_matrix()</code> for island, two-dimensional or distance-based migration; a list of <code>migration_event()</code>s for changes in the migration regime; <code>mutation_model()</code> for mutation; <code>selfing_rate</code> for mixed mating; and different <code>N</code> or allele frequencies for each population. To calibrate the tests for a particular field design rather than study the method, <code>popgraph_null()</code> (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 9</span></a>) runs the matching symmetric simulations for you.</p>
+<p>Other designs need only different inputs: <code>migration_matrix()</code> for island, two-dimensional or distance-based migration; a list of <code>migration_event()</code>s for changes in the migration regime; <code>mutation_model()</code> for mutation; <code>selfing_rate</code> for mixed mating; and different <code>N</code> or allele frequencies for each population. To calibrate the tests for a particular field design rather than study the method, <code>popgraph_null()</code> (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 10</span></a>) runs the matching symmetric simulations for you.</p>
 </section>
 </section>
-<section id="references" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="references"><span class="header-section-number">10.7</span> References</h2>
+<section id="references" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="references"><span class="header-section-number">11.7</span> References</h2>
 <p>Dyer RJ (2007) The evolution of genetic topologies. <em>Theoretical Population Biology</em> <strong>71</strong>: 71–79.</p>
 <p>Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. <em>bioRxiv</em>. https://doi.org/10.64898/2026.11.28.769910</p>
 </section>
-<section id="without-pipes" class="level2" data-number="10.8">
-<h2 data-number="10.8" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">10.8</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">11.8</span> Without Pipes</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>pop   <span class="ot">&lt;-</span> <span class="fu">make_populations</span>( freqs, <span class="at">N =</span> <span class="dv">50</span> )</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>m     <span class="ot">&lt;-</span> <span class="fu">migration_matrix</span>( <span class="fu">unique</span>( pop<span class="sc">$</span>Population ),</span>
@@ -1444,12 +1450,12 @@ slope_ratio     0.877        -0.033      0.133</code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./genetic-gravity.html" class="pagination-link" aria-label="Genetic Gravity">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./parentage.html" class="pagination-link" aria-label="Parentage">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

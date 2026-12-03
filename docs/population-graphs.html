@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Population Graphs – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<title>9&nbsp; Population Graphs – gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./population-graphs.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./population-graphs.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -192,38 +192,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -236,41 +242,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#constructing-a-population-graph" id="toc-constructing-a-population-graph" class="nav-link active" data-scroll-target="#constructing-a-population-graph"><span class="header-section-number">8.1</span> Constructing a Population Graph</a>
+  <li><a href="#constructing-a-population-graph" id="toc-constructing-a-population-graph" class="nav-link active" data-scroll-target="#constructing-a-population-graph"><span class="header-section-number">9.1</span> Constructing a Population Graph</a>
   <ul class="collapse">
-  <li><a href="#from-a-data-frame" id="toc-from-a-data-frame" class="nav-link" data-scroll-target="#from-a-data-frame"><span class="header-section-number">8.1.1</span> From a Data Frame</a></li>
-  <li><a href="#from-a-multivariate-matrix" id="toc-from-a-multivariate-matrix" class="nav-link" data-scroll-target="#from-a-multivariate-matrix"><span class="header-section-number">8.1.2</span> From a Multivariate Matrix</a></li>
-  <li><a href="#from-an-adjacency-matrix" id="toc-from-an-adjacency-matrix" class="nav-link" data-scroll-target="#from-an-adjacency-matrix"><span class="header-section-number">8.1.3</span> From an Adjacency Matrix</a></li>
+  <li><a href="#from-a-data-frame" id="toc-from-a-data-frame" class="nav-link" data-scroll-target="#from-a-data-frame"><span class="header-section-number">9.1.1</span> From a Data Frame</a></li>
+  <li><a href="#from-a-multivariate-matrix" id="toc-from-a-multivariate-matrix" class="nav-link" data-scroll-target="#from-a-multivariate-matrix"><span class="header-section-number">9.1.2</span> From a Multivariate Matrix</a></li>
+  <li><a href="#from-an-adjacency-matrix" id="toc-from-an-adjacency-matrix" class="nav-link" data-scroll-target="#from-an-adjacency-matrix"><span class="header-section-number">9.1.3</span> From an Adjacency Matrix</a></li>
   </ul></li>
-  <li><a href="#bundled-population-graphs" id="toc-bundled-population-graphs" class="nav-link" data-scroll-target="#bundled-population-graphs"><span class="header-section-number">8.2</span> Bundled Population Graphs</a></li>
-  <li><a href="#decorating-a-graph" id="toc-decorating-a-graph" class="nav-link" data-scroll-target="#decorating-a-graph"><span class="header-section-number">8.3</span> Decorating a Graph</a></li>
-  <li><a href="#graph-metrics" id="toc-graph-metrics" class="nav-link" data-scroll-target="#graph-metrics"><span class="header-section-number">8.4</span> Graph Metrics</a>
+  <li><a href="#bundled-population-graphs" id="toc-bundled-population-graphs" class="nav-link" data-scroll-target="#bundled-population-graphs"><span class="header-section-number">9.2</span> Bundled Population Graphs</a></li>
+  <li><a href="#decorating-a-graph" id="toc-decorating-a-graph" class="nav-link" data-scroll-target="#decorating-a-graph"><span class="header-section-number">9.3</span> Decorating a Graph</a></li>
+  <li><a href="#graph-metrics" id="toc-graph-metrics" class="nav-link" data-scroll-target="#graph-metrics"><span class="header-section-number">9.4</span> Graph Metrics</a>
   <ul class="collapse">
-  <li><a href="#node-properties" id="toc-node-properties" class="nav-link" data-scroll-target="#node-properties"><span class="header-section-number">8.4.1</span> Node Properties</a></li>
-  <li><a href="#centroid-distance" id="toc-centroid-distance" class="nav-link" data-scroll-target="#centroid-distance"><span class="header-section-number">8.4.2</span> Centroid Distance</a></li>
-  <li><a href="#centroid-variance" id="toc-centroid-variance" class="nav-link" data-scroll-target="#centroid-variance"><span class="header-section-number">8.4.3</span> Centroid Variance</a></li>
-  <li><a href="#shannon-entropy" id="toc-shannon-entropy" class="nav-link" data-scroll-target="#shannon-entropy"><span class="header-section-number">8.4.4</span> Shannon Entropy</a></li>
-  <li><a href="#edge-contortion" id="toc-edge-contortion" class="nav-link" data-scroll-target="#edge-contortion"><span class="header-section-number">8.4.5</span> Edge Contortion</a></li>
+  <li><a href="#node-properties" id="toc-node-properties" class="nav-link" data-scroll-target="#node-properties"><span class="header-section-number">9.4.1</span> Node Properties</a></li>
+  <li><a href="#centroid-distance" id="toc-centroid-distance" class="nav-link" data-scroll-target="#centroid-distance"><span class="header-section-number">9.4.2</span> Centroid Distance</a></li>
+  <li><a href="#centroid-variance" id="toc-centroid-variance" class="nav-link" data-scroll-target="#centroid-variance"><span class="header-section-number">9.4.3</span> Centroid Variance</a></li>
+  <li><a href="#shannon-entropy" id="toc-shannon-entropy" class="nav-link" data-scroll-target="#shannon-entropy"><span class="header-section-number">9.4.4</span> Shannon Entropy</a></li>
+  <li><a href="#edge-contortion" id="toc-edge-contortion" class="nav-link" data-scroll-target="#edge-contortion"><span class="header-section-number">9.4.5</span> Edge Contortion</a></li>
   </ul></li>
-  <li><a href="#congruence-testing" id="toc-congruence-testing" class="nav-link" data-scroll-target="#congruence-testing"><span class="header-section-number">8.5</span> Congruence Testing</a>
+  <li><a href="#congruence-testing" id="toc-congruence-testing" class="nav-link" data-scroll-target="#congruence-testing"><span class="header-section-number">9.5</span> Congruence Testing</a>
   <ul class="collapse">
-  <li><a href="#topology-congruence" id="toc-topology-congruence" class="nav-link" data-scroll-target="#topology-congruence"><span class="header-section-number">8.5.1</span> Topology Congruence</a></li>
-  <li><a href="#statistical-testing" id="toc-statistical-testing" class="nav-link" data-scroll-target="#statistical-testing"><span class="header-section-number">8.5.2</span> Statistical Testing</a></li>
-  <li><a href="#edge-stability" id="toc-edge-stability" class="nav-link" data-scroll-target="#edge-stability"><span class="header-section-number">8.5.3</span> Edge Stability</a></li>
+  <li><a href="#topology-congruence" id="toc-topology-congruence" class="nav-link" data-scroll-target="#topology-congruence"><span class="header-section-number">9.5.1</span> Topology Congruence</a></li>
+  <li><a href="#statistical-testing" id="toc-statistical-testing" class="nav-link" data-scroll-target="#statistical-testing"><span class="header-section-number">9.5.2</span> Statistical Testing</a></li>
+  <li><a href="#edge-stability" id="toc-edge-stability" class="nav-link" data-scroll-target="#edge-stability"><span class="header-section-number">9.5.3</span> Edge Stability</a></li>
   </ul></li>
-  <li><a href="#subgraph-operations" id="toc-subgraph-operations" class="nav-link" data-scroll-target="#subgraph-operations"><span class="header-section-number">8.6</span> Subgraph Operations</a></li>
-  <li><a href="#export-formats" id="toc-export-formats" class="nav-link" data-scroll-target="#export-formats"><span class="header-section-number">8.7</span> Export Formats</a>
+  <li><a href="#subgraph-operations" id="toc-subgraph-operations" class="nav-link" data-scroll-target="#subgraph-operations"><span class="header-section-number">9.6</span> Subgraph Operations</a></li>
+  <li><a href="#export-formats" id="toc-export-formats" class="nav-link" data-scroll-target="#export-formats"><span class="header-section-number">9.7</span> Export Formats</a>
   <ul class="collapse">
-  <li><a href="#to-adjacency-matrix" id="toc-to-adjacency-matrix" class="nav-link" data-scroll-target="#to-adjacency-matrix"><span class="header-section-number">8.7.1</span> To Adjacency Matrix</a></li>
-  <li><a href="#to-data-frame" id="toc-to-data-frame" class="nav-link" data-scroll-target="#to-data-frame"><span class="header-section-number">8.7.2</span> To Data Frame</a></li>
-  <li><a href="#to-json" id="toc-to-json" class="nav-link" data-scroll-target="#to-json"><span class="header-section-number">8.7.3</span> To JSON</a></li>
-  <li><a href="#to-spatial-formats" id="toc-to-spatial-formats" class="nav-link" data-scroll-target="#to-spatial-formats"><span class="header-section-number">8.7.4</span> To Spatial Formats</a></li>
-  <li><a href="#to-pgraph-format" id="toc-to-pgraph-format" class="nav-link" data-scroll-target="#to-pgraph-format"><span class="header-section-number">8.7.5</span> To pgraph Format</a></li>
-  <li><a href="#reading-a-population-graph" id="toc-reading-a-population-graph" class="nav-link" data-scroll-target="#reading-a-population-graph"><span class="header-section-number">8.7.6</span> Reading a Population Graph</a></li>
+  <li><a href="#to-adjacency-matrix" id="toc-to-adjacency-matrix" class="nav-link" data-scroll-target="#to-adjacency-matrix"><span class="header-section-number">9.7.1</span> To Adjacency Matrix</a></li>
+  <li><a href="#to-data-frame" id="toc-to-data-frame" class="nav-link" data-scroll-target="#to-data-frame"><span class="header-section-number">9.7.2</span> To Data Frame</a></li>
+  <li><a href="#to-json" id="toc-to-json" class="nav-link" data-scroll-target="#to-json"><span class="header-section-number">9.7.3</span> To JSON</a></li>
+  <li><a href="#to-spatial-formats" id="toc-to-spatial-formats" class="nav-link" data-scroll-target="#to-spatial-formats"><span class="header-section-number">9.7.4</span> To Spatial Formats</a></li>
+  <li><a href="#to-pgraph-format" id="toc-to-pgraph-format" class="nav-link" data-scroll-target="#to-pgraph-format"><span class="header-section-number">9.7.5</span> To pgraph Format</a></li>
+  <li><a href="#reading-a-population-graph" id="toc-reading-a-population-graph" class="nav-link" data-scroll-target="#reading-a-population-graph"><span class="header-section-number">9.7.6</span> Reading a Population Graph</a></li>
   </ul></li>
-  <li><a href="#plotting" id="toc-plotting" class="nav-link" data-scroll-target="#plotting"><span class="header-section-number">8.8</span> Plotting</a></li>
-  <li><a href="#randomization" id="toc-randomization" class="nav-link" data-scroll-target="#randomization"><span class="header-section-number">8.9</span> Randomization</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">8.10</span> Without Pipes</a></li>
+  <li><a href="#plotting" id="toc-plotting" class="nav-link" data-scroll-target="#plotting"><span class="header-section-number">9.8</span> Plotting</a></li>
+  <li><a href="#randomization" id="toc-randomization" class="nav-link" data-scroll-target="#randomization"><span class="header-section-number">9.9</span> Randomization</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">9.10</span> Without Pipes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -279,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -304,10 +310,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="constructing-a-population-graph" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="constructing-a-population-graph"><span class="header-section-number">8.1</span> Constructing a Population Graph</h2>
-<section id="from-a-data-frame" class="level3" data-number="8.1.1">
-<h3 data-number="8.1.1" class="anchored" data-anchor-id="from-a-data-frame"><span class="header-section-number">8.1.1</span> From a Data Frame</h3>
+<section id="constructing-a-population-graph" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="constructing-a-population-graph"><span class="header-section-number">9.1</span> Constructing a Population Graph</h2>
+<section id="from-a-data-frame" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="from-a-data-frame"><span class="header-section-number">9.1.1</span> From a Data Frame</h3>
 <p>The easiest way to create a population graph is with <code>population_graph()</code>, which handles the conversion from genotypes to multivariate data internally:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
@@ -325,8 +331,8 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="from-a-multivariate-matrix" class="level3" data-number="8.1.2">
-<h3 data-number="8.1.2" class="anchored" data-anchor-id="from-a-multivariate-matrix"><span class="header-section-number">8.1.2</span> From a Multivariate Matrix</h3>
+<section id="from-a-multivariate-matrix" class="level3" data-number="9.1.2">
+<h3 data-number="9.1.2" class="anchored" data-anchor-id="from-a-multivariate-matrix"><span class="header-section-number">9.1.2</span> From a Multivariate Matrix</h3>
 <p>For more control, convert genotypes to multivariate format first, then call <code>popgraph()</code> directly:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mv <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
@@ -367,8 +373,8 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="from-an-adjacency-matrix" class="level3" data-number="8.1.3">
-<h3 data-number="8.1.3" class="anchored" data-anchor-id="from-an-adjacency-matrix"><span class="header-section-number">8.1.3</span> From an Adjacency Matrix</h3>
+<section id="from-an-adjacency-matrix" class="level3" data-number="9.1.3">
+<h3 data-number="9.1.3" class="anchored" data-anchor-id="from-an-adjacency-matrix"><span class="header-section-number">9.1.3</span> From an Adjacency Matrix</h3>
 <p>Use <code>as.popgraph()</code> to convert a pre-computed adjacency matrix:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>( <span class="fu">c</span>( <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
@@ -388,8 +394,8 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 </section>
 </section>
-<section id="bundled-population-graphs" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="bundled-population-graphs"><span class="header-section-number">8.2</span> Bundled Population Graphs</h2>
+<section id="bundled-population-graphs" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="bundled-population-graphs"><span class="header-section-number">9.2</span> Bundled Population Graphs</h2>
 <p>The package includes one pre-computed population graph, <em>Lophocereus</em> from Dyer &amp; Nason (2004):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( lopho )</span>
@@ -410,8 +416,8 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="decorating-a-graph" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="decorating-a-graph"><span class="header-section-number">8.3</span> Decorating a Graph</h2>
+<section id="decorating-a-graph" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="decorating-a-graph"><span class="header-section-number">9.3</span> Decorating a Graph</h2>
 <p>The <code>decorate_graph()</code> function merges external data into graph vertex attributes. This is essential for spatial visualization:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( baja )</span>
@@ -438,10 +444,10 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 <p>Now the graph nodes carry coordinate and metadata attributes.</p>
 </section>
-<section id="graph-metrics" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="graph-metrics"><span class="header-section-number">8.4</span> Graph Metrics</h2>
-<section id="node-properties" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="node-properties"><span class="header-section-number">8.4.1</span> Node Properties</h3>
+<section id="graph-metrics" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="graph-metrics"><span class="header-section-number">9.4</span> Graph Metrics</h2>
+<section id="node-properties" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="node-properties"><span class="header-section-number">9.4.1</span> Node Properties</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Vertex names</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( lopho )<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -474,8 +480,8 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="centroid-distance" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="centroid-distance"><span class="header-section-number">8.4.2</span> Centroid Distance</h3>
+<section id="centroid-distance" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="centroid-distance"><span class="header-section-number">9.4.2</span> Centroid Distance</h3>
 <p>The multivariate centroid distance between population centroids in discriminant space:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>cd <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
@@ -526,8 +532,8 @@ Peninsula  0.00 0.0000000  0.00</code></pre>
 </div>
 </div>
 </section>
-<section id="centroid-variance" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="centroid-variance"><span class="header-section-number">8.4.3</span> Centroid Variance</h3>
+<section id="centroid-variance" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="centroid-variance"><span class="header-section-number">9.4.3</span> Centroid Variance</h3>
 <p>Multivariate variance around each population centroid:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
@@ -541,8 +547,8 @@ Peninsula  0.00 0.0000000  0.00</code></pre>
 </div>
 </div>
 </section>
-<section id="shannon-entropy" class="level3" data-number="8.4.4">
-<h3 data-number="8.4.4" class="anchored" data-anchor-id="shannon-entropy"><span class="header-section-number">8.4.4</span> Shannon Entropy</h3>
+<section id="shannon-entropy" class="level3" data-number="9.4.4">
+<h3 data-number="9.4.4" class="anchored" data-anchor-id="shannon-entropy"><span class="header-section-number">9.4.4</span> Shannon Entropy</h3>
 <p>Shannon entropy quantifies the uncertainty in a probability distribution:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy of the degree distribution</span></span>
@@ -556,8 +562,8 @@ Peninsula  0.00 0.0000000  0.00</code></pre>
 </div>
 </div>
 </section>
-<section id="edge-contortion" class="level3" data-number="8.4.5">
-<h3 data-number="8.4.5" class="anchored" data-anchor-id="edge-contortion"><span class="header-section-number">8.4.5</span> Edge Contortion</h3>
+<section id="edge-contortion" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="edge-contortion"><span class="header-section-number">9.4.5</span> Edge Contortion</h3>
 <p>A measure of how edges deviate from geographic expectations. It needs a graph decorated with coordinates and a physical distance matrix among its nodes, in node order:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">V</span>( lopho_dec )<span class="sc">$</span>name</span>
@@ -577,10 +583,10 @@ Compressed   Extended
 </div>
 </section>
 </section>
-<section id="congruence-testing" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="congruence-testing"><span class="header-section-number">8.5</span> Congruence Testing</h2>
-<section id="topology-congruence" class="level3" data-number="8.5.1">
-<h3 data-number="8.5.1" class="anchored" data-anchor-id="topology-congruence"><span class="header-section-number">8.5.1</span> Topology Congruence</h3>
+<section id="congruence-testing" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="congruence-testing"><span class="header-section-number">9.5</span> Congruence Testing</h2>
+<section id="topology-congruence" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="topology-congruence"><span class="header-section-number">9.5.1</span> Topology Congruence</h3>
 <p>Compare the topology of two population graphs. Here we ask whether two independent sets of markers give the beetles the same graph, building one graph from the first four loci and one from the last four:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
@@ -605,8 +611,8 @@ Compressed   Extended
 </div>
 </div>
 </section>
-<section id="statistical-testing" class="level3" data-number="8.5.2">
-<h3 data-number="8.5.2" class="anchored" data-anchor-id="statistical-testing"><span class="header-section-number">8.5.2</span> Statistical Testing</h3>
+<section id="statistical-testing" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="statistical-testing"><span class="header-section-number">9.5.2</span> Statistical Testing</h3>
 <p>Use <code>test_congruence()</code> to test whether two graphs are more similar in topology than expected by chance:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
@@ -626,8 +632,8 @@ sample estimates:
 </div>
 </div>
 </section>
-<section id="edge-stability" class="level3" data-number="8.5.3">
-<h3 data-number="8.5.3" class="anchored" data-anchor-id="edge-stability"><span class="header-section-number">8.5.3</span> Edge Stability</h3>
+<section id="edge-stability" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="edge-stability"><span class="header-section-number">9.5.3</span> Edge Stability</h3>
 <p>The <code>permute_popgraph()</code> function bootstraps individuals within each stratum, rebuilds the graph <code>nboot</code> times (default 999) and returns a graph whose edge weights are the fraction of bootstrap graphs containing each edge:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>boot_graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
@@ -635,8 +641,8 @@ sample estimates:
 </div>
 </section>
 </section>
-<section id="subgraph-operations" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="subgraph-operations"><span class="header-section-number">8.6</span> Subgraph Operations</h2>
+<section id="subgraph-operations" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="subgraph-operations"><span class="header-section-number">9.6</span> Subgraph Operations</h2>
 <p>The <code>-</code> operator computes the difference between two popgraphs (removes edges in common). You can also extract subgraphs using igraph functions:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>smaller <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
@@ -648,10 +654,10 @@ sample estimates:
 </div>
 </div>
 </section>
-<section id="export-formats" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="export-formats"><span class="header-section-number">8.7</span> Export Formats</h2>
-<section id="to-adjacency-matrix" class="level3" data-number="8.7.1">
-<h3 data-number="8.7.1" class="anchored" data-anchor-id="to-adjacency-matrix"><span class="header-section-number">8.7.1</span> To Adjacency Matrix</h3>
+<section id="export-formats" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="export-formats"><span class="header-section-number">9.7</span> Export Formats</h2>
+<section id="to-adjacency-matrix" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="to-adjacency-matrix"><span class="header-section-number">9.7.1</span> To Adjacency Matrix</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_matrix</span>()</span>
@@ -666,8 +672,8 @@ PtC   0   0   0   1   0</code></pre>
 </div>
 </div>
 </section>
-<section id="to-data-frame" class="level3" data-number="8.7.2">
-<h3 data-number="8.7.2" class="anchored" data-anchor-id="to-data-frame"><span class="header-section-number">8.7.2</span> To Data Frame</h3>
+<section id="to-data-frame" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="to-data-frame"><span class="header-section-number">9.7.2</span> To Data Frame</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_df</span>() <span class="sc">|&gt;</span></span>
@@ -683,16 +689,16 @@ PtC   0   0   0   1   0</code></pre>
 </div>
 </div>
 </section>
-<section id="to-json" class="level3" data-number="8.7.3">
-<h3 data-number="8.7.3" class="anchored" data-anchor-id="to-json"><span class="header-section-number">8.7.3</span> To JSON</h3>
+<section id="to-json" class="level3" data-number="9.7.3">
+<h3 data-number="9.7.3" class="anchored" data-anchor-id="to-json"><span class="header-section-number">9.7.3</span> To JSON</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_json</span>() <span class="sc">|&gt;</span></span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="to-spatial-formats" class="level3" data-number="8.7.4">
-<h3 data-number="8.7.4" class="anchored" data-anchor-id="to-spatial-formats"><span class="header-section-number">8.7.4</span> To Spatial Formats</h3>
+<section id="to-spatial-formats" class="level3" data-number="9.7.4">
+<h3 data-number="9.7.4" class="anchored" data-anchor-id="to-spatial-formats"><span class="header-section-number">9.7.4</span> To Spatial Formats</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># As sf object</span></span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>sf_obj <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
@@ -703,16 +709,16 @@ PtC   0   0   0   1   0</code></pre>
 <span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_kml</span>( <span class="at">file =</span> <span class="st">"lopho.kml"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="to-pgraph-format" class="level3" data-number="8.7.5">
-<h3 data-number="8.7.5" class="anchored" data-anchor-id="to-pgraph-format"><span class="header-section-number">8.7.5</span> To pgraph Format</h3>
+<section id="to-pgraph-format" class="level3" data-number="9.7.5">
+<h3 data-number="9.7.5" class="anchored" data-anchor-id="to-pgraph-format"><span class="header-section-number">9.7.5</span> To pgraph Format</h3>
 <p>The <code>.pgraph</code> format is a simple text representation:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_popgraph</span>( <span class="at">file =</span> <span class="st">"lopho.pgraph"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="reading-a-population-graph" class="level3" data-number="8.7.6">
-<h3 data-number="8.7.6" class="anchored" data-anchor-id="reading-a-population-graph"><span class="header-section-number">8.7.6</span> Reading a Population Graph</h3>
+<section id="reading-a-population-graph" class="level3" data-number="9.7.6">
+<h3 data-number="9.7.6" class="anchored" data-anchor-id="reading-a-population-graph"><span class="header-section-number">9.7.6</span> Reading a Population Graph</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>, <span class="st">"lopho.pgraph"</span>, <span class="at">package =</span> <span class="st">"gstudio"</span> ) <span class="sc">|&gt;</span></span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_popgraph</span>()</span>
@@ -735,8 +741,8 @@ PtC   0   0   0   1   0</code></pre>
 </div>
 </section>
 </section>
-<section id="plotting" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="plotting"><span class="header-section-number">8.8</span> Plotting</h2>
+<section id="plotting" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="plotting"><span class="header-section-number">9.8</span> Plotting</h2>
 <p><code>plot()</code> draws a Population Graph with ggplot2 and returns a <code>ggplot</code> you can extend with <code>+</code>. Nodes are placed from <code>Longitude</code>/<code>Latitude</code> vertex attributes when present (for example after <code>decorate_graph()</code>), and otherwise with a Kamada-Kawai layout; pass <code>layout =</code> to choose another layout name, a layout function, or a coordinate table. The same <code>layout</code>, <code>node_size</code>, <code>node_labels</code>, <code>node_fill</code>, <code>edges</code> and <code>edge_width</code> options apply to <code>plot()</code> on a gravity field and to <code>animate_popgraphs()</code>. Directed graphs from <code>asymmetric_popgraph()</code> are drawn with arrows. For fully custom figures, use ggraph (see the Visualization article).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
@@ -749,7 +755,7 @@ PtC   0   0   0   1   0</code></pre>
 </div>
 </div>
 </div>
-<p>On a decorated graph, nodes are placed at their coordinates. For context, draw the graph over a map: <code>base =</code> takes any ggplot, here a grey outline of the land from Natural Earth (the <code>rnaturalearth</code> package), and the graph’s layers go on top. The Visualization chapter (<a href="visualization.html" class="quarto-xref"><span>Chapter 12</span></a>) adds sea labels and a north arrow.</p>
+<p>On a decorated graph, nodes are placed at their coordinates. For context, draw the graph over a map: <code>base =</code> takes any ggplot, here a grey outline of the land from Natural Earth (the <code>rnaturalearth</code> package), and the graph’s layers go on top. The Visualization chapter (<a href="visualization.html" class="quarto-xref"><span>Chapter 13</span></a>) adds sea labels and a north arrow.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>land      <span class="ot">&lt;-</span> rnaturalearth<span class="sc">::</span><span class="fu">ne_countries</span>( <span class="at">country =</span> countries,</span>
@@ -771,8 +777,8 @@ PtC   0   0   0   1   0</code></pre>
 </div>
 </div>
 </section>
-<section id="randomization" class="level2" data-number="8.9">
-<h2 data-number="8.9" class="anchored" data-anchor-id="randomization"><span class="header-section-number">8.9</span> Randomization</h2>
+<section id="randomization" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="randomization"><span class="header-section-number">9.9</span> Randomization</h2>
 <p>Generate a random graph with the same nodes and degree sequence as the original (the default, <code>mode = "degree"</code>, uses degree-preserving edge swaps), or with the same number of edges placed at random (<code>mode = "full"</code>):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>rg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
@@ -793,10 +799,10 @@ PtC   0   0   0   1   0</code></pre>
 + ... omitted several edges</code></pre>
 </div>
 </div>
-<p>To read the direction of gene flow from a Population Graph, see <a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+<p>To read the direction of gene flow from a Population Graph, see <a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 10</span></a>.</p>
 </section>
-<section id="without-pipes" class="level2" data-number="8.10">
-<h2 data-number="8.10" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">8.10</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">9.10</span> Without Pipes</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">population_graph</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( arapat ),</span>
@@ -1274,12 +1280,12 @@ PtC   0   0   0   1   0</code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./genetic-distance.html" class="pagination-link" aria-label="Genetic Distance &amp; Relatedness">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./genetic-gravity.html" class="pagination-link" aria-label="Genetic Gravity">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

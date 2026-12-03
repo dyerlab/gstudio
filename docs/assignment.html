@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Assignment and Forensic Identification – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./genetic-distance.html" rel="next">
+<link href="./genetic-structure.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-acf12a64177840b8d86f2d4f01b2e9fb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-abfa4615eba2ed0d4bb7fb949ed9c296.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./assignment.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">gstudio: Spatial Analysis of Genetic Marker Data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dyerlab/gstudio" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Getting Started</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./locus-class.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Locus Class</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-io.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Importing &amp; Exporting Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./allele-frequencies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Allele Frequencies &amp; HWE</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genetic-diversity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Genetic Diversity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genetic-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Population Structure</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parentage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#genotype-probabilities" id="toc-genotype-probabilities" class="nav-link active" data-scroll-target="#genotype-probabilities"><span class="header-section-number">7.1</span> Genotype Probabilities</a></li>
+  <li><a href="#match-probabilities" id="toc-match-probabilities" class="nav-link" data-scroll-target="#match-probabilities"><span class="header-section-number">7.2</span> Match Probabilities</a>
+  <ul class="collapse">
+  <li><a href="#population-structure" id="toc-population-structure" class="nav-link" data-scroll-target="#population-structure"><span class="header-section-number">7.2.1</span> Population Structure</a></li>
+  <li><a href="#relatives" id="toc-relatives" class="nav-link" data-scroll-target="#relatives"><span class="header-section-number">7.2.2</span> Relatives</a></li>
+  <li><a href="#what-a-match-does-not-mean" id="toc-what-a-match-does-not-mean" class="nav-link" data-scroll-target="#what-a-match-does-not-mean"><span class="header-section-number">7.2.3</span> What a Match Does Not Mean</a></li>
+  </ul></li>
+  <li><a href="#assigning-an-individual" id="toc-assigning-an-individual" class="nav-link" data-scroll-target="#assigning-an-individual"><span class="header-section-number">7.3</span> Assigning an Individual</a>
+  <ul class="collapse">
+  <li><a href="#unsampled-alleles" id="toc-unsampled-alleles" class="nav-link" data-scroll-target="#unsampled-alleles"><span class="header-section-number">7.3.1</span> Unsampled Alleles</a></li>
+  </ul></li>
+  <li><a href="#assignment-tests" id="toc-assignment-tests" class="nav-link" data-scroll-target="#assignment-tests"><span class="header-section-number">7.4</span> Assignment Tests</a></li>
+  <li><a href="#detecting-migrants" id="toc-detecting-migrants" class="nav-link" data-scroll-target="#detecting-migrants"><span class="header-section-number">7.5</span> Detecting Migrants</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">7.6</span> Without Pipes</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-assignment" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every multilocus genotype has a probability of occurring in a population, set by that population’s allele frequencies. Comparing that probability across hypotheses about where a genotype came from answers two practical questions. In forensic casework the hypotheses are people: did this sample come from the suspect, or from someone else? In ecology the hypotheses are populations: which population did this individual come from, and is it a recent migrant? This chapter covers match probabilities (<code>match_probability()</code>), assigning one individual (<code>multilocus_assignment()</code>), testing how well a set of loci assigns individuals (<code>assignment_test()</code>), and screening for migrants (<code>exclusion_test()</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="genotype-probabilities" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="genotype-probabilities"><span class="header-section-number">7.1</span> Genotype Probabilities</h2>
+<p>At one locus, the probability of a genotype is its Hardy-Weinberg frequency, <span class="math inline">\(p_i^2\)</span> for a homozygote and <span class="math inline">\(2p_ip_j\)</span> for a heterozygote, or with inbreeding <span class="math inline">\(F\)</span>,</p>
+<p><span class="math display">\[
+P(A_iA_i) = p_i^2(1 - F) + p_iF
+\qquad
+P(A_iA_j) = 2p_ip_j(1 - F)
+\]</span></p>
+<p>If loci are inherited independently, the probability of a multilocus genotype is the product across loci (the <em>product rule</em>). Every multilocus genotype is improbable; what matters is how its probability compares across hypotheses.</p>
+</section>
+<section id="match-probabilities" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="match-probabilities"><span class="header-section-number">7.2</span> Match Probabilities</h2>
+<p>A forensic DNA profile is a multilocus genotype at a standard panel of short tandem repeat loci. When an evidence profile matches a suspect, the <em>random match probability</em> is the probability that an unrelated person from the population would match by chance: the probability of the profile itself.</p>
+<p>Here is a small reference sample of ten people at four of the CODIS loci (made-up genotypes; real casework uses population databases of hundreds), typed as <code>"allele:allele"</code> strings, and an evidence profile.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>reference <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">D8S1179 =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"13:15"</span>, <span class="st">"12:13"</span>, <span class="st">"13:13"</span>, <span class="st">"14:15"</span>, <span class="st">"10:13"</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"11:14"</span>, <span class="st">"12:14"</span>, <span class="st">"13:15"</span>, <span class="st">"14:16"</span>, <span class="st">"12:12"</span> ),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">TH01 =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"7:9.3"</span>, <span class="st">"7:9.3"</span>, <span class="st">"6:6"</span>, <span class="st">"8:9.3"</span>, <span class="st">"6:7"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"9.3:9.3"</span>, <span class="st">"7:8"</span>, <span class="st">"6:9"</span>, <span class="st">"9:9.3"</span>, <span class="st">"6:8"</span> ),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">FGA =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"22:23"</span>, <span class="st">"21:22"</span>, <span class="st">"20:23"</span>, <span class="st">"22:22"</span>, <span class="st">"23:24"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"19:21"</span>, <span class="st">"21:25"</span>, <span class="st">"22:23"</span>, <span class="st">"20:21"</span>, <span class="st">"24:25"</span> ),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">vWA =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"16:17"</span>, <span class="st">"16:18"</span>, <span class="st">"15:17"</span>, <span class="st">"17:18"</span>, <span class="st">"14:16"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"16:17"</span>, <span class="st">"17:19"</span>, <span class="st">"15:18"</span>, <span class="st">"16:16"</span>, <span class="st">"18:19"</span> ),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>               <span class="at">type =</span> <span class="st">"separated"</span> ) )</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">data.frame</span>( <span class="at">D8S1179 =</span> <span class="fu">locus</span>( <span class="st">"13:14"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>                        <span class="at">TH01 =</span> <span class="fu">locus</span>( <span class="st">"6:9.3"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                        <span class="at">FGA =</span> <span class="fu">locus</span>( <span class="st">"22:24"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                        <span class="at">vWA =</span> <span class="fu">locus</span>( <span class="st">"17:17"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>match_probability()</code> takes the profile and the reference allele frequencies, and returns the match probability at each locus and, in the <code>Multilocus</code> row, across loci.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> reference <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>mp <span class="ot">&lt;-</span> evidence <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">match_probability</span>( freqs )</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>mp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Locus Genotype Probability
+1    D8S1179    13:14   1.200e-01
+2       TH01    6:9.3   1.500e-01
+3        FGA    22:24   5.000e-02
+4        vWA    17:17   6.250e-02
+5 Multilocus     &lt;NA&gt;   5.625e-05</code></pre>
+</div>
+</div>
+<p>The likelihood ratio for the match, how much more probable it is if the suspect is the source than if a random person is, is <span class="math inline">\(LR = 1 / RMP\)</span>, here 17,778.</p>
+<section id="population-structure" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="population-structure"><span class="header-section-number">7.2.1</span> Population Structure</h3>
+<p>People whose ancestors came from the same subpopulation share alleles more often than population-wide frequencies predict, which makes a chance match more likely. The <code>theta</code> argument applies the Balding and Nichols (1994) correction with coancestry coefficient <span class="math inline">\(\theta\)</span>, the forensic equivalent of <span class="math inline">\(F_{ST}\)</span>:</p>
+<p><span class="math display">\[
+P(A_iA_j | A_iA_j) = \frac{2[\theta + (1 - \theta)p_i][\theta + (1 - \theta)p_j]}{(1 + \theta)(1 + 2\theta)}
+\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>thetas <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">0</span>, <span class="fl">0.01</span>, <span class="fl">0.03</span> )</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>one_in <span class="ot">&lt;-</span> <span class="fu">sapply</span>( thetas, <span class="cf">function</span>( t ) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">match_probability</span>( evidence, freqs, <span class="at">theta =</span> t )</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>( <span class="dv">1</span> <span class="sc">/</span> m<span class="sc">$</span>Probability[m<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>] )</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>} )</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">theta =</span> thetas, <span class="at">One_in =</span> one_in )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  theta One_in
+1  0.00  17778
+2  0.01  13387
+3  0.03   8113</code></pre>
+</div>
+</div>
+<p>The National Research Council (1996) suggested <span class="math inline">\(\theta = 0.01\)</span> for most populations and <span class="math inline">\(0.03\)</span> for small, isolated ones.</p>
+</section>
+<section id="relatives" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="relatives"><span class="header-section-number">7.2.2</span> Relatives</h3>
+<p>The random match probability assumes the other possible source is unrelated. Relatives share alleles identical by descent, so they match far more often. <code>relationship</code> gives the match probability for a full sib, half sib, parent or child, or first cousin of the profile’s owner.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>relatives <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"unrelated"</span>, <span class="st">"first-cousin"</span>, <span class="st">"half-sib"</span>,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">"full-sib"</span>, <span class="st">"parent-child"</span> )</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>one_in <span class="ot">&lt;-</span> <span class="fu">sapply</span>( relatives, <span class="cf">function</span>( r ) {</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">match_probability</span>( evidence, freqs, <span class="at">relationship =</span> r )</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>( <span class="dv">1</span> <span class="sc">/</span> m<span class="sc">$</span>Probability[m<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>] )</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>} )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">Relationship =</span> relatives, <span class="at">One_in =</span> one_in, <span class="at">row.names =</span> <span class="cn">NULL</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Relationship One_in
+1    unrelated  17778
+2 first-cousin   4071
+3     half-sib   1447
+4     full-sib     42
+5 parent-child    332</code></pre>
+</div>
+</div>
+</section>
+<section id="what-a-match-does-not-mean" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="what-a-match-does-not-mean"><span class="header-section-number">7.2.3</span> What a Match Does Not Mean</h3>
+<p>The random match probability is <span class="math inline">\(P(\textrm{match} | \textrm{not the source})\)</span>, not <span class="math inline">\(P(\textrm{not the source} | \textrm{match})\)</span>. Reading one as the other is the <em>prosecutor’s fallacy</em>. How strongly a match points to the suspect depends on how many other people could have left the sample: in a population of <span class="math inline">\(N\)</span>, about <span class="math inline">\(N \times RMP\)</span> unrelated people are expected to match by chance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">Population =</span> <span class="fu">c</span>( <span class="fl">1e3</span>, <span class="fl">1e4</span>, <span class="fl">1e5</span>, <span class="fl">1e6</span> ) ) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>( <span class="at">Expected_Matches =</span> Population <span class="sc">*</span> rmp,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">P_Source =</span> <span class="dv">1</span> <span class="sc">/</span> ( <span class="dv">1</span> <span class="sc">+</span> Expected_Matches ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Population Expected_Matches   P_Source
+1      1e+03          0.05625 0.94674556
+2      1e+04          0.56250 0.64000000
+3      1e+05          5.62500 0.15094340
+4      1e+06         56.25000 0.01746725</code></pre>
+</div>
+</div>
+<p>The same applies to a search of a database of <span class="math inline">\(N\)</span> profiles.</p>
+</section>
+</section>
+<section id="assigning-an-individual" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="assigning-an-individual"><span class="header-section-number">7.3</span> Assigning an Individual</h2>
+<p>With several candidate populations, the same genotype probability can be compared across them. <code>multilocus_assignment()</code> gives the probability of an individual’s genotype in each stratum of a frequency table, its log-likelihood, and the posterior probability that it came from each stratum, assuming each was equally likely beforehand (Paetkau et al.&nbsp;1995):</p>
+<p><span class="math display">\[
+\lambda_k = \frac{P_k}{\sum_{j=1}^{K} P_j}
+\]</span></p>
+<p>Here is a beetle assigned to the five mitochondrial lineages in <code>arapat</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cluster_freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>beetle <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( ID <span class="sc">==</span> <span class="st">"101_4A"</span> )</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( cluster_freqs )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Stratum  Probability    LogLik Posterior
+SON-B   SON-B 9.606771e-07 -13.85563         1</code></pre>
+</div>
+</div>
+<p>Its genotype is overwhelmingly more probable in SON-B, the lineage it belongs to. With a single stratum, <code>Probability</code> is the random match probability of the genotype, the same value as the <code>Multilocus</code> row of <code>match_probability()</code>.</p>
+<section id="unsampled-alleles" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="unsampled-alleles"><span class="header-section-number">7.3.1</span> Unsampled Alleles</h3>
+<p>An allele that a stratum lacks gives that stratum a probability of zero and excludes it. In real samples, an allele missing from a small sample is often present in the population at low frequency, so <code>min_freq</code> gives it a small frequency instead. Among the sampling sites, most are excluded outright without it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>site_freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( site_freqs ) <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( site_freqs, <span class="at">min_freq =</span> <span class="fl">0.01</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Stratum  Probability     LogLik    Posterior
+101     101 1.490641e-04  -8.811134 9.996990e-01
+102     102 3.005374e-08 -17.320279 2.015556e-04
+32       32 1.483109e-08 -18.026540 9.946482e-05
+164     164 1.355211e-18 -41.142575 9.088731e-15
+165     165 1.181250e-19 -43.582544 7.922060e-16
+169     169 6.270469e-20 -44.215851 4.205294e-16</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="assignment-tests" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="assignment-tests"><span class="header-section-number">7.4</span> Assignment Tests</h2>
+<p>How well a set of loci assigns individuals is measured by assigning individuals whose stratum is known and counting how often the assignment is right. <code>assignment_test()</code> assigns every individual and returns its sampled <code>Stratum</code>, the <code>Assigned</code> stratum, and the <code>Posterior</code> of that assignment. Like other functions with a <code>stratum</code> argument, it takes the stratum from <code>group_by()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>clusters <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>( Cluster ) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>()</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>( clusters<span class="sc">$</span>Stratum, clusters<span class="sc">$</span>Assigned )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        
+         CBP-C NBP-C SBP-C SCBP-A SON-B
+  CBP-C    149     0     0      0     1
+  NBP-C      1    83     0      0     0
+  SBP-C      0     0    18      0     0
+  SCBP-A     0     1     0     74     0
+  SON-B      0     1     0      0    35</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>( clusters<span class="sc">$</span>Stratum <span class="sc">==</span> clusters<span class="sc">$</span>Assigned )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9889807</code></pre>
+</div>
+</div>
+<p>By default each individual is <em>left out</em> of its own stratum’s allele frequencies before it is assigned. Otherwise its own genotype pulls those frequencies toward itself, and accuracy is overstated, badly so for small samples. The three Mainland sites have 8 to 19 beetles each:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>mainland <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Species <span class="sc">==</span> <span class="st">"Mainland"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>loo <span class="ot">&lt;-</span> mainland <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>()</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> mainland <span class="sc">|&gt;</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>( <span class="at">leave_one_out =</span> <span class="cn">FALSE</span> )</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>( <span class="at">Leave_one_out =</span> <span class="fu">mean</span>( loo<span class="sc">$</span>Stratum <span class="sc">==</span> loo<span class="sc">$</span>Assigned ),</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>   <span class="at">All_individuals =</span> <span class="fu">mean</span>( naive<span class="sc">$</span>Stratum <span class="sc">==</span> naive<span class="sc">$</span>Assigned ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Leave_one_out All_individuals 
+      0.7222222       0.9166667 </code></pre>
+</div>
+</div>
+<p>Report the leave-one-out figure. Assignment accuracy rises with the differences in allele frequency among strata, the number of loci, and the number of alleles per locus. It is a property of individuals, not of populations, so strata can be significantly structured (<a href="genetic-structure.html" class="quarto-xref"><span>Chapter 6</span></a>) yet poorly assignable.</p>
+</section>
+<section id="detecting-migrants" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="detecting-migrants"><span class="header-section-number">7.5</span> Detecting Migrants</h2>
+<p><code>assignment_test()</code> always picks the best of the strata offered. <code>exclusion_test()</code> asks instead whether an individual is plausibly a resident of the stratum it was sampled in at all (Cornuet et al.&nbsp;1999). It simulates <code>nsim</code> resident genotypes from the stratum’s allele frequencies, at the loci the individual is genotyped at, and reports the proportion of residents whose log-likelihood is as low as or lower than the individual’s.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1234</span> )</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exclusion_test</span>( <span class="at">stratum =</span> <span class="st">"Cluster"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>( <span class="at">ID =</span> arapat<span class="sc">$</span>ID,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">Assigned =</span> clusters<span class="sc">$</span>Assigned,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">.before =</span> <span class="dv">1</span> )</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>flagged <span class="ot">&lt;-</span> screen <span class="sc">|&gt;</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( p.value <span class="sc">&lt;</span> <span class="fl">0.01</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>( p.value )</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>flagged</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        ID Assigned Stratum    LogLik p.value
+1   Con_2A   SCBP-A  SCBP-A -15.43933   0.001
+2   Con_5A    NBP-C  SCBP-A -21.31943   0.001
+3   75_29A   SCBP-A  SCBP-A -12.90013   0.001
+4   75_30A   SCBP-A  SCBP-A -14.01400   0.001
+5   48_12A   SCBP-A  SCBP-A -15.04613   0.001
+6  174_16A    SON-B   CBP-C -10.86456   0.001
+7   101_3A    NBP-C   SON-B -11.78112   0.001
+8   101_5A    SON-B   SON-B -21.04719   0.001
+9  102_11A    SON-B   SON-B -14.73974   0.001
+10  101_4A    SON-B   SON-B -17.66070   0.002
+11  89_33A    NBP-C   NBP-C -16.81688   0.004
+12 160_15A    CBP-C   CBP-C -16.74757   0.004
+13  88_11A    NBP-C   NBP-C -10.86400   0.005
+14   64_7A    CBP-C   CBP-C -15.68873   0.008
+15  165_4A    CBP-C   CBP-C -15.16386   0.009</code></pre>
+</div>
+</div>
+<p>15 of 363 beetles fall below 0.01, where about 3.6 are expected by chance alone. A small p-value says only that a genotype is unusual for its stratum, so the <code>Assigned</code> column from <code>assignment_test()</code> is the natural next step. 12 of the flagged beetles are still most probable in their own lineage: unusual residents, migrants from populations that were not sampled, or offspring of migrants. The other 3 are more probable in another lineage, which makes them the strongest candidates for migrants between the lineages sampled. Treat flagged individuals as hypotheses to examine, not as a count of migrants.</p>
+</section>
+<section id="without-pipes" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">7.6</span> Without Pipes</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( reference )</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs )</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs, <span class="at">theta =</span> <span class="fl">0.03</span> )</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs, <span class="at">relationship =</span> <span class="st">"full-sib"</span> )</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>cluster_freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[arapat<span class="sc">$</span>ID <span class="sc">==</span> <span class="st">"101_4A"</span>, ], cluster_freqs )</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">assignment_test</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="fu">assignment_test</span>( mainland, <span class="at">leave_one_out =</span> <span class="cn">FALSE</span> )</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="fu">exclusion_test</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span>, <span class="at">nsim =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./genetic-structure.html" class="pagination-link" aria-label="Population Structure">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Population Structure</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./genetic-distance.html" class="pagination-link" aria-label="Genetic Distance &amp; Relatedness">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Assignment and Forensic Identification {#sec-assignment}</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>Every multilocus genotype has a probability of occurring in a population, set by that population's allele frequencies.  Comparing that probability across hypotheses about where a genotype came from answers two practical questions.  In forensic casework the hypotheses are people: did this sample come from the suspect, or from someone else?  In ecology the hypotheses are populations: which population did this individual come from, and is it a recent migrant?  This chapter covers match probabilities (<span class="in">`match_probability()`</span>), assigning one individual (<span class="in">`multilocus_assignment()`</span>), testing how well a set of loci assigns individuals (<span class="in">`assignment_test()`</span>), and screening for migrants (<span class="in">`exclusion_test()`</span>).</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Genotype Probabilities</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>At one locus, the probability of a genotype is its Hardy-Weinberg frequency, $p_i^2$ for a homozygote and $2p_ip_j$ for a heterozygote, or with inbreeding $F$,</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>P(A_iA_i) = p_i^2(1 - F) + p_iF</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>P(A_iA_j) = 2p_ip_j(1 - F)</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>If loci are inherited independently, the probability of a multilocus genotype is the product across loci (the *product rule*).  Every multilocus genotype is improbable; what matters is how its probability compares across hypotheses.</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Match Probabilities</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>A forensic DNA profile is a multilocus genotype at a standard panel of short tandem repeat loci.  When an evidence profile matches a suspect, the *random match probability* is the probability that an unrelated person from the population would match by chance: the probability of the profile itself.</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>Here is a small reference sample of ten people at four of the CODIS loci (made-up genotypes; real casework uses population databases of hundreds), typed as <span class="in">`"allele:allele"`</span> strings, and an evidence profile.</span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a>reference <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">D8S1179 =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"13:15"</span>, <span class="st">"12:13"</span>, <span class="st">"13:13"</span>, <span class="st">"14:15"</span>, <span class="st">"10:13"</span>,</span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"11:14"</span>, <span class="st">"12:14"</span>, <span class="st">"13:15"</span>, <span class="st">"14:16"</span>, <span class="st">"12:12"</span> ),</span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>                   <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">TH01 =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"7:9.3"</span>, <span class="st">"7:9.3"</span>, <span class="st">"6:6"</span>, <span class="st">"8:9.3"</span>, <span class="st">"6:7"</span>,</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"9.3:9.3"</span>, <span class="st">"7:8"</span>, <span class="st">"6:9"</span>, <span class="st">"9:9.3"</span>, <span class="st">"6:8"</span> ),</span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a>                <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">FGA =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"22:23"</span>, <span class="st">"21:22"</span>, <span class="st">"20:23"</span>, <span class="st">"22:22"</span>, <span class="st">"23:24"</span>,</span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"19:21"</span>, <span class="st">"21:25"</span>, <span class="st">"22:23"</span>, <span class="st">"20:21"</span>, <span class="st">"24:25"</span> ),</span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a>               <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">vWA =</span> <span class="fu">locus</span>( <span class="fu">c</span>( <span class="st">"16:17"</span>, <span class="st">"16:18"</span>, <span class="st">"15:17"</span>, <span class="st">"17:18"</span>, <span class="st">"14:16"</span>,</span>
+<span id="cb26-47"><a href="#cb26-47" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"16:17"</span>, <span class="st">"17:19"</span>, <span class="st">"15:18"</span>, <span class="st">"16:16"</span>, <span class="st">"18:19"</span> ),</span>
+<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1"></a>               <span class="at">type =</span> <span class="st">"separated"</span> ) )</span>
+<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">data.frame</span>( <span class="at">D8S1179 =</span> <span class="fu">locus</span>( <span class="st">"13:14"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-51"><a href="#cb26-51" aria-hidden="true" tabindex="-1"></a>                        <span class="at">TH01 =</span> <span class="fu">locus</span>( <span class="st">"6:9.3"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-52"><a href="#cb26-52" aria-hidden="true" tabindex="-1"></a>                        <span class="at">FGA =</span> <span class="fu">locus</span>( <span class="st">"22:24"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ),</span>
+<span id="cb26-53"><a href="#cb26-53" aria-hidden="true" tabindex="-1"></a>                        <span class="at">vWA =</span> <span class="fu">locus</span>( <span class="st">"17:17"</span>, <span class="at">type =</span> <span class="st">"separated"</span> ) )</span>
+<span id="cb26-54"><a href="#cb26-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1"></a><span class="in">`match_probability()`</span> takes the profile and the reference allele frequencies, and returns the match probability at each locus and, in the <span class="in">`Multilocus`</span> row, across loci.</span>
+<span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-60"><a href="#cb26-60" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-61"><a href="#cb26-61" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> reference <span class="sc">|&gt;</span></span>
+<span id="cb26-62"><a href="#cb26-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>()</span>
+<span id="cb26-63"><a href="#cb26-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-64"><a href="#cb26-64" aria-hidden="true" tabindex="-1"></a>mp <span class="ot">&lt;-</span> evidence <span class="sc">|&gt;</span></span>
+<span id="cb26-65"><a href="#cb26-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">match_probability</span>( freqs )</span>
+<span id="cb26-66"><a href="#cb26-66" aria-hidden="true" tabindex="-1"></a>mp</span>
+<span id="cb26-67"><a href="#cb26-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-68"><a href="#cb26-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-71"><a href="#cb26-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-72"><a href="#cb26-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb26-73"><a href="#cb26-73" aria-hidden="true" tabindex="-1"></a>rmp <span class="ot">&lt;-</span> mp<span class="sc">$</span>Probability[mp<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>]</span>
+<span id="cb26-74"><a href="#cb26-74" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-75"><a href="#cb26-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-76"><a href="#cb26-76" aria-hidden="true" tabindex="-1"></a>The likelihood ratio for the match, how much more probable it is if the suspect is the source than if a random person is, is $LR = 1 / RMP$, here <span class="in">`r format( round( 1 / rmp ), big.mark = "," )`</span>.</span>
+<span id="cb26-77"><a href="#cb26-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-78"><a href="#cb26-78" aria-hidden="true" tabindex="-1"></a><span class="fu">### Population Structure</span></span>
+<span id="cb26-79"><a href="#cb26-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-80"><a href="#cb26-80" aria-hidden="true" tabindex="-1"></a>People whose ancestors came from the same subpopulation share alleles more often than population-wide frequencies predict, which makes a chance match more likely.  The <span class="in">`theta`</span> argument applies the Balding and Nichols (1994) correction with coancestry coefficient $\theta$, the forensic equivalent of $F_{ST}$:</span>
+<span id="cb26-81"><a href="#cb26-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-82"><a href="#cb26-82" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-83"><a href="#cb26-83" aria-hidden="true" tabindex="-1"></a>P(A_iA_j | A_iA_j) = \frac{2<span class="co">[</span><span class="ot">\theta + (1 - \theta)p_i</span><span class="co">][\theta + (1 - \theta)p_j]</span>}{(1 + \theta)(1 + 2\theta)}</span>
+<span id="cb26-84"><a href="#cb26-84" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-85"><a href="#cb26-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-88"><a href="#cb26-88" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-89"><a href="#cb26-89" aria-hidden="true" tabindex="-1"></a>thetas <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">0</span>, <span class="fl">0.01</span>, <span class="fl">0.03</span> )</span>
+<span id="cb26-90"><a href="#cb26-90" aria-hidden="true" tabindex="-1"></a>one_in <span class="ot">&lt;-</span> <span class="fu">sapply</span>( thetas, <span class="cf">function</span>( t ) {</span>
+<span id="cb26-91"><a href="#cb26-91" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">match_probability</span>( evidence, freqs, <span class="at">theta =</span> t )</span>
+<span id="cb26-92"><a href="#cb26-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>( <span class="dv">1</span> <span class="sc">/</span> m<span class="sc">$</span>Probability[m<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>] )</span>
+<span id="cb26-93"><a href="#cb26-93" aria-hidden="true" tabindex="-1"></a>} )</span>
+<span id="cb26-94"><a href="#cb26-94" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">theta =</span> thetas, <span class="at">One_in =</span> one_in )</span>
+<span id="cb26-95"><a href="#cb26-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-96"><a href="#cb26-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-97"><a href="#cb26-97" aria-hidden="true" tabindex="-1"></a>The National Research Council (1996) suggested $\theta = 0.01$ for most populations and $0.03$ for small, isolated ones.</span>
+<span id="cb26-98"><a href="#cb26-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-99"><a href="#cb26-99" aria-hidden="true" tabindex="-1"></a><span class="fu">### Relatives</span></span>
+<span id="cb26-100"><a href="#cb26-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-101"><a href="#cb26-101" aria-hidden="true" tabindex="-1"></a>The random match probability assumes the other possible source is unrelated.  Relatives share alleles identical by descent, so they match far more often.  <span class="in">`relationship`</span> gives the match probability for a full sib, half sib, parent or child, or first cousin of the profile's owner.</span>
+<span id="cb26-102"><a href="#cb26-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-105"><a href="#cb26-105" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-106"><a href="#cb26-106" aria-hidden="true" tabindex="-1"></a>relatives <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"unrelated"</span>, <span class="st">"first-cousin"</span>, <span class="st">"half-sib"</span>,</span>
+<span id="cb26-107"><a href="#cb26-107" aria-hidden="true" tabindex="-1"></a>                <span class="st">"full-sib"</span>, <span class="st">"parent-child"</span> )</span>
+<span id="cb26-108"><a href="#cb26-108" aria-hidden="true" tabindex="-1"></a>one_in <span class="ot">&lt;-</span> <span class="fu">sapply</span>( relatives, <span class="cf">function</span>( r ) {</span>
+<span id="cb26-109"><a href="#cb26-109" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">match_probability</span>( evidence, freqs, <span class="at">relationship =</span> r )</span>
+<span id="cb26-110"><a href="#cb26-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>( <span class="dv">1</span> <span class="sc">/</span> m<span class="sc">$</span>Probability[m<span class="sc">$</span>Locus <span class="sc">==</span> <span class="st">"Multilocus"</span>] )</span>
+<span id="cb26-111"><a href="#cb26-111" aria-hidden="true" tabindex="-1"></a>} )</span>
+<span id="cb26-112"><a href="#cb26-112" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">Relationship =</span> relatives, <span class="at">One_in =</span> one_in, <span class="at">row.names =</span> <span class="cn">NULL</span> )</span>
+<span id="cb26-113"><a href="#cb26-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-114"><a href="#cb26-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-115"><a href="#cb26-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### What a Match Does Not Mean</span></span>
+<span id="cb26-116"><a href="#cb26-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-117"><a href="#cb26-117" aria-hidden="true" tabindex="-1"></a>The random match probability is $P(\textrm{match} | \textrm{not the source})$, not $P(\textrm{not the source} | \textrm{match})$.  Reading one as the other is the *prosecutor's fallacy*.  How strongly a match points to the suspect depends on how many other people could have left the sample: in a population of $N$, about $N \times RMP$ unrelated people are expected to match by chance.</span>
+<span id="cb26-118"><a href="#cb26-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-121"><a href="#cb26-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-122"><a href="#cb26-122" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>( <span class="at">Population =</span> <span class="fu">c</span>( <span class="fl">1e3</span>, <span class="fl">1e4</span>, <span class="fl">1e5</span>, <span class="fl">1e6</span> ) ) <span class="sc">|&gt;</span></span>
+<span id="cb26-123"><a href="#cb26-123" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>( <span class="at">Expected_Matches =</span> Population <span class="sc">*</span> rmp,</span>
+<span id="cb26-124"><a href="#cb26-124" aria-hidden="true" tabindex="-1"></a>          <span class="at">P_Source =</span> <span class="dv">1</span> <span class="sc">/</span> ( <span class="dv">1</span> <span class="sc">+</span> Expected_Matches ) )</span>
+<span id="cb26-125"><a href="#cb26-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-126"><a href="#cb26-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-127"><a href="#cb26-127" aria-hidden="true" tabindex="-1"></a>The same applies to a search of a database of $N$ profiles.</span>
+<span id="cb26-128"><a href="#cb26-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-129"><a href="#cb26-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assigning an Individual</span></span>
+<span id="cb26-130"><a href="#cb26-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-131"><a href="#cb26-131" aria-hidden="true" tabindex="-1"></a>With several candidate populations, the same genotype probability can be compared across them.  <span class="in">`multilocus_assignment()`</span> gives the probability of an individual's genotype in each stratum of a frequency table, its log-likelihood, and the posterior probability that it came from each stratum, assuming each was equally likely beforehand (Paetkau et al. 1995):</span>
+<span id="cb26-132"><a href="#cb26-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-133"><a href="#cb26-133" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-134"><a href="#cb26-134" aria-hidden="true" tabindex="-1"></a>\lambda_k = \frac{P_k}{\sum_{j=1}^{K} P_j}</span>
+<span id="cb26-135"><a href="#cb26-135" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb26-136"><a href="#cb26-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-137"><a href="#cb26-137" aria-hidden="true" tabindex="-1"></a>Here is a beetle assigned to the five mitochondrial lineages in <span class="in">`arapat`</span>.</span>
+<span id="cb26-138"><a href="#cb26-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-141"><a href="#cb26-141" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-142"><a href="#cb26-142" aria-hidden="true" tabindex="-1"></a>cluster_freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-143"><a href="#cb26-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb26-144"><a href="#cb26-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-145"><a href="#cb26-145" aria-hidden="true" tabindex="-1"></a>beetle <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-146"><a href="#cb26-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( ID <span class="sc">==</span> <span class="st">"101_4A"</span> )</span>
+<span id="cb26-147"><a href="#cb26-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-148"><a href="#cb26-148" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb26-149"><a href="#cb26-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( cluster_freqs )</span>
+<span id="cb26-150"><a href="#cb26-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-151"><a href="#cb26-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-152"><a href="#cb26-152" aria-hidden="true" tabindex="-1"></a>Its genotype is overwhelmingly more probable in SON-B, the lineage it belongs to.  With a single stratum, <span class="in">`Probability`</span> is the random match probability of the genotype, the same value as the <span class="in">`Multilocus`</span> row of <span class="in">`match_probability()`</span>.</span>
+<span id="cb26-153"><a href="#cb26-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-154"><a href="#cb26-154" aria-hidden="true" tabindex="-1"></a><span class="fu">### Unsampled Alleles</span></span>
+<span id="cb26-155"><a href="#cb26-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-156"><a href="#cb26-156" aria-hidden="true" tabindex="-1"></a>An allele that a stratum lacks gives that stratum a probability of zero and excludes it.  In real samples, an allele missing from a small sample is often present in the population at low frequency, so <span class="in">`min_freq`</span> gives it a small frequency instead.  Among the sampling sites, most are excluded outright without it:</span>
+<span id="cb26-157"><a href="#cb26-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-160"><a href="#cb26-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-161"><a href="#cb26-161" aria-hidden="true" tabindex="-1"></a>site_freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-162"><a href="#cb26-162" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
+<span id="cb26-163"><a href="#cb26-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-164"><a href="#cb26-164" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb26-165"><a href="#cb26-165" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( site_freqs ) <span class="sc">|&gt;</span></span>
+<span id="cb26-166"><a href="#cb26-166" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span>
+<span id="cb26-167"><a href="#cb26-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-168"><a href="#cb26-168" aria-hidden="true" tabindex="-1"></a>beetle <span class="sc">|&gt;</span></span>
+<span id="cb26-169"><a href="#cb26-169" aria-hidden="true" tabindex="-1"></a>  <span class="fu">multilocus_assignment</span>( site_freqs, <span class="at">min_freq =</span> <span class="fl">0.01</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb26-170"><a href="#cb26-170" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb26-171"><a href="#cb26-171" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-172"><a href="#cb26-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-173"><a href="#cb26-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assignment Tests</span></span>
+<span id="cb26-174"><a href="#cb26-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-175"><a href="#cb26-175" aria-hidden="true" tabindex="-1"></a>How well a set of loci assigns individuals is measured by assigning individuals whose stratum is known and counting how often the assignment is right.  <span class="in">`assignment_test()`</span> assigns every individual and returns its sampled <span class="in">`Stratum`</span>, the <span class="in">`Assigned`</span> stratum, and the <span class="in">`Posterior`</span> of that assignment.  Like other functions with a <span class="in">`stratum`</span> argument, it takes the stratum from <span class="in">`group_by()`</span>.</span>
+<span id="cb26-176"><a href="#cb26-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-179"><a href="#cb26-179" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-180"><a href="#cb26-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb26-181"><a href="#cb26-181" aria-hidden="true" tabindex="-1"></a>clusters <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-182"><a href="#cb26-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>( Cluster ) <span class="sc">|&gt;</span></span>
+<span id="cb26-183"><a href="#cb26-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>()</span>
+<span id="cb26-184"><a href="#cb26-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-185"><a href="#cb26-185" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>( clusters<span class="sc">$</span>Stratum, clusters<span class="sc">$</span>Assigned )</span>
+<span id="cb26-186"><a href="#cb26-186" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>( clusters<span class="sc">$</span>Stratum <span class="sc">==</span> clusters<span class="sc">$</span>Assigned )</span>
+<span id="cb26-187"><a href="#cb26-187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-188"><a href="#cb26-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-189"><a href="#cb26-189" aria-hidden="true" tabindex="-1"></a>By default each individual is *left out* of its own stratum's allele frequencies before it is assigned.  Otherwise its own genotype pulls those frequencies toward itself, and accuracy is overstated, badly so for small samples.  The three Mainland sites have 8 to 19 beetles each:</span>
+<span id="cb26-190"><a href="#cb26-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-193"><a href="#cb26-193" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-194"><a href="#cb26-194" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb26-195"><a href="#cb26-195" aria-hidden="true" tabindex="-1"></a>mainland <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-196"><a href="#cb26-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Species <span class="sc">==</span> <span class="st">"Mainland"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb26-197"><a href="#cb26-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span>
+<span id="cb26-198"><a href="#cb26-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-199"><a href="#cb26-199" aria-hidden="true" tabindex="-1"></a>loo <span class="ot">&lt;-</span> mainland <span class="sc">|&gt;</span></span>
+<span id="cb26-200"><a href="#cb26-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>()</span>
+<span id="cb26-201"><a href="#cb26-201" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> mainland <span class="sc">|&gt;</span></span>
+<span id="cb26-202"><a href="#cb26-202" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assignment_test</span>( <span class="at">leave_one_out =</span> <span class="cn">FALSE</span> )</span>
+<span id="cb26-203"><a href="#cb26-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-204"><a href="#cb26-204" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>( <span class="at">Leave_one_out =</span> <span class="fu">mean</span>( loo<span class="sc">$</span>Stratum <span class="sc">==</span> loo<span class="sc">$</span>Assigned ),</span>
+<span id="cb26-205"><a href="#cb26-205" aria-hidden="true" tabindex="-1"></a>   <span class="at">All_individuals =</span> <span class="fu">mean</span>( naive<span class="sc">$</span>Stratum <span class="sc">==</span> naive<span class="sc">$</span>Assigned ) )</span>
+<span id="cb26-206"><a href="#cb26-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-207"><a href="#cb26-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-208"><a href="#cb26-208" aria-hidden="true" tabindex="-1"></a>Report the leave-one-out figure.  Assignment accuracy rises with the differences in allele frequency among strata, the number of loci, and the number of alleles per locus.  It is a property of individuals, not of populations, so strata can be significantly structured (@sec-structure) yet poorly assignable.</span>
+<span id="cb26-209"><a href="#cb26-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-210"><a href="#cb26-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## Detecting Migrants</span></span>
+<span id="cb26-211"><a href="#cb26-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-212"><a href="#cb26-212" aria-hidden="true" tabindex="-1"></a><span class="in">`assignment_test()`</span> always picks the best of the strata offered.  <span class="in">`exclusion_test()`</span> asks instead whether an individual is plausibly a resident of the stratum it was sampled in at all (Cornuet et al. 1999).  It simulates <span class="in">`nsim`</span> resident genotypes from the stratum's allele frequencies, at the loci the individual is genotyped at, and reports the proportion of residents whose log-likelihood is as low as or lower than the individual's.</span>
+<span id="cb26-213"><a href="#cb26-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-216"><a href="#cb26-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-217"><a href="#cb26-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| cache: true</span></span>
+<span id="cb26-218"><a href="#cb26-218" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1234</span> )</span>
+<span id="cb26-219"><a href="#cb26-219" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb26-220"><a href="#cb26-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exclusion_test</span>( <span class="at">stratum =</span> <span class="st">"Cluster"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb26-221"><a href="#cb26-221" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>( <span class="at">ID =</span> arapat<span class="sc">$</span>ID,</span>
+<span id="cb26-222"><a href="#cb26-222" aria-hidden="true" tabindex="-1"></a>          <span class="at">Assigned =</span> clusters<span class="sc">$</span>Assigned,</span>
+<span id="cb26-223"><a href="#cb26-223" aria-hidden="true" tabindex="-1"></a>          <span class="at">.before =</span> <span class="dv">1</span> )</span>
+<span id="cb26-224"><a href="#cb26-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-225"><a href="#cb26-225" aria-hidden="true" tabindex="-1"></a>flagged <span class="ot">&lt;-</span> screen <span class="sc">|&gt;</span></span>
+<span id="cb26-226"><a href="#cb26-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( p.value <span class="sc">&lt;</span> <span class="fl">0.01</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb26-227"><a href="#cb26-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>( p.value )</span>
+<span id="cb26-228"><a href="#cb26-228" aria-hidden="true" tabindex="-1"></a>flagged</span>
+<span id="cb26-229"><a href="#cb26-229" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-230"><a href="#cb26-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-233"><a href="#cb26-233" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-234"><a href="#cb26-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb26-235"><a href="#cb26-235" aria-hidden="true" tabindex="-1"></a>n_own <span class="ot">&lt;-</span> <span class="fu">sum</span>( flagged<span class="sc">$</span>Assigned <span class="sc">==</span> flagged<span class="sc">$</span>Stratum )</span>
+<span id="cb26-236"><a href="#cb26-236" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb26-237"><a href="#cb26-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-238"><a href="#cb26-238" aria-hidden="true" tabindex="-1"></a><span class="in">`r nrow( flagged )`</span> of <span class="in">`r nrow( screen )`</span> beetles fall below 0.01, where about <span class="in">`r round( 0.01 * nrow( screen ), 1 )`</span> are expected by chance alone.  A small p-value says only that a genotype is unusual for its stratum, so the <span class="in">`Assigned`</span> column from <span class="in">`assignment_test()`</span> is the natural next step.  <span class="in">`r n_own`</span> of the flagged beetles are still most probable in their own lineage: unusual residents, migrants from populations that were not sampled, or offspring of migrants.  The other <span class="in">`r nrow( flagged ) - n_own`</span> are more probable in another lineage, which makes them the strongest candidates for migrants between the lineages sampled.  Treat flagged individuals as hypotheses to examine, not as a count of migrants.</span>
+<span id="cb26-239"><a href="#cb26-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-240"><a href="#cb26-240" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
+<span id="cb26-241"><a href="#cb26-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-244"><a href="#cb26-244" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb26-245"><a href="#cb26-245" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb26-246"><a href="#cb26-246" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( reference )</span>
+<span id="cb26-247"><a href="#cb26-247" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs )</span>
+<span id="cb26-248"><a href="#cb26-248" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs, <span class="at">theta =</span> <span class="fl">0.03</span> )</span>
+<span id="cb26-249"><a href="#cb26-249" aria-hidden="true" tabindex="-1"></a><span class="fu">match_probability</span>( evidence, freqs, <span class="at">relationship =</span> <span class="st">"full-sib"</span> )</span>
+<span id="cb26-250"><a href="#cb26-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-251"><a href="#cb26-251" aria-hidden="true" tabindex="-1"></a>cluster_freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb26-252"><a href="#cb26-252" aria-hidden="true" tabindex="-1"></a><span class="fu">multilocus_assignment</span>( arapat[arapat<span class="sc">$</span>ID <span class="sc">==</span> <span class="st">"101_4A"</span>, ], cluster_freqs )</span>
+<span id="cb26-253"><a href="#cb26-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-254"><a href="#cb26-254" aria-hidden="true" tabindex="-1"></a><span class="fu">assignment_test</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span> )</span>
+<span id="cb26-255"><a href="#cb26-255" aria-hidden="true" tabindex="-1"></a><span class="fu">assignment_test</span>( mainland, <span class="at">leave_one_out =</span> <span class="cn">FALSE</span> )</span>
+<span id="cb26-256"><a href="#cb26-256" aria-hidden="true" tabindex="-1"></a><span class="fu">exclusion_test</span>( arapat, <span class="at">stratum =</span> <span class="st">"Cluster"</span>, <span class="at">nsim =</span> <span class="dv">999</span> )</span>
+<span id="cb26-257"><a href="#cb26-257" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

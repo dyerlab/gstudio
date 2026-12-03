@@ -1,0 +1,229 @@
+# Assignment and Forensic Identification {#sec-assignment}
+
+Every multilocus genotype has a probability of occurring in a population, set by that population's allele frequencies.  Comparing that probability across hypotheses about where a genotype came from answers two practical questions.  In forensic casework the hypotheses are people: did this sample come from the suspect, or from someone else?  In ecology the hypotheses are populations: which population did this individual come from, and is it a recent migrant?  This chapter covers match probabilities (`match_probability()`), assigning one individual (`multilocus_assignment()`), testing how well a set of loci assigns individuals (`assignment_test()`), and screening for migrants (`exclusion_test()`).
+
+```{r}
+#| message: false
+#| warning: false
+library( gstudio )
+library( dplyr )
+data( arapat )
+```
+
+## Genotype Probabilities
+
+At one locus, the probability of a genotype is its Hardy-Weinberg frequency, $p_i^2$ for a homozygote and $2p_ip_j$ for a heterozygote, or with inbreeding $F$,
+
+$$
+P(A_iA_i) = p_i^2(1 - F) + p_iF
+\qquad
+P(A_iA_j) = 2p_ip_j(1 - F)
+$$
+
+If loci are inherited independently, the probability of a multilocus genotype is the product across loci (the *product rule*).  Every multilocus genotype is improbable; what matters is how its probability compares across hypotheses.
+
+## Match Probabilities
+
+A forensic DNA profile is a multilocus genotype at a standard panel of short tandem repeat loci.  When an evidence profile matches a suspect, the *random match probability* is the probability that an unrelated person from the population would match by chance: the probability of the profile itself.
+
+Here is a small reference sample of ten people at four of the CODIS loci (made-up genotypes; real casework uses population databases of hundreds), typed as `"allele:allele"` strings, and an evidence profile.
+
+```{r}
+reference <- data.frame(
+  D8S1179 = locus( c( "13:15", "12:13", "13:13", "14:15", "10:13",
+                      "11:14", "12:14", "13:15", "14:16", "12:12" ),
+                   type = "separated" ),
+  TH01 = locus( c( "7:9.3", "7:9.3", "6:6", "8:9.3", "6:7",
+                   "9.3:9.3", "7:8", "6:9", "9:9.3", "6:8" ),
+                type = "separated" ),
+  FGA = locus( c( "22:23", "21:22", "20:23", "22:22", "23:24",
+                  "19:21", "21:25", "22:23", "20:21", "24:25" ),
+               type = "separated" ),
+  vWA = locus( c( "16:17", "16:18", "15:17", "17:18", "14:16",
+                  "16:17", "17:19", "15:18", "16:16", "18:19" ),
+               type = "separated" ) )
+
+evidence <- data.frame( D8S1179 = locus( "13:14", type = "separated" ),
+                        TH01 = locus( "6:9.3", type = "separated" ),
+                        FGA = locus( "22:24", type = "separated" ),
+                        vWA = locus( "17:17", type = "separated" ) )
+```
+
+`match_probability()` takes the profile and the reference allele frequencies, and returns the match probability at each locus and, in the `Multilocus` row, across loci.
+
+```{r}
+freqs <- reference |>
+  frequencies()
+
+mp <- evidence |>
+  match_probability( freqs )
+mp
+```
+
+```{r}
+#| echo: false
+rmp <- mp$Probability[mp$Locus == "Multilocus"]
+```
+
+The likelihood ratio for the match, how much more probable it is if the suspect is the source than if a random person is, is $LR = 1 / RMP$, here `r format( round( 1 / rmp ), big.mark = "," )`.
+
+### Population Structure
+
+People whose ancestors came from the same subpopulation share alleles more often than population-wide frequencies predict, which makes a chance match more likely.  The `theta` argument applies the Balding and Nichols (1994) correction with coancestry coefficient $\theta$, the forensic equivalent of $F_{ST}$:
+
+$$
+P(A_iA_j | A_iA_j) = \frac{2[\theta + (1 - \theta)p_i][\theta + (1 - \theta)p_j]}{(1 + \theta)(1 + 2\theta)}
+$$
+
+```{r}
+thetas <- c( 0, 0.01, 0.03 )
+one_in <- sapply( thetas, function( t ) {
+  m <- match_probability( evidence, freqs, theta = t )
+  round( 1 / m$Probability[m$Locus == "Multilocus"] )
+} )
+data.frame( theta = thetas, One_in = one_in )
+```
+
+The National Research Council (1996) suggested $\theta = 0.01$ for most populations and $0.03$ for small, isolated ones.
+
+### Relatives
+
+The random match probability assumes the other possible source is unrelated.  Relatives share alleles identical by descent, so they match far more often.  `relationship` gives the match probability for a full sib, half sib, parent or child, or first cousin of the profile's owner.
+
+```{r}
+relatives <- c( "unrelated", "first-cousin", "half-sib",
+                "full-sib", "parent-child" )
+one_in <- sapply( relatives, function( r ) {
+  m <- match_probability( evidence, freqs, relationship = r )
+  round( 1 / m$Probability[m$Locus == "Multilocus"] )
+} )
+data.frame( Relationship = relatives, One_in = one_in, row.names = NULL )
+```
+
+### What a Match Does Not Mean
+
+The random match probability is $P(\textrm{match} | \textrm{not the source})$, not $P(\textrm{not the source} | \textrm{match})$.  Reading one as the other is the *prosecutor's fallacy*.  How strongly a match points to the suspect depends on how many other people could have left the sample: in a population of $N$, about $N \times RMP$ unrelated people are expected to match by chance.
+
+```{r}
+data.frame( Population = c( 1e3, 1e4, 1e5, 1e6 ) ) |>
+  mutate( Expected_Matches = Population * rmp,
+          P_Source = 1 / ( 1 + Expected_Matches ) )
+```
+
+The same applies to a search of a database of $N$ profiles.
+
+## Assigning an Individual
+
+With several candidate populations, the same genotype probability can be compared across them.  `multilocus_assignment()` gives the probability of an individual's genotype in each stratum of a frequency table, its log-likelihood, and the posterior probability that it came from each stratum, assuming each was equally likely beforehand (Paetkau et al. 1995):
+
+$$
+\lambda_k = \frac{P_k}{\sum_{j=1}^{K} P_j}
+$$
+
+Here is a beetle assigned to the five mitochondrial lineages in `arapat`.
+
+```{r}
+cluster_freqs <- arapat |>
+  frequencies( stratum = "Cluster" )
+
+beetle <- arapat |>
+  filter( ID == "101_4A" )
+
+beetle |>
+  multilocus_assignment( cluster_freqs )
+```
+
+Its genotype is overwhelmingly more probable in SON-B, the lineage it belongs to.  With a single stratum, `Probability` is the random match probability of the genotype, the same value as the `Multilocus` row of `match_probability()`.
+
+### Unsampled Alleles
+
+An allele that a stratum lacks gives that stratum a probability of zero and excludes it.  In real samples, an allele missing from a small sample is often present in the population at low frequency, so `min_freq` gives it a small frequency instead.  Among the sampling sites, most are excluded outright without it:
+
+```{r}
+site_freqs <- arapat |>
+  frequencies( stratum = "Population" )
+
+beetle |>
+  multilocus_assignment( site_freqs ) |>
+  nrow()
+
+beetle |>
+  multilocus_assignment( site_freqs, min_freq = 0.01 ) |>
+  head()
+```
+
+## Assignment Tests
+
+How well a set of loci assigns individuals is measured by assigning individuals whose stratum is known and counting how often the assignment is right.  `assignment_test()` assigns every individual and returns its sampled `Stratum`, the `Assigned` stratum, and the `Posterior` of that assignment.  Like other functions with a `stratum` argument, it takes the stratum from `group_by()`.
+
+```{r}
+#| cache: true
+clusters <- arapat |>
+  group_by( Cluster ) |>
+  assignment_test()
+
+table( clusters$Stratum, clusters$Assigned )
+mean( clusters$Stratum == clusters$Assigned )
+```
+
+By default each individual is *left out* of its own stratum's allele frequencies before it is assigned.  Otherwise its own genotype pulls those frequencies toward itself, and accuracy is overstated, badly so for small samples.  The three Mainland sites have 8 to 19 beetles each:
+
+```{r}
+#| cache: true
+mainland <- arapat |>
+  filter( Species == "Mainland" ) |>
+  droplevels()
+
+loo <- mainland |>
+  assignment_test()
+naive <- mainland |>
+  assignment_test( leave_one_out = FALSE )
+
+c( Leave_one_out = mean( loo$Stratum == loo$Assigned ),
+   All_individuals = mean( naive$Stratum == naive$Assigned ) )
+```
+
+Report the leave-one-out figure.  Assignment accuracy rises with the differences in allele frequency among strata, the number of loci, and the number of alleles per locus.  It is a property of individuals, not of populations, so strata can be significantly structured (@sec-structure) yet poorly assignable.
+
+## Detecting Migrants
+
+`assignment_test()` always picks the best of the strata offered.  `exclusion_test()` asks instead whether an individual is plausibly a resident of the stratum it was sampled in at all (Cornuet et al. 1999).  It simulates `nsim` resident genotypes from the stratum's allele frequencies, at the loci the individual is genotyped at, and reports the proportion of residents whose log-likelihood is as low as or lower than the individual's.
+
+```{r}
+#| cache: true
+set.seed( 1234 )
+screen <- arapat |>
+  exclusion_test( stratum = "Cluster" ) |>
+  mutate( ID = arapat$ID,
+          Assigned = clusters$Assigned,
+          .before = 1 )
+
+flagged <- screen |>
+  filter( p.value < 0.01 ) |>
+  arrange( p.value )
+flagged
+```
+
+```{r}
+#| echo: false
+n_own <- sum( flagged$Assigned == flagged$Stratum )
+```
+
+`r nrow( flagged )` of `r nrow( screen )` beetles fall below 0.01, where about `r round( 0.01 * nrow( screen ), 1 )` are expected by chance alone.  A small p-value says only that a genotype is unusual for its stratum, so the `Assigned` column from `assignment_test()` is the natural next step.  `r n_own` of the flagged beetles are still most probable in their own lineage: unusual residents, migrants from populations that were not sampled, or offspring of migrants.  The other `r nrow( flagged ) - n_own` are more probable in another lineage, which makes them the strongest candidates for migrants between the lineages sampled.  Treat flagged individuals as hypotheses to examine, not as a count of migrants.
+
+## Without Pipes
+
+```{r}
+#| eval: false
+freqs <- frequencies( reference )
+match_probability( evidence, freqs )
+match_probability( evidence, freqs, theta = 0.03 )
+match_probability( evidence, freqs, relationship = "full-sib" )
+
+cluster_freqs <- frequencies( arapat, stratum = "Cluster" )
+multilocus_assignment( arapat[arapat$ID == "101_4A", ], cluster_freqs )
+
+assignment_test( arapat, stratum = "Cluster" )
+assignment_test( mainland, leave_one_out = FALSE )
+exclusion_test( arapat, stratum = "Cluster", nsim = 999 )
+```

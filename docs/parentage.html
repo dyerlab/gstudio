@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Parentage – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<title>12&nbsp; Parentage – gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parentage.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parentage.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -192,38 +192,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -236,14 +242,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#mating-and-offspring" id="toc-mating-and-offspring" class="nav-link active" data-scroll-target="#mating-and-offspring"><span class="header-section-number">11.1</span> Mating and Offspring</a></li>
-  <li><a href="#maternal-subtraction" id="toc-maternal-subtraction" class="nav-link" data-scroll-target="#maternal-subtraction"><span class="header-section-number">11.2</span> Maternal Subtraction</a></li>
-  <li><a href="#fractional-paternity" id="toc-fractional-paternity" class="nav-link" data-scroll-target="#fractional-paternity"><span class="header-section-number">11.3</span> Fractional Paternity</a></li>
-  <li><a href="#transition-probabilities-and-the-paternity-index" id="toc-transition-probabilities-and-the-paternity-index" class="nav-link" data-scroll-target="#transition-probabilities-and-the-paternity-index"><span class="header-section-number">11.4</span> Transition Probabilities and the Paternity Index</a></li>
-  <li><a href="#single-parent-exclusion" id="toc-single-parent-exclusion" class="nav-link" data-scroll-target="#single-parent-exclusion"><span class="header-section-number">11.5</span> Single-Parent Exclusion</a></li>
-  <li><a href="#identifying-bad-parents" id="toc-identifying-bad-parents" class="nav-link" data-scroll-target="#identifying-bad-parents"><span class="header-section-number">11.6</span> Identifying Bad Parents</a></li>
-  <li><a href="#bundled-parentage-datasets" id="toc-bundled-parentage-datasets" class="nav-link" data-scroll-target="#bundled-parentage-datasets"><span class="header-section-number">11.7</span> Bundled Parentage Datasets</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">11.8</span> Without Pipes</a></li>
+  <li><a href="#mating-and-offspring" id="toc-mating-and-offspring" class="nav-link active" data-scroll-target="#mating-and-offspring"><span class="header-section-number">12.1</span> Mating and Offspring</a></li>
+  <li><a href="#maternal-subtraction" id="toc-maternal-subtraction" class="nav-link" data-scroll-target="#maternal-subtraction"><span class="header-section-number">12.2</span> Maternal Subtraction</a></li>
+  <li><a href="#fractional-paternity" id="toc-fractional-paternity" class="nav-link" data-scroll-target="#fractional-paternity"><span class="header-section-number">12.3</span> Fractional Paternity</a></li>
+  <li><a href="#transition-probabilities-and-the-paternity-index" id="toc-transition-probabilities-and-the-paternity-index" class="nav-link" data-scroll-target="#transition-probabilities-and-the-paternity-index"><span class="header-section-number">12.4</span> Transition Probabilities and the Paternity Index</a></li>
+  <li><a href="#single-parent-exclusion" id="toc-single-parent-exclusion" class="nav-link" data-scroll-target="#single-parent-exclusion"><span class="header-section-number">12.5</span> Single-Parent Exclusion</a></li>
+  <li><a href="#identifying-bad-parents" id="toc-identifying-bad-parents" class="nav-link" data-scroll-target="#identifying-bad-parents"><span class="header-section-number">12.6</span> Identifying Bad Parents</a></li>
+  <li><a href="#bundled-parentage-datasets" id="toc-bundled-parentage-datasets" class="nav-link" data-scroll-target="#bundled-parentage-datasets"><span class="header-section-number">12.7</span> Bundled Parentage Datasets</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">12.8</span> Without Pipes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -252,7 +258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-parentage" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-parentage" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -269,13 +275,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This chapter covers making offspring from known parents and the parentage tools in <code>gstudio</code>: maternal subtraction, fractional paternity, transition probabilities and exclusion. Forward-time simulation of whole populations has its own chapter, <a href="simulation.html" class="quarto-xref"><span>Chapter 10</span></a>.</p>
+<p>This chapter covers making offspring from known parents and the parentage tools in <code>gstudio</code>: maternal subtraction, fractional paternity, transition probabilities and exclusion. Forward-time simulation of whole populations has its own chapter, <a href="simulation.html" class="quarto-xref"><span>Chapter 11</span></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="mating-and-offspring" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="mating-and-offspring"><span class="header-section-number">11.1</span> Mating and Offspring</h2>
+<section id="mating-and-offspring" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="mating-and-offspring"><span class="header-section-number">12.1</span> Mating and Offspring</h2>
 <p>The <code>mate()</code> function creates offspring from two parents:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>f      <span class="ot">&lt;-</span> <span class="fu">data.frame</span>( <span class="at">Locus =</span> <span class="fu">rep</span>( <span class="fu">paste0</span>( <span class="st">"Loc"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> ), <span class="at">each =</span> <span class="dv">3</span> ),</span>
@@ -299,8 +305,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="maternal-subtraction" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="maternal-subtraction"><span class="header-section-number">11.2</span> Maternal Subtraction</h2>
+<section id="maternal-subtraction" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="maternal-subtraction"><span class="header-section-number">12.2</span> Maternal Subtraction</h2>
 <p>The <code>minus_mom()</code> function removes the maternal contribution from offspring genotypes. It takes a single data.frame where mothers have <code>OffID = 0</code> and offspring have <code>OffID != 0</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine mother (OffID = 0) and offspring into one data.frame</span></span>
@@ -322,8 +328,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="fractional-paternity" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="fractional-paternity"><span class="header-section-number">11.3</span> Fractional Paternity</h2>
+<section id="fractional-paternity" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="fractional-paternity"><span class="header-section-number">12.3</span> Fractional Paternity</h2>
 <p>The <code>paternity()</code> function estimates the probability of each potential father siring each offspring:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>offs <span class="ot">&lt;-</span> offs <span class="sc">|&gt;</span></span>
@@ -355,8 +361,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="transition-probabilities-and-the-paternity-index" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="transition-probabilities-and-the-paternity-index"><span class="header-section-number">11.4</span> Transition Probabilities and the Paternity Index</h2>
+<section id="transition-probabilities-and-the-paternity-index" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="transition-probabilities-and-the-paternity-index"><span class="header-section-number">12.4</span> Transition Probabilities and the Paternity Index</h2>
 <p><code>transition_probability()</code> gives the Mendelian probability of an offspring genotype from a pair of parents, as a product across loci (<code>multilocus = FALSE</code> returns the per-locus values):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mom <span class="ot">&lt;-</span> <span class="fu">slice</span>( adults, <span class="dv">1</span> )</span>
@@ -387,8 +393,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Without <code>freqs</code>, the one-parent value is only a compatibility score (zero when the parent is excluded), not a likelihood, so do not use it as the denominator of a paternity index.</p>
 </section>
-<section id="single-parent-exclusion" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="single-parent-exclusion"><span class="header-section-number">11.5</span> Single-Parent Exclusion</h2>
+<section id="single-parent-exclusion" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="single-parent-exclusion"><span class="header-section-number">12.5</span> Single-Parent Exclusion</h2>
 <p>The <code>parent_finder()</code> function identifies compatible parents for each offspring using exclusion. It requires a data.frame with <code>ID</code> and <code>OffID</code> columns, where adults have <code>OffID = 0</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare a combined data.frame: adults (OffID = 0) then offspring</span></span>
@@ -417,8 +423,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Its <code>T</code> column is the one-parent compatibility score from <code>transition_probability()</code> (without <code>freqs</code>): it ranks the compatible parents of each offspring, but it is not a likelihood.</p>
 </section>
-<section id="identifying-bad-parents" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="identifying-bad-parents"><span class="header-section-number">11.6</span> Identifying Bad Parents</h2>
+<section id="identifying-bad-parents" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="identifying-bad-parents"><span class="header-section-number">12.6</span> Identifying Bad Parents</h2>
 <p>The <code>bad_parents()</code> function takes the same combined data.frame and flags each offspring’s listed parent as compatible (<code>PossibleParent = TRUE</code>) or excluded:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>combined <span class="sc">|&gt;</span></span>
@@ -433,8 +439,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="bundled-parentage-datasets" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="bundled-parentage-datasets"><span class="header-section-number">11.7</span> Bundled Parentage Datasets</h2>
+<section id="bundled-parentage-datasets" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="bundled-parentage-datasets"><span class="header-section-number">12.7</span> Bundled Parentage Datasets</h2>
 <p>The <code>cornus</code> and <code>cornus_florida</code> datasets contain <em>Cornus florida</em> genotype data for parentage analysis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( cornus )</span>
@@ -474,8 +480,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="without-pipes" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">11.8</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">12.8</span> Without Pipes</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>adults <span class="ot">&lt;-</span> <span class="fu">make_population</span>( f, <span class="at">N =</span> <span class="dv">20</span> )</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>offs   <span class="ot">&lt;-</span> <span class="fu">mate</span>( adults[<span class="dv">1</span>, ], adults[<span class="dv">2</span>, ], <span class="at">N =</span> <span class="dv">5</span> )</span>
@@ -949,12 +955,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./simulation.html" class="pagination-link" aria-label="Individual-Based Simulation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./visualization.html" class="pagination-link" aria-label="Visualization">
-        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

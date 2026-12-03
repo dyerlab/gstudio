@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>9&nbsp; Genetic Gravity – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<title>10&nbsp; Genetic Gravity – gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,7 +149,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./genetic-gravity.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./genetic-gravity.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -221,38 +221,44 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -265,36 +271,36 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-model-in-brief" id="toc-the-model-in-brief" class="nav-link active" data-scroll-target="#the-model-in-brief"><span class="header-section-number">9.1</span> The model in brief</a></li>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">9.2</span> The data</a></li>
-  <li><a href="#from-genotypes-to-a-population-graph" id="toc-from-genotypes-to-a-population-graph" class="nav-link" data-scroll-target="#from-genotypes-to-a-population-graph"><span class="header-section-number">9.3</span> From genotypes to a Population Graph</a></li>
-  <li><a href="#neighbourhood-weights-and-edge-asymmetries" id="toc-neighbourhood-weights-and-edge-asymmetries" class="nav-link" data-scroll-target="#neighbourhood-weights-and-edge-asymmetries"><span class="header-section-number">9.4</span> Neighbourhood weights and edge asymmetries</a></li>
-  <li><a href="#source-sink-scores-and-the-bandwidth" id="toc-source-sink-scores-and-the-bandwidth" class="nav-link" data-scroll-target="#source-sink-scores-and-the-bandwidth"><span class="header-section-number">9.5</span> Source-sink scores and the bandwidth</a></li>
-  <li><a href="#testing-for-a-directional-gradient" id="toc-testing-for-a-directional-gradient" class="nav-link" data-scroll-target="#testing-for-a-directional-gradient"><span class="header-section-number">9.6</span> Testing for a directional gradient</a>
+  <li><a href="#the-model-in-brief" id="toc-the-model-in-brief" class="nav-link active" data-scroll-target="#the-model-in-brief"><span class="header-section-number">10.1</span> The model in brief</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">10.2</span> The data</a></li>
+  <li><a href="#from-genotypes-to-a-population-graph" id="toc-from-genotypes-to-a-population-graph" class="nav-link" data-scroll-target="#from-genotypes-to-a-population-graph"><span class="header-section-number">10.3</span> From genotypes to a Population Graph</a></li>
+  <li><a href="#neighbourhood-weights-and-edge-asymmetries" id="toc-neighbourhood-weights-and-edge-asymmetries" class="nav-link" data-scroll-target="#neighbourhood-weights-and-edge-asymmetries"><span class="header-section-number">10.4</span> Neighbourhood weights and edge asymmetries</a></li>
+  <li><a href="#source-sink-scores-and-the-bandwidth" id="toc-source-sink-scores-and-the-bandwidth" class="nav-link" data-scroll-target="#source-sink-scores-and-the-bandwidth"><span class="header-section-number">10.5</span> Source-sink scores and the bandwidth</a></li>
+  <li><a href="#testing-for-a-directional-gradient" id="toc-testing-for-a-directional-gradient" class="nav-link" data-scroll-target="#testing-for-a-directional-gradient"><span class="header-section-number">10.6</span> Testing for a directional gradient</a>
   <ul class="collapse">
-  <li><a href="#source-sink-gradient-test" id="toc-source-sink-gradient-test" class="nav-link" data-scroll-target="#source-sink-gradient-test"><span class="header-section-number">9.6.1</span> Source-sink gradient test</a></li>
-  <li><a href="#directional-isolation-by-graph-distance" id="toc-directional-isolation-by-graph-distance" class="nav-link" data-scroll-target="#directional-isolation-by-graph-distance"><span class="header-section-number">9.6.2</span> Directional isolation by graph distance</a></li>
+  <li><a href="#source-sink-gradient-test" id="toc-source-sink-gradient-test" class="nav-link" data-scroll-target="#source-sink-gradient-test"><span class="header-section-number">10.6.1</span> Source-sink gradient test</a></li>
+  <li><a href="#directional-isolation-by-graph-distance" id="toc-directional-isolation-by-graph-distance" class="nav-link" data-scroll-target="#directional-isolation-by-graph-distance"><span class="header-section-number">10.6.2</span> Directional isolation by graph distance</a></li>
   </ul></li>
-  <li><a href="#mapping-the-gravity-field" id="toc-mapping-the-gravity-field" class="nav-link" data-scroll-target="#mapping-the-gravity-field"><span class="header-section-number">9.7</span> Mapping the gravity field</a></li>
-  <li><a href="#default-behaviour-on-a-real-graph" id="toc-default-behaviour-on-a-real-graph" class="nav-link" data-scroll-target="#default-behaviour-on-a-real-graph"><span class="header-section-number">9.8</span> Default behaviour on a real graph</a></li>
-  <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results"><span class="header-section-number">9.9</span> Reading the results</a></li>
-  <li><a href="#case-study-araptus-attenuatus" id="toc-case-study-araptus-attenuatus" class="nav-link" data-scroll-target="#case-study-araptus-attenuatus"><span class="header-section-number">9.10</span> Case study: <em>Araptus attenuatus</em></a>
+  <li><a href="#mapping-the-gravity-field" id="toc-mapping-the-gravity-field" class="nav-link" data-scroll-target="#mapping-the-gravity-field"><span class="header-section-number">10.7</span> Mapping the gravity field</a></li>
+  <li><a href="#default-behaviour-on-a-real-graph" id="toc-default-behaviour-on-a-real-graph" class="nav-link" data-scroll-target="#default-behaviour-on-a-real-graph"><span class="header-section-number">10.8</span> Default behaviour on a real graph</a></li>
+  <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results"><span class="header-section-number">10.9</span> Reading the results</a></li>
+  <li><a href="#case-study-araptus-attenuatus" id="toc-case-study-araptus-attenuatus" class="nav-link" data-scroll-target="#case-study-araptus-attenuatus"><span class="header-section-number">10.10</span> Case study: <em>Araptus attenuatus</em></a>
   <ul class="collapse">
-  <li><a href="#one-graph-several-components" id="toc-one-graph-several-components" class="nav-link" data-scroll-target="#one-graph-several-components"><span class="header-section-number">9.10.1</span> One graph, several components</a></li>
-  <li><a href="#sec-gravity-map" id="toc-sec-gravity-map" class="nav-link" data-scroll-target="#sec-gravity-map"><span class="header-section-number">9.10.2</span> Mapping the surface on land</a></li>
-  <li><a href="#the-axis-distance-from-the-refugium" id="toc-the-axis-distance-from-the-refugium" class="nav-link" data-scroll-target="#the-axis-distance-from-the-refugium"><span class="header-section-number">9.10.3</span> The axis: distance from the refugium</a></li>
-  <li><a href="#testing-each-expansion-within-its-component" id="toc-testing-each-expansion-within-its-component" class="nav-link" data-scroll-target="#testing-each-expansion-within-its-component"><span class="header-section-number">9.10.4</span> Testing each expansion within its component</a></li>
+  <li><a href="#one-graph-several-components" id="toc-one-graph-several-components" class="nav-link" data-scroll-target="#one-graph-several-components"><span class="header-section-number">10.10.1</span> One graph, several components</a></li>
+  <li><a href="#sec-gravity-map" id="toc-sec-gravity-map" class="nav-link" data-scroll-target="#sec-gravity-map"><span class="header-section-number">10.10.2</span> Mapping the surface on land</a></li>
+  <li><a href="#the-axis-distance-from-the-refugium" id="toc-the-axis-distance-from-the-refugium" class="nav-link" data-scroll-target="#the-axis-distance-from-the-refugium"><span class="header-section-number">10.10.3</span> The axis: distance from the refugium</a></li>
+  <li><a href="#testing-each-expansion-within-its-component" id="toc-testing-each-expansion-within-its-component" class="nav-link" data-scroll-target="#testing-each-expansion-within-its-component"><span class="header-section-number">10.10.4</span> Testing each expansion within its component</a></li>
   </ul></li>
-  <li><a href="#is-the-design-adequate-calibrating-the-tests" id="toc-is-the-design-adequate-calibrating-the-tests" class="nav-link" data-scroll-target="#is-the-design-adequate-calibrating-the-tests"><span class="header-section-number">9.11</span> Is the design adequate? Calibrating the tests</a>
+  <li><a href="#is-the-design-adequate-calibrating-the-tests" id="toc-is-the-design-adequate-calibrating-the-tests" class="nav-link" data-scroll-target="#is-the-design-adequate-calibrating-the-tests"><span class="header-section-number">10.11</span> Is the design adequate? Calibrating the tests</a>
   <ul class="collapse">
-  <li><a href="#designing-a-study" id="toc-designing-a-study" class="nav-link" data-scroll-target="#designing-a-study"><span class="header-section-number">9.11.1</span> Designing a study</a></li>
+  <li><a href="#designing-a-study" id="toc-designing-a-study" class="nav-link" data-scroll-target="#designing-a-study"><span class="header-section-number">10.11.1</span> Designing a study</a></li>
   </ul></li>
-  <li><a href="#data-quality-information-loss" id="toc-data-quality-information-loss" class="nav-link" data-scroll-target="#data-quality-information-loss"><span class="header-section-number">9.12</span> Data quality: information loss</a></li>
-  <li><a href="#simulating-directional-gene-flow" id="toc-simulating-directional-gene-flow" class="nav-link" data-scroll-target="#simulating-directional-gene-flow"><span class="header-section-number">9.13</span> Simulating directional gene flow</a></li>
-  <li><a href="#sec-gravity-3d" id="toc-sec-gravity-3d" class="nav-link" data-scroll-target="#sec-gravity-3d"><span class="header-section-number">9.14</span> Extending the map: a ray-traced source-sink surface</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">9.15</span> Without Pipes</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.16</span> Summary</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">9.17</span> References</a></li>
+  <li><a href="#data-quality-information-loss" id="toc-data-quality-information-loss" class="nav-link" data-scroll-target="#data-quality-information-loss"><span class="header-section-number">10.12</span> Data quality: information loss</a></li>
+  <li><a href="#simulating-directional-gene-flow" id="toc-simulating-directional-gene-flow" class="nav-link" data-scroll-target="#simulating-directional-gene-flow"><span class="header-section-number">10.13</span> Simulating directional gene flow</a></li>
+  <li><a href="#sec-gravity-3d" id="toc-sec-gravity-3d" class="nav-link" data-scroll-target="#sec-gravity-3d"><span class="header-section-number">10.14</span> Extending the map: a ray-traced source-sink surface</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">10.15</span> Without Pipes</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.16</span> Summary</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10.17</span> References</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -303,7 +309,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-genetic-gravity" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-genetic-gravity" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -334,8 +340,8 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The code below is written as pipelines, with each function on its own line. Every gstudio function takes its data as the first argument, so the same calls also work in the older style, with options such as <code>stratum =</code> passed as arguments; those versions are collected at the end, under <em>Without Pipes</em>.</p>
-<section id="the-model-in-brief" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="the-model-in-brief"><span class="header-section-number">9.1</span> The model in brief</h2>
+<section id="the-model-in-brief" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="the-model-in-brief"><span class="header-section-number">10.1</span> The model in brief</h2>
 <p>Let <span class="math inline">\(e_{ij}\)</span> be the weight (conditional genetic distance, cGD) of the edge between populations <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, <span class="math inline">\(N(i)\)</span> the populations connected to <span class="math inline">\(i\)</span>, <span class="math inline">\(k_i = |N(i)|\)</span> its degree and <span class="math inline">\(s_i = \sum_{j \in N(i)} e_{ij}\)</span> its strength.</p>
 <p><strong>Neighbourhood weights.</strong> Population <span class="math inline">\(j\)</span>’s weight in <span class="math inline">\(i\)</span>’s neighbourhood is a Gaussian kernel over <span class="math inline">\(i\)</span>’s retained neighbours only, so by the Markov properties of the graph nothing beyond them contributes:</p>
 <p><span class="math display">\[
@@ -362,8 +368,8 @@ p_{ij} = e_{ij} \, \frac{w_{j\mid i}}{w_{j\mid i} + w_{i\mid j}}, \qquad p_{ij} 
 \]</span></p>
 <p>Being a distance, dcGD is <em>shorter</em> in the direction of gene flow. It turns the undirected graph into a directed one for downstream analyses such as isolation by graph distance.</p>
 </section>
-<section id="the-data" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">9.2</span> The data</h2>
+<section id="the-data" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">10.2</span> The data</h2>
 <p><code>gravity</code> holds genotypes from one census of an individual-based simulation: 25 populations of 100 diploids on a one-dimensional stepping stone, scored at 20 biallelic loci. Gene flow runs four times more strongly toward higher-numbered populations than back (<code>Pop01</code> is the upstream end), so the answer is known in advance. See <code>?gravity</code> for how the census was chosen.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( gravity )</span>
@@ -383,8 +389,8 @@ p_{ij} = e_{ij} \, \frac{w_{j\mid i}}{w_{j\mid i} + w_{i\mid j}}, \qquad p_{ij} 
 </div>
 </div>
 </section>
-<section id="from-genotypes-to-a-population-graph" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="from-genotypes-to-a-population-graph"><span class="header-section-number">9.3</span> From genotypes to a Population Graph</h2>
+<section id="from-genotypes-to-a-population-graph" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="from-genotypes-to-a-population-graph"><span class="header-section-number">10.3</span> From genotypes to a Population Graph</h2>
 <p><code>population_graph()</code> encodes the genotypes and builds the graph among the strata in the <code>Population</code> column (its default <code>stratum</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> gravity <span class="sc">|&gt;</span></span>
@@ -428,8 +434,8 @@ p_{ij} = e_{ij} \, \frac{w_{j\mid i}}{w_{j\mid i} + w_{i\mid j}}, \qquad p_{ij} 
 </div>
 </div>
 </section>
-<section id="neighbourhood-weights-and-edge-asymmetries" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="neighbourhood-weights-and-edge-asymmetries"><span class="header-section-number">9.4</span> Neighbourhood weights and edge asymmetries</h2>
+<section id="neighbourhood-weights-and-edge-asymmetries" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="neighbourhood-weights-and-edge-asymmetries"><span class="header-section-number">10.4</span> Neighbourhood weights and edge asymmetries</h2>
 <p><code>neighbourhood_weights()</code> returns <span class="math inline">\(W_{ij} = w_{j\mid i}\)</span>; each row sums to one over that population’s neighbours.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> graph <span class="sc">|&gt;</span></span>
@@ -475,8 +481,8 @@ Pop05 0.374 0.377 0.004 0.208    NA</code></pre>
 </div>
 </div>
 </section>
-<section id="source-sink-scores-and-the-bandwidth" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="source-sink-scores-and-the-bandwidth"><span class="header-section-number">9.5</span> Source-sink scores and the bandwidth</h2>
+<section id="source-sink-scores-and-the-bandwidth" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="source-sink-scores-and-the-bandwidth"><span class="header-section-number">10.5</span> Source-sink scores and the bandwidth</h2>
 <p><code>source_sink_scores()</code> returns each population’s gravity, balance and <span class="math inline">\(S\)</span>, with the degree diagnostics attached.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> graph <span class="sc">|&gt;</span></span>
@@ -531,11 +537,11 @@ Pop06   Pop06 0.17201565 1.0194000  0.01939995      5</code></pre>
 </div>
 <p>Report the bandwidth and the degree share with any directional result.</p>
 </section>
-<section id="testing-for-a-directional-gradient" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="testing-for-a-directional-gradient"><span class="header-section-number">9.6</span> Testing for a directional gradient</h2>
+<section id="testing-for-a-directional-gradient" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="testing-for-a-directional-gradient"><span class="header-section-number">10.6</span> Testing for a directional gradient</h2>
 <p>Two complementary procedures test for direction. Neither permutes parts of the graph freely: <span class="math inline">\(\Delta\)</span> and <span class="math inline">\(S\)</span> inherit smooth, node-level structure from drift on the graph, and nulls that ignore it are anti-conservative.</p>
-<section id="source-sink-gradient-test" class="level3" data-number="9.6.1">
-<h3 data-number="9.6.1" class="anchored" data-anchor-id="source-sink-gradient-test"><span class="header-section-number">9.6.1</span> Source-sink gradient test</h3>
+<section id="source-sink-gradient-test" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="source-sink-gradient-test"><span class="header-section-number">10.6.1</span> Source-sink gradient test</h3>
 <p>The statistic is Spearman’s <span class="math inline">\(r(S, x)\)</span>. The null is Moran spectral randomization (Wagner &amp; Dray 2015) of <span class="math inline">\(S\)</span> on the kernel-weighted graph itself (999 randomizations by default), which reproduces the smoothness <span class="math inline">\(S\)</span> inherits from drift on the topology, and the test is two-sided. A negative <span class="math inline">\(r\)</span> places the sources at low <span class="math inline">\(x\)</span>. Because the null comes from the study’s own graph, the test keeps its nominal false-positive rate whatever the design; the design changes only its power, which falls steeply with the number of populations.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">1</span> )</span>
@@ -558,8 +564,8 @@ Bandwidth gamma = 0.5.  Sources at low values of x.</code></pre>
 </div>
 </div>
 </section>
-<section id="directional-isolation-by-graph-distance" class="level3" data-number="9.6.2">
-<h3 data-number="9.6.2" class="anchored" data-anchor-id="directional-isolation-by-graph-distance"><span class="header-section-number">9.6.2</span> Directional isolation by graph distance</h3>
+<section id="directional-isolation-by-graph-distance" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="directional-isolation-by-graph-distance"><span class="header-section-number">10.6.2</span> Directional isolation by graph distance</h3>
 <p>The second procedure asks whether modelling direction improves isolation by graph distance. It regresses all-pairs cGD on spatial separation (<span class="math inline">\(R^2_{cGD}\)</span>), then regresses all-pairs directed dcGD on separation with separate forward and reverse slopes (<span class="math inline">\(R^2_{dcGD}\)</span>, adjusted). <span class="math inline">\(\Delta R^2 = R^2_{dcGD} - R^2_{cGD} &gt; 0\)</span> means the directional description fits better; the forward-to-reverse slope ratio gives the direction and strength (below one: genetic distance accumulates more slowly downstream). This is not a nested-model test, and <span class="math inline">\(\Delta R^2 \le 0\)</span> is an absence of evidence for asymmetry, not evidence of symmetry.</p>
 <p><code>ibgd()</code> does both steps and prints each as a standard test. The default, <code>mode = "cGD"</code>, is ordinary isolation by graph distance, with a Mantel permutation test of the correlation between cGD and separation; <code>mode = "dcGD"</code> adds the directional model and reports <span class="math inline">\(\Delta R^2\)</span> with the forward and reverse slopes. It gives no p-value for <span class="math inline">\(\Delta R^2\)</span>, because the two fits are not nested.</p>
 <div class="cell">
@@ -612,8 +618,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 </section>
 </section>
-<section id="mapping-the-gravity-field" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="mapping-the-gravity-field"><span class="header-section-number">9.7</span> Mapping the gravity field</h2>
+<section id="mapping-the-gravity-field" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="mapping-the-gravity-field"><span class="header-section-number">10.7</span> Mapping the gravity field</h2>
 <p><code>gravity_field()</code> collects every population-level and edge-level quantity; <code>plot()</code> interpolates <span class="math inline">\(S\)</span> over the node positions (red = source, blue = sink) and draws an arrow on each edge from source to sink, with length proportional to <span class="math inline">\(|\Delta|\)</span>. Node placement is a drawing choice made in <code>plot()</code>; without coordinates, layouts are computed on the directed dcGD graph so that gene flow shapes the picture.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>field <span class="ot">&lt;-</span> graph <span class="sc">|&gt;</span></span>
@@ -679,8 +685,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 <p><code>gravity_surface()</code> returns the interpolated surface itself, as a data frame or a raster. For populations placed by coordinates it can also be cropped, for example to land, with <code>clip =</code>.</p>
 </section>
-<section id="default-behaviour-on-a-real-graph" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="default-behaviour-on-a-real-graph"><span class="header-section-number">9.8</span> Default behaviour on a real graph</h2>
+<section id="default-behaviour-on-a-real-graph" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="default-behaviour-on-a-real-graph"><span class="header-section-number">10.8</span> Default behaviour on a real graph</h2>
 <p>Nothing above is specific to simulated data. For an existing Population Graph the defaults give a complete picture in one line, here for <code>lopho</code>, the Population Graph of the Sonoran Desert cactus <em>Lophocereus</em>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( lopho )</span>
@@ -697,8 +703,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 </div>
 </section>
-<section id="reading-the-results" class="level2" data-number="9.9">
-<h2 data-number="9.9" class="anchored" data-anchor-id="reading-the-results"><span class="header-section-number">9.9</span> Reading the results</h2>
+<section id="reading-the-results" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="reading-the-results"><span class="header-section-number">10.9</span> Reading the results</h2>
 <p><strong>Test within a component, against an <em>a priori</em> axis.</strong> Edges, distances and scores are only defined among connected populations, so each directional test is run on one component, with an axis of flow (a refugium, a river, a prevailing wind) chosen before looking at the scores.</p>
 <p><strong>Interpreting the directional isolation comparison.</strong> The rule <span class="math inline">\(\Delta R^2 &gt; 0\)</span> only asks whether separate forward and reverse slopes improve the fit, and in small or thinly sampled graphs they often do by chance. Calibrate it for the design with <code>popgraph_null()</code>, which gives a cutoff (the 95th percentile of <span class="math inline">\(\Delta R^2\)</span> under symmetric migration) and a one-sided <span class="math inline">\(p\)</span>-value. If <span class="math inline">\(\Delta R^2\)</span> exceeds the cutoff, the directional model explains isolation better than symmetric migration would for that design, and the slope ratio gives the direction. If it is positive but below the cutoff, the improvement is no larger than symmetric migration produces by chance; if it is negative, the symmetric model suffices. Neither case is evidence of symmetric migration. Under strong drift (about 0.5 or fewer migrants per population per generation in each direction) even a calibrated cutoff fires too often, so a directional fit there is best corroborated by the source-sink test.</p>
 <p><strong>Interpreting the source-sink test.</strong> A rejection means a gradient in <span class="math inline">\(S\)</span> along <span class="math inline">\(x\)</span> beyond what drift on this graph produces. A test that does not reject is weighed against its power: with fewer than about ten populations, neither test can establish direction from one graph, and the sign of <span class="math inline">\(r(S, x)\)</span> is best reported as a description. A large degree share, or a fragmented graph, means too few individuals per population for the degree-neutral bandwidth to remove the effect of degree; the calibrated isolation comparison is then the more reliable test.</p>
@@ -706,12 +712,12 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 <p><strong>What <span class="math inline">\(S\)</span> is and is not.</strong> <span class="math inline">\(S\)</span> measures the relative influence of populations on standing conditional genetic structure. It is not a migration rate, and a genetic sink is not a demographic sink in the sense of Pulliam (1988). An isolated, strongly drifted population can also read as a sink, so interpret <span class="math inline">\(S\)</span> alongside within-population diversity and node degree. dcGD does not replace cGD: for ordinary, symmetric isolation by distance, cGD remains the appropriate distance.</p>
 <p><strong>A single snapshot.</strong> A sample sits at an unknown point in a system’s history. In simulations, asymmetry was hardest to detect soon after the direction of gene flow changed, easiest once the covariance structure had stabilized, and harder again as diversity was lost. At any point, a non-significant result is not evidence of symmetric migration. Because every edge is conditional on all sampled populations, unsampled populations change the topology too.</p>
 </section>
-<section id="case-study-araptus-attenuatus" class="level2" data-number="9.10">
-<h2 data-number="9.10" class="anchored" data-anchor-id="case-study-araptus-attenuatus"><span class="header-section-number">9.10</span> Case study: <em>Araptus attenuatus</em></h2>
+<section id="case-study-araptus-attenuatus" class="level2" data-number="10.10">
+<h2 data-number="10.10" class="anchored" data-anchor-id="case-study-araptus-attenuatus"><span class="header-section-number">10.10</span> Case study: <em>Araptus attenuatus</em></h2>
 <p>The same analysis applies to field data, with two additions that real samples need: tests are run within each connected component, against a hypothesis of direction stated in advance, and the directional isolation comparison is calibrated for the sampling design.</p>
 <p>Garrick et al.&nbsp;(2013) inferred two range expansions of the peninsular lineage of the bark beetle <em>Araptus attenuatus</em> out of a Pleistocene refugium near 27.5°N on the Baja California peninsula: a central group of populations expanding south and a northern group expanding north. If so, populations near the refugium should read as sources and those farther from it as sinks, and genetic distance should accumulate more slowly moving away from the refugium than toward it.</p>
-<section id="one-graph-several-components" class="level3" data-number="9.10.1">
-<h3 data-number="9.10.1" class="anchored" data-anchor-id="one-graph-several-components"><span class="header-section-number">9.10.1</span> One graph, several components</h3>
+<section id="one-graph-several-components" class="level3" data-number="10.10.1">
+<h3 data-number="10.10.1" class="anchored" data-anchor-id="one-graph-several-components"><span class="header-section-number">10.10.1</span> One graph, several components</h3>
 <p>The Population Graph is estimated from all peninsular sites with at least four beetles; <code>decorate = TRUE</code> adds each site’s mean coordinates to its node.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
@@ -745,8 +751,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 <p>The components recapitulate the regional populations of Garrick et al. (2013): a central group, a northern group, and two southern dyads, which carry no directional information.</p>
 </section>
-<section id="sec-gravity-map" class="level3" data-number="9.10.2">
-<h3 data-number="9.10.2" class="anchored" data-anchor-id="sec-gravity-map"><span class="header-section-number">9.10.2</span> Mapping the surface on land</h3>
+<section id="sec-gravity-map" class="level3" data-number="10.10.2">
+<h3 data-number="10.10.2" class="anchored" data-anchor-id="sec-gravity-map"><span class="header-section-number">10.10.2</span> Mapping the surface on land</h3>
 <p>At the degree-neutral bandwidth, <code>plot()</code> draws the gravity field at the sites’ coordinates, which <code>decorate = TRUE</code> stored in the graph. The source-sink scores are interpolated onto a raster, and two choices decide how that raster appears: where it is cropped, and whether the Population Graph is drawn over it.</p>
 <p>The base map is a grey outline of the land from Natural Earth (<code>rnaturalearth</code>). The 1:10m coastline (<code>scale = "large"</code>) resolves the islands and lagoons; it comes from <code>rnaturalearthhires</code>, which is installed from <a href="https://ropensci.r-universe.dev" class="uri">https://ropensci.r-universe.dev</a>, and <code>scale = "medium"</code> needs only <code>rnaturalearthdata</code>.</p>
 <div class="cell">
@@ -779,8 +785,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 <span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>beetle_field <span class="ot">&lt;-</span> mapped <span class="sc">|&gt;</span></span>
 <span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gravity_field</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="with-the-topology" class="level4" data-number="9.10.2.1">
-<h4 data-number="9.10.2.1" class="anchored" data-anchor-id="with-the-topology"><span class="header-section-number">9.10.2.1</span> With the topology</h4>
+<section id="with-the-topology" class="level4" data-number="10.10.2.1">
+<h4 data-number="10.10.2.1" class="anchored" data-anchor-id="with-the-topology"><span class="header-section-number">10.10.2.1</span> With the topology</h4>
 <p>By default the graph is drawn over the surface. <code>clip_to_base = TRUE</code> crops the raster to the polygons of the base map, and <code>grid_n = 400</code> makes it fine enough to follow the coastline. The site labels are added with <code>ggrepel</code>, at the node positions returned by <code>plot_nodes()</code>, because the central sites are close together.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>refuge <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
@@ -832,8 +838,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 <p>Because <span class="math inline">\(S\)</span> sums to zero within a component, each component is interpolated from its own sites, and colours on the two sides of the grey boundary line are not comparable. <code>boundary = FALSE</code> leaves the line out.</p>
 </section>
-<section id="without-the-topology" class="level4" data-number="9.10.2.2">
-<h4 data-number="9.10.2.2" class="anchored" data-anchor-id="without-the-topology"><span class="header-section-number">9.10.2.2</span> Without the topology</h4>
+<section id="without-the-topology" class="level4" data-number="10.10.2.2">
+<h4 data-number="10.10.2.2" class="anchored" data-anchor-id="without-the-topology"><span class="header-section-number">10.10.2.2</span> Without the topology</h4>
 <p><code>show_graph = FALSE</code> leaves out the edges, arrows, nodes and labels. The surface, its contours and the boundary are exactly the same, on the same colour scale, and nothing hides the gradient:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>beetle_field <span class="sc">|&gt;</span></span>
@@ -854,8 +860,8 @@ Pop04 0.284 0.275 0.041 0.000</code></pre>
 </div>
 <p>Between the two, <code>graph_alpha</code> fades the graph rather than removing it, as a whole (<code>graph_alpha = 0.35</code>) or by part (<code>graph_alpha = c( nodes = 0.5, edges = 0.35, arrows = 0 )</code>).</p>
 </section>
-<section id="the-cropped-raster" class="level4" data-number="9.10.2.3">
-<h4 data-number="9.10.2.3" class="anchored" data-anchor-id="the-cropped-raster"><span class="header-section-number">9.10.2.3</span> The cropped raster</h4>
+<section id="the-cropped-raster" class="level4" data-number="10.10.2.3">
+<h4 data-number="10.10.2.3" class="anchored" data-anchor-id="the-cropped-raster"><span class="header-section-number">10.10.2.3</span> The cropped raster</h4>
 <p>Cropping happens in two steps. First, the surface of each component fills the convex hull of its sites plus a margin (<code>mask = "hull"</code>, the default; <code>mask_dist</code> sets the margin). A hull drawn around sites on a narrow peninsula crosses open water, so the second step keeps only the cells on land. <code>gravity_surface()</code> returns the raster itself, and its <code>clip</code> argument takes the land polygons directly; as a data frame the two steps can be compared side by side:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>hull <span class="ot">&lt;-</span> beetle_field <span class="sc">|&gt;</span></span>
@@ -909,11 +915,11 @@ max value   :  0.340195</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>( S_land, <span class="st">"arapat_S.tif"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The Visualization chapter (<a href="visualization.html" class="quarto-xref"><span>Chapter 12</span></a>) builds a fuller base map with labels and a north arrow, and <a href="#sec-gravity-3d" class="quarto-xref"><span>Section 9.14</span></a> renders this surface in relief.</p>
+<p>The Visualization chapter (<a href="visualization.html" class="quarto-xref"><span>Chapter 13</span></a>) builds a fuller base map with labels and a north arrow, and <a href="#sec-gravity-3d" class="quarto-xref"><span>Section 10.14</span></a> renders this surface in relief.</p>
 </section>
 </section>
-<section id="the-axis-distance-from-the-refugium" class="level3" data-number="9.10.3">
-<h3 data-number="9.10.3" class="anchored" data-anchor-id="the-axis-distance-from-the-refugium"><span class="header-section-number">9.10.3</span> The axis: distance from the refugium</h3>
+<section id="the-axis-distance-from-the-refugium" class="level3" data-number="10.10.3">
+<h3 data-number="10.10.3" class="anchored" data-anchor-id="the-axis-distance-from-the-refugium"><span class="header-section-number">10.10.3</span> The axis: distance from the refugium</h3>
 <p>Position along the peninsula is the first principal axis of the site coordinates (in km), and each site’s distance from the refugium, <span class="math inline">\(d_i\)</span>, is measured along it. A pair of sites is <em>forward</em> when <span class="math inline">\(j\)</span> lies farther from the refugium than <span class="math inline">\(i\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">V</span>( beetles )<span class="sc">$</span>name</span>
@@ -928,8 +934,8 @@ max value   :  0.340195</code></pre>
 <span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>d        <span class="ot">&lt;-</span> <span class="fu">abs</span>( along <span class="sc">-</span> refugium )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="testing-each-expansion-within-its-component" class="level3" data-number="9.10.4">
-<h3 data-number="9.10.4" class="anchored" data-anchor-id="testing-each-expansion-within-its-component"><span class="header-section-number">9.10.4</span> Testing each expansion within its component</h3>
+<section id="testing-each-expansion-within-its-component" class="level3" data-number="10.10.4">
+<h3 data-number="10.10.4" class="anchored" data-anchor-id="testing-each-expansion-within-its-component"><span class="header-section-number">10.10.4</span> Testing each expansion within its component</h3>
 <p>A small helper runs both tests on one component: the source-sink gradient test with <span class="math inline">\(d\)</span> as the covariate, and the directional isolation comparison with separation <span class="math inline">\(|d_i - d_j|\)</span> and forward pairs moving away from the refugium. The hypothesis predicts <span class="math inline">\(r(S, d) &lt; 0\)</span> (sources near the refugium), <span class="math inline">\(\Delta R^2 &gt; 0\)</span> and a forward-to-reverse slope ratio below one.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>membership <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">components</span>( beetles )<span class="sc">$</span>membership</span>
@@ -1052,8 +1058,8 @@ No p-value: the fits are not nested (see ?ibgd); corroborate with source_sink_te
 <p>Here symmetric isolation by distance is strong, and separate slopes do not improve on it: distance accumulates at about the same rate in both directions. With nine sites the source-sink test has little power, so this is weak evidence about direction either way.</p>
 </section>
 </section>
-<section id="is-the-design-adequate-calibrating-the-tests" class="level2" data-number="9.11">
-<h2 data-number="9.11" class="anchored" data-anchor-id="is-the-design-adequate-calibrating-the-tests"><span class="header-section-number">9.11</span> Is the design adequate? Calibrating the tests</h2>
+<section id="is-the-design-adequate-calibrating-the-tests" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="is-the-design-adequate-calibrating-the-tests"><span class="header-section-number">10.11</span> Is the design adequate? Calibrating the tests</h2>
 <p>How often the directional tests point somewhere by chance depends on the sampling design: the number of populations, the individuals in each, and the loci. <code>popgraph_diagnostics()</code> summarizes the design of the central component and flags the common problems:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>central_sites <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">V</span>( central )<span class="sc">$</span>name</span>
@@ -1132,8 +1138,8 @@ Reference
 </div>
 </div>
 <p>Under symmetric migration with this design, <span class="math inline">\(\Delta R^2 &gt; 0\)</span> arises in a large fraction of the null data sets, so the observed value alone would mean little; against the calibrated cutoff, the southward expansion is significant. Because the null depends on its migration model, check the cutoff’s sensitivity to <code>Ne</code>, <code>ngen</code> and the kernel (for example a two-dimensional, great-circle <code>kernel_distance</code>).</p>
-<section id="designing-a-study" class="level3" data-number="9.11.1">
-<h3 data-number="9.11.1" class="anchored" data-anchor-id="designing-a-study"><span class="header-section-number">9.11.1</span> Designing a study</h3>
+<section id="designing-a-study" class="level3" data-number="10.11.1">
+<h3 data-number="10.11.1" class="anchored" data-anchor-id="designing-a-study"><span class="header-section-number">10.11.1</span> Designing a study</h3>
 <ul>
 <li><strong>Individuals per population.</strong> Each edge is estimated from the variation <em>within</em> the populations it joins. The allocation that is optimal for estimating differentiation (about <span class="math inline">\(1/\Phi\)</span> individuals per population; Falconer 1981, <code>optimal_sampling()</code>) is too thin for a Population Graph. Aim for roughly five expected heterozygotes per locus in each population (<span class="math inline">\(n_i H_S \gtrsim 5\)</span>; about 30 individuals at moderate diversity); with ten, about half of simulated graphs fragment.</li>
 <li><strong>Populations.</strong> Once each is adequately sampled, more populations raise the power of the source-sink test. With fewer than about ten, neither test establishes direction from one graph.</li>
@@ -1147,28 +1153,28 @@ Reference
 </div>
 </section>
 </section>
-<section id="data-quality-information-loss" class="level2" data-number="9.12">
-<h2 data-number="9.12" class="anchored" data-anchor-id="data-quality-information-loss"><span class="header-section-number">9.12</span> Data quality: information loss</h2>
+<section id="data-quality-information-loss" class="level2" data-number="10.12">
+<h2 data-number="10.12" class="anchored" data-anchor-id="data-quality-information-loss"><span class="header-section-number">10.12</span> Data quality: information loss</h2>
 <p>As loci fix, graphs are estimated from fewer informative loci, which inflates <span class="math inline">\(|\Delta|\)</span> whatever the direction of gene flow. <code>locus_subsample_null()</code> rebuilds the graph from random subsets of polymorphic loci, to show how much <span class="math inline">\(|\Delta|\)</span> information loss alone can produce at a given level of polymorphism:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">locus_subsample_null</span>( <span class="at">k =</span> <span class="fu">c</span>( <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">6</span> ), <span class="at">nsub =</span> <span class="dv">3</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="simulating-directional-gene-flow" class="level2" data-number="9.13">
-<h2 data-number="9.13" class="anchored" data-anchor-id="simulating-directional-gene-flow"><span class="header-section-number">9.13</span> Simulating directional gene flow</h2>
-<p>The <code>gravity</code> data come from an individual-based simulation of a directional stepping stone. <a href="simulation.html" class="quarto-xref"><span>Chapter 10</span></a> builds that simulation from scratch with <code>make_populations()</code>, <code>migration_matrix( model = "stepping_stone_1d_asym" )</code> and <code>simulate_pop()</code>, and follows the Population Graph and the source-sink scores through a symmetric burn-in and three forward scenarios.</p>
+<section id="simulating-directional-gene-flow" class="level2" data-number="10.13">
+<h2 data-number="10.13" class="anchored" data-anchor-id="simulating-directional-gene-flow"><span class="header-section-number">10.13</span> Simulating directional gene flow</h2>
+<p>The <code>gravity</code> data come from an individual-based simulation of a directional stepping stone. <a href="simulation.html" class="quarto-xref"><span>Chapter 11</span></a> builds that simulation from scratch with <code>make_populations()</code>, <code>migration_matrix( model = "stepping_stone_1d_asym" )</code> and <code>simulate_pop()</code>, and follows the Population Graph and the source-sink scores through a symmetric burn-in and three forward scenarios.</p>
 </section>
-<section id="sec-gravity-3d" class="level2" data-number="9.14">
-<h2 data-number="9.14" class="anchored" data-anchor-id="sec-gravity-3d"><span class="header-section-number">9.14</span> Extending the map: a ray-traced source-sink surface</h2>
-<p>A flat map shows the sign of <span class="math inline">\(S\)</span> by colour, but the shape of the surface, its ramps, saddles and basins, is easier to see in relief. <code>gstudio</code> does not draw in three dimensions, and does not need to: <code>gravity_surface()</code> returns the surface and <code>gravity_field()</code> the directions, and any renderer can take it from there. <a href="#fig-gravity-3d" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> does so with <a href="https://www.rayshader.com"><code>rayshader</code></a> and <code>ggplot2</code>, from the same beetles as <a href="#sec-gravity-map" class="quarto-xref"><span>Section 9.10.2</span></a>.</p>
+<section id="sec-gravity-3d" class="level2" data-number="10.14">
+<h2 data-number="10.14" class="anchored" data-anchor-id="sec-gravity-3d"><span class="header-section-number">10.14</span> Extending the map: a ray-traced source-sink surface</h2>
+<p>A flat map shows the sign of <span class="math inline">\(S\)</span> by colour, but the shape of the surface, its ramps, saddles and basins, is easier to see in relief. <code>gstudio</code> does not draw in three dimensions, and does not need to: <code>gravity_surface()</code> returns the surface and <code>gravity_field()</code> the directions, and any renderer can take it from there. <a href="#fig-gravity-3d" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> does so with <a href="https://www.rayshader.com"><code>rayshader</code></a> and <code>ggplot2</code>, from the same beetles as <a href="#sec-gravity-map" class="quarto-xref"><span>Section 10.10.2</span></a>.</p>
 <div id="fig-gravity-3d" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Oblique three-dimensional view of the Baja California peninsula.  The source-sink surface rises in red over the central sites and falls to blue in the south, with a network of labelled sites and arrows above it.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gravity-3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="media/gravity-source-sink-3d.png" class="img-fluid figure-img" alt="Oblique three-dimensional view of the Baja California peninsula.  The source-sink surface rises in red over the central sites and falls to blue in the south, with a network of labelled sites and arrows above it.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gravity-3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, with the Population Graph floating above it. Height and colour are the interpolated <span class="math inline">\(S\)</span> (red, source; blue, sink), with contours every 0.05 and a heavier line at <span class="math inline">\(S = 0\)</span>. Arrows point from source to sink, edges are wider for larger <span class="math inline">\(|\Delta|\)</span>, and drop lines mark where each site is.
+Figure&nbsp;10.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, with the Population Graph floating above it. Height and colour are the interpolated <span class="math inline">\(S\)</span> (red, source; blue, sink), with contours every 0.05 and a heavier line at <span class="math inline">\(S = 0\)</span>. Arrows point from source to sink, edges are wider for larger <span class="math inline">\(|\Delta|\)</span>, and drop lines mark where each site is.
 </figcaption>
 </figure>
 </div>
@@ -1194,7 +1200,7 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The script is an example and not part of <code>gstudio</code>, and it is <strong>not run</strong> when this book is built; <a href="#fig-gravity-3d" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> is a saved image.</p>
+<p>The script is an example and not part of <code>gstudio</code>, and it is <strong>not run</strong> when this book is built; <a href="#fig-gravity-3d" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> is a saved image.</p>
 <p><strong>Packages.</strong> Beyond <code>gstudio</code> and the packages it installs, you need:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1232,7 +1238,7 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 </table>
 <p>The last is not on CRAN; the top of the script has the lines that install them all.</p>
 <p><strong>Time and memory.</strong> The figure took about one minute and 9 GB of memory on an Apple M4 Max laptop. Work small while choosing a view: <code>size = c( 900, 750 )</code> with <code>nx &lt;- 300</code> took 20 seconds and 2.4 GB.</p>
-<p><strong>Complexity.</strong> An oblique view has costs that a map does not: some ground is hidden, distances and angles are foreshortened, and values cannot be read off by position. Use it to show the shape of a surface, and the flat map of <a href="#sec-gravity-map" class="quarto-xref"><span>Section 9.10.2</span></a> to read it.</p>
+<p><strong>Complexity.</strong> An oblique view has costs that a map does not: some ground is hidden, distances and angles are foreshortened, and values cannot be read off by position. Use it to show the shape of a surface, and the flat map of <a href="#sec-gravity-map" class="quarto-xref"><span>Section 10.10.2</span></a> to read it.</p>
 </div>
 </div>
 <p>Four things about the picture are not data. The outer walls are where the surface was clipped. The step between the components is meaningless, since <span class="math inline">\(S\)</span> is not comparable across it. The height of the network above the surface is constant, and its arcs only keep it clear of the terrain. And the surface is <em>smoothed</em>: it spans -0.49 to 0.34, where the sites’ own scores span -0.78 to 0.49. Direction comes from each edge and not from the surface, so an arrow may point uphill, as 4 of the 32 edges do here (2 of them also by the sites’ own scores), all with a small <span class="math inline">\(|\Delta|\)</span> (at most 0.13).</p>
@@ -1241,8 +1247,8 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
      website includes it at the end of docs/genetic-gravity.qmd and follows it
      with the case-study calls. -->
 </section>
-<section id="without-pipes" class="level2" data-number="9.15">
-<h2 data-number="9.15" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">9.15</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="10.15">
+<h2 data-number="10.15" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">10.15</span> Without Pipes</h2>
 <p>The pipelines above are the recommended style. Every call also works with its options passed as arguments, without dplyr; these are the equivalents of the steps above, shown here but not run:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( gravity ), <span class="at">groups =</span> gravity<span class="sc">$</span>Population )</span>
@@ -1323,8 +1329,8 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 <!-- Shared closing sections of the genetic gravity walkthrough (see
      genetic_gravity_body.Rmd). -->
 </section>
-<section id="summary" class="level2" data-number="9.16">
-<h2 data-number="9.16" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.16</span> Summary</h2>
+<section id="summary" class="level2" data-number="10.16">
+<h2 data-number="10.16" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.16</span> Summary</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1389,8 +1395,8 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 </table>
 <p>Use <span class="math inline">\(\gamma = 1/2\)</span> for inferring direction and <span class="math inline">\(\gamma = 1\)</span> for describing connectivity, test within components against an <em>a priori</em> axis, calibrate <span class="math inline">\(\Delta R^2\)</span> for the design, and report the degree share with every directional analysis.</p>
 </section>
-<section id="references" class="level2" data-number="9.17">
-<h2 data-number="9.17" class="anchored" data-anchor-id="references"><span class="header-section-number">9.17</span> References</h2>
+<section id="references" class="level2" data-number="10.17">
+<h2 data-number="10.17" class="anchored" data-anchor-id="references"><span class="header-section-number">10.17</span> References</h2>
 <p>DiLeo MF, Siu JC, Rhodes MK, López-Villalobos A, Redwine A, Ksiazek K, Dyer RJ (2014) The gravity of pollination: integrating at-site features into spatial analysis of contemporary pollen movement. <em>Molecular Ecology</em> <strong>23</strong>. https://doi.org/10.1111/mec.12839</p>
 <p>Dyer RJ (2026) Genetic gravity: extracting the direction of gene flow from Population Graphs. <em>bioRxiv</em>. https://doi.org/10.64898/2026.11.28.769910</p>
 <p>Dyer RJ, Nason JD (2004) Population Graphs: the graph theoretic shape of genetic structure. <em>Molecular Ecology</em> <strong>13</strong>: 1713–1727.</p>
@@ -1863,12 +1869,12 @@ Figure&nbsp;9.1: Source-sink surface of <em>Araptus attenuatus</em> in relief, w
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./population-graphs.html" class="pagination-link" aria-label="Population Graphs">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./simulation.html" class="pagination-link" aria-label="Individual-Based Simulation">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
