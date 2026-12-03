@@ -17,8 +17,8 @@ The `genetic_structure()` function dispatches to specific structure estimators b
 | Mode | Statistic | Description |
 |------|-----------|-------------|
 | `"Gst"` | Nei's Gst | Proportion of total diversity among populations |
-| `"Gst_prime"` | Hedrick's G'st | Gst corrected for marker diversity |
-| `"Dest"` | Jost's D | True differentiation measure |
+| `"Gst_prime"` | Hedrick's G'st | Gst rescaled by its maximum given Hs |
+| `"Dest"` | Jost's D | Allelic differentiation among strata |
 | `"Fst"` | Wright's Fst | Fixation index |
 | `"PhiST"` | Excoffier's Phi_ST | AMOVA of squared distances among individuals |
 | `"PhiFT"` | TwoGener Phi_FT | Differentiation of pollen pools among mothers |
@@ -34,23 +34,59 @@ arapat |>
 
 The output provides per-locus estimates plus a multilocus estimate (last row). Every mode returns the same columns, `Locus`, the estimate (named `Gst`, `Gst_prime`, `Dest` or `Fst`), `Hs` and `Ht` (plus `p.value` when you ask for permutations, below), and the `Multilocus` row reports mean `Hs` and `Ht` across loci. For `Gst` and `Fst` the multilocus estimate is 1 - mean(Hs)/mean(Ht), following Culley et al. (2002); for `Gst_prime` and `Dest` it is, by default, the same estimator applied to mean(Hs) and mean(Ht) (see [How the estimates are computed](#how-the-estimates-are-computed)). Monomorphic loci have no estimate (`NA`).
 
-## Hedrick's Correction
+## Within-population heterozygosity limits Gst
 
-For highly polymorphic markers, `Gst` is constrained to small values. Hedrick's correction accounts for this:
+*What actually matters is within-population heterozygosity (H~S~).* G~ST~ can never exceed roughly 1 − H~S~. The exact ceiling, (k − 1)(1 − H~S~) / (k − 1 + H~S~) for k strata (Hedrick 2005), also depends on the number of populations. When sites are highly heterozygous, G~ST~ stays small even if they share no alleles at all.
+
+Microsatellites with many alleles usually have high H~S~, so allele count is a reasonable stand-in, but it is the heterozygosity that sets the limit. G′~ST~ (Hedrick 2005) rescales G~ST~ by that ceiling, and D~est~ (Jost 2008) measures allelic differentiation directly. When H~S~ is low the ceiling hardly matters, and G~ST~ and G′~ST~ come out similar.
+
+The three *Araptus attenuatus* lineages (`Species`) show this, including a case where allele count would mislead you:
+
+```{r}
+k <- 3
+gst <- arapat |>
+  genetic_structure( stratum = "Species", mode = "Gst" )
+gst_prime <- arapat |>
+  genetic_structure( stratum = "Species", mode = "Gst_prime" )
+alleles <- arapat |>
+  frequencies( stratum = "Species" ) |>
+  filter( Frequency > 0 ) |>
+  count( Locus, Stratum ) |>
+  group_by( Locus ) |>
+  summarize( Alleles = paste( range( n ), collapse = "-" ) )
+
+data.frame( Locus = gst$Locus,
+            Hs = gst$Hs,
+            Gst = gst$Gst,
+            Gst_max = ( k - 1 ) * ( 1 - gst$Hs ) / ( k - 1 + gst$Hs ),
+            Gst_prime = gst_prime$Gst_prime ) |>
+  inner_join( alleles, by = "Locus" ) |>
+  relocate( Alleles, .after = Locus ) |>
+  arrange( Hs ) |>
+  mutate( across( Hs:Gst_prime, \( v ) round( v, 3 ) ) )
+```
+
+- **ZMP** (1--2 alleles per lineage): H~S~ is low and far from the ceiling, so G~ST~ and G′~ST~ are close.
+- **MP20** (4--10 alleles): high H~S~ caps G~ST~ at about 0.28, so the lineages look much less differentiated than they are. G′~ST~ is near 1.
+- **ATPS** (4--6 alleles): H~S~ is modest, but G~ST~ is already at its ceiling because the lineages are nearly fixed for different alleles, so rescaling still makes a large difference.
+
+ATPS shows why allele count alone is a poor guide.
 
 ```{r}
 arapat |>
   genetic_structure( stratum = "Species", mode = "Gst_prime" )
-```
-
-## Jost's D
-
-An alternative differentiation measure that is independent of within-population diversity:
-
-```{r}
 arapat |>
   genetic_structure( stratum = "Species", mode = "Dest" )
 ```
+
+## Choosing an estimator
+
+Pick the estimator by the question, not by the locus.
+
+- **G~ST~ / F~ST~** (`"Gst"`, `"Fst"`) describe the balance of drift and migration. They are the ones tied to population-genetic models such as N~e~m (Whitlock 2011).
+- **D~est~ / G′~ST~** (`"Dest"`, `"Gst_prime"`) describe how different the allele pools are (allelic differentiation). They suit the question "how distinct are these groups?"
+
+Using G′~ST~ for some loci and G~ST~ for others would put values on different scales, and the multilocus summary would mean nothing. Meirmans & Hedrick (2011) recommend computing both kinds on every locus and reporting them side by side, as in the table above.
 
 ## How the estimates are computed
 

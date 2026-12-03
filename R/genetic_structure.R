@@ -9,8 +9,9 @@
 #' \describe{
 #'  \item{Fst}{Wright's Fst parameter based upon variance in allele frequencies}
 #'  \item{Gst}{Nei's Gst parameter}
-#'  \item{Gst_prime}{Hedrick's (2005) standardized Gst' for diverse loci}
-#'  \item{Dest}{Jost's (2008) D_est differentiation estimate}
+#'  \item{Gst_prime}{Hedrick's (2005) standardized Gst': Gst divided by its
+#'   maximum given Hs (see \emph{Within-population heterozygosity limits Gst})}
+#'  \item{Dest}{Jost's (2008) D_est, a measure of allelic differentiation}
 #'  \item{PhiST}{Phi_ST from an analysis of molecular variance (AMOVA; Excoffier
 #'   et al. 1992) of the squared AMOVA distances among individuals (Smouse &
 #'   Peakall 1999), the same distances as \code{genetic_distance(mode = "AMOVA")}}
@@ -79,7 +80,32 @@
 #'  every pair of strata.  For \code{PhiST} and \code{PhiFT} the distances (and,
 #'  for \code{PhiFT}, the gametes and allele frequencies) come from the whole
 #'  sample, so each pair is a sub-analysis of the global one.
-#' @section Gst, Gst_prime and Dest: estimators and assumptions:
+#' @section Within-population heterozygosity limits Gst:
+#'  What sets the scale of Gst is the within-stratum heterozygosity Hs, not the
+#'  number of alleles.  Gst can never exceed roughly 1 - Hs; for k strata the
+#'  ceiling is (k - 1)(1 - Hs) / (k - 1 + Hs) (Hedrick 2005).  When strata are
+#'  highly heterozygous, Gst stays small even if they share no alleles at all.
+#'  Loci with many alleles usually have high Hs, so allele count is a
+#'  reasonable stand-in, but a locus with modest Hs whose strata are nearly
+#'  fixed for different alleles is also at its ceiling.  Gst_prime rescales Gst
+#'  by the ceiling, and Dest measures allelic differentiation directly.  When
+#'  Hs is low the ceiling hardly matters and Gst and Gst_prime are similar.
+#'  For the three \code{arapat} lineages (\code{stratum = "Species"}), ZMP
+#'  (Hs 0.17) has Gst 0.155 and Gst_prime 0.204; MP20 (Hs 0.63) has Gst 0.282
+#'  but Gst_prime 0.992; and ATPS (Hs 0.30, only 4-6 alleles per lineage) has
+#'  Gst 0.604, already at its ceiling, and Gst_prime 0.990.
+#'
+#' @section Choosing an estimator:
+#'  Choose the estimator by the question, not by the locus.  Gst and Fst
+#'  describe the balance of drift and migration and are the ones tied to
+#'  population-genetic models such as Ne m (Whitlock 2011).  Dest and
+#'  Gst_prime describe how different the allele pools are, and suit the
+#'  question "how distinct are these groups?".  Mixing them (Gst_prime for some
+#'  loci, Gst for others) puts values on different scales and makes the
+#'  multilocus summary meaningless.  Meirmans & Hedrick (2011) recommend
+#'  computing both kinds on every locus and reporting them side by side.
+#'
+#' @section Gst, Gst_prime and Dest (estimators and assumptions):
 #'  All three statistics are built from the same two quantities, computed
 #'  separately for every locus.
 #'
@@ -207,6 +233,9 @@
 #'
 #'  Nei M, Chesser RK (1983) Estimation of fixation indices and gene diversities.
 #'  \emph{Annals of Human Genetics} \strong{47}: 253-259.
+#'
+#'  Whitlock MC (2011) G'ST and D do not replace FST.  \emph{Molecular Ecology}
+#'  \strong{20}: 1083-1091.
 #' @export
 #' @examples
 #'  AA <- locus( c("A","A") )

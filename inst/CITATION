@@ -21,3 +21,13 @@ bibentry(
   doi = "10.1111/j.1755-0998.2008.02384.x",
   textVersion = "Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. Molecular Ecology Resources, 9, 110-113. https://doi.org/10.1111/j.1755-0998.2008.02384.x"
 )
+
+bibentry(
+  bibtype = "Article",
+  title = "Genetic Gravity: Extracting the Direction of Gene Flow from Population Graphs",
+  author = person(given = c("Rodney", "J."), family = "Dyer"),
+  journal = "bioRxiv",
+  year = "2026",
+  doi = "10.64898/2026.11.28.769910",
+  textVersion = "Dyer, R. J. (2026). Genetic Gravity: Extracting the direction of gene flow from Population Graphs. bioRxiv. https://doi.org/10.64898/2026.11.28.769910"
+)
