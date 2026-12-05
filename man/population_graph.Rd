@@ -13,7 +13,7 @@ population_graph(
 )
 }
 \arguments{
-\item{x}{A \code{data.frame} with \code{locus} objects}
+\item{x}{A \code{data.frame} with \code{locus} objects, or a \code{genotype_matrix} (its own stratum is used)}
 
 \item{stratum}{The stratum column to use as the Node designation (default="Population").}
 

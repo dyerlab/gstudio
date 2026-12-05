@@ -72,12 +72,12 @@ test_that("m = 0: every individual stays in their original population", {
 })
 
 test_that("simulate_pop with 4-pop island maintains constant population sizes", {
-  # Verifies that the migrate() fix + simulate_pop's resampling maintains N per pop
+  # Verifies that every population keeps its size after migration and mating
   set.seed(7)
   pop <- .make_migpop(c("A", "B", "C", "D"), n = 20)
   mat  <- migration_matrix(c("A", "B", "C", "D"), model = "island", m = 0.2)
   evt  <- migration_event(mat, start = 1)
-  result <- simulate_pop(pop, ngen = 5, migration = evt, verbose = FALSE)
+  result <- simulate_pop(pop, mating = "wright_fisher", ngen = 5, migration = evt, verbose = FALSE)
   expect_equal(nrow(result), 80)
   for (p in c("A", "B", "C", "D"))
     expect_equal(sum(result$Population == p), 20, label = paste("pop", p, "size"))
@@ -88,7 +88,7 @@ test_that("simulate_pop with 1D stepping stone maintains constant population siz
   pop <- .make_migpop(paste0("P", 1:5), n = 20)
   mat  <- migration_matrix(paste0("P", 1:5), model = "stepping_stone_1d", m = 0.1)
   evt  <- migration_event(mat, start = 1)
-  result <- simulate_pop(pop, ngen = 5, migration = evt, verbose = FALSE)
+  result <- simulate_pop(pop, mating = "wright_fisher", ngen = 5, migration = evt, verbose = FALSE)
   expect_equal(nrow(result), 100)
   for (p in paste0("P", 1:5))
     expect_equal(sum(result$Population == p), 20, label = paste("pop", p, "size"))
@@ -101,7 +101,7 @@ test_that("simulate_pop with 2D stepping stone maintains constant population siz
   mat  <- migration_matrix(9, model = "stepping_stone_2d", m = 0.2, nr = 3, nc = 3)
   colnames(mat) <- rownames(mat) <- pnames
   evt  <- migration_event(mat, start = 1)
-  result <- simulate_pop(pop, ngen = 5, migration = evt, verbose = FALSE)
+  result <- simulate_pop(pop, mating = "wright_fisher", ngen = 5, migration = evt, verbose = FALSE)
   expect_equal(nrow(result), 180)
   for (p in pnames)
     expect_equal(sum(result$Population == p), 20, label = paste("pop", p, "size"))
@@ -115,4 +115,14 @@ test_that( "migrate() checks its input", {
   M <- matrix( 2, 3, 3, dimnames = list( c( "P1", "P2", "P3" ),
                                          c( "P1", "P2", "P3" ) ) )
   expect_error( migrate( df, m = M ), "as a rate" )
+})
+
+
+test_that( "a migration matrix still works when one population is left", {
+  df <- data.frame( Population = rep( "A", 5 ), ID = 1:5 )
+  M <- matrix( c( 0.9, 0.1, 0.1, 0.9 ), 2, 2,
+               dimnames = list( c( "A", "B" ), c( "A", "B" ) ) )
+  out <- migrate( df, m = M )
+  expect_equal( nrow( out ), 5 )
+  expect_true( all( out$Population == "A" ) )
 })

@@ -3,7 +3,7 @@
 #' This function is a convenience function that wraps together the subset_loci() (potentially)
 #'   function with the popgraph() function (and translations from genotypes to
 #'   multivariate data).
-#' @param x A \code{data.frame} with \code{locus} objects
+#' @param x A \code{data.frame} with \code{locus} objects, or a \code{genotype_matrix} (its own stratum is used)
 #' @param stratum The stratum column to use as the Node designation (default="Population").
 #' @param numLoci If not \code{NULL} then how many randomly selected loci (fewer than the total)
 #'   to use in the estimation.
@@ -28,6 +28,12 @@
 #' igraph::vertex_attr_names(g)
 
 population_graph <- function( x, stratum="Population", numLoci=NULL, decorate=FALSE, ...) {
+  if( inherits( x, "genotype_matrix" ) ) {
+    if( is.null( numLoci ) && !isTRUE( decorate ) )
+      return( popgraph( to_mv( x ), as.factor( x$strata ), ... ) )
+    stratum <- x$stratum
+    x <- as.data.frame( x )
+  }
   if( !is(x,"data.frame")){
     stop("Must pass a data.frame object to this function.")
   }

@@ -1,7 +1,12 @@
 #' Produce the next generation but allow for some level of selfing.
 #'
-#' Each adult is the mother of one mating; a fraction \code{s} of the
-#'  matings are selfed and the rest are with a random father.  Every
+#' Each row of \code{data} is the mother of one mating, so the caller sets
+#'  family sizes by how the table of mothers is built (a row listed twice
+#'  is the mother of two matings).  Each mating is selfed with probability
+#'  \code{s}; the others are with a father taken from \code{fathers}, row
+#'  for row, or, when \code{fathers} is not given, from a random
+#'  permutation of the rows of \code{data} that pairs no row with itself,
+#'  so a mating is selfed only with probability \code{s}.  Every
 #'  mating produces \code{N} offspring, each receiving one random allele
 #'  from each parent at every locus (independent segregation).  The result
 #'  is the same as calling \code{mate()} on the mating pairs, but all loci
@@ -10,10 +15,16 @@
 #' @param data A \code{data.frame} containing individuals with objects of
 #'  type \code{locus}
 #' @param N The number of offspring produced by each mating (default 1).
-#' @param s The fraction of matings that are selfed.  The default, 0,
-#'  pairs each adult as a mother with a father drawn by a random
-#'  permutation of the adults, as \code{mate()} does without a father.
-#'  With \code{s > 0}, mothers and fathers are drawn with replacement.
+#' @param s The probability that a mating is selfed (default 0).  Selfing
+#'  is decided mating by mating, and the table of mothers is used as given
+#'  whatever the value of \code{s}.
+#' @param fathers An optional \code{data.frame} of fathers with the same
+#'  number of rows and the same locus columns as \code{data}; row \emph{i}
+#'  fathers the mating of mother \emph{i}.  When \code{NULL} (the default),
+#'  fathers are a random permutation of the mothers in which no row is its
+#'  own father, so every row is a father as often as it is a mother.  (A row
+#'  listed twice is two individuals here; to keep an individual listed more
+#'  than once from fathering its own offspring, pass \code{fathers}.)
 #' @return A \code{data.frame} of offspring.  Non-locus columns are copied
 #'  from each offspring's mother; \code{ID}, if present, is renumbered
 #'  \code{1:n}, a \code{Sex} column is drawn at random from its values, and
@@ -25,7 +36,7 @@
 #' data(arapat)
 #' next_gen <- mixed_mating(arapat[1:10, ], N = 1, s = 0.2)
 #' nrow(next_gen)
-mixed_mating <- function( data, N = 1, s = 0 ) {
+mixed_mating <- function( data, N = 1, s = 0, fathers = NULL ) {
   if( !is.numeric( s ) || length( s ) != 1 || is.na( s ) || s < 0 || s > 1 )
     stop( "s must be bound on [0,1] at this time." )
   if( !is( data, "data.frame" ) )
@@ -39,21 +50,24 @@ mixed_mating <- function( data, N = 1, s = 0 ) {
   K <- nrow( data )
   N <- as.integer( N )
 
-  # mating pairs (mothers and fathers as row indices)
-  if( s == 0 ) {
-    moms <- seq_len( K )
-    dads <- sample.int( K )
-  } else {
-    n_self <- round( s * K )
-    n_out  <- K - n_self
-    selfed <- sample.int( K, size = n_self, replace = TRUE )
-    moms   <- c( selfed, sample.int( K, size = n_out, replace = TRUE ) )
-    dads   <- c( selfed, sample.int( K, size = n_out, replace = TRUE ) )
+  if( !is.null( fathers ) ) {
+    if( !is( fathers, "data.frame" ) || nrow( fathers ) != K )
+      stop( "fathers must be a data.frame with one row per row of data." )
+    if( !all( locus_names %in% column_class( fathers, "locus" ) ) )
+      stop( "fathers must have the same locus columns as data." )
   }
+
+  # mating pairs (mothers and fathers as row indices); the table of mothers
+  # is used as given, and selfing is decided per mating
+  moms <- seq_len( K )
+  dads <- if( is.null( fathers ) ) .mate_permutation( seq_len( K ) ) else seq_len( K )
+  selfed <- if( s > 0 ) stats::runif( K ) < s else rep( FALSE, K )
+  sire <- if( is.null( fathers ) ) data else fathers
 
   # one row per offspring
   moms  <- rep( moms, each = N )
   dads  <- rep( dads, each = N )
+  selfed <- rep( selfed, each = N )
   n_off <- length( moms )
 
   ret <- data[moms, setdiff( names( data ), locus_names ), drop = FALSE]
@@ -68,7 +82,10 @@ mixed_mating <- function( data, N = 1, s = 0 ) {
   for( loc in locus_names ) {
     geno <- as.character( unclass( data[[loc]] ) )
     geno[is.na( geno )] <- ""
-    ret[[loc]] <- .offspring_genotypes( geno[moms], geno[dads] )
+    gsire <- as.character( unclass( sire[[loc]] ) )
+    gsire[is.na( gsire )] <- ""
+    gdad <- ifelse( selfed, geno[moms], gsire[dads] )
+    ret[[loc]] <- .offspring_genotypes( geno[moms], gdad )
   }
 
   ret[, names( data ), drop = FALSE]

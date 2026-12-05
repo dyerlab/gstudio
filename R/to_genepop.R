@@ -2,7 +2,7 @@
 #' 
 #' This is a basic output file formatter for saving files necessary for saving
 #'  output in textual formats.
-#' @param df The \code{data.frame} to be written to the output.
+#' @param df The \code{data.frame} to be written to the output, or a \code{genotype_matrix} (its own stratum is used).
 #' @param stratum The stratum to use as "POP" (default="Population")
 #' @return A string representation of the \code{data.frame} formatted for GENEPOP.
 #' @export
@@ -17,6 +17,10 @@
 #' gp <- to_genepop( pop )
 #' cat(gp)
 to_genepop <- function( df, stratum="Population") {
+  if( inherits( df, "genotype_matrix" ) ) {
+    stratum <- df$stratum
+    df <- as.data.frame( df )
+  }
   
   if( !inherits(df,"data.frame"))
     stop("This function is designed to save data frames to file")

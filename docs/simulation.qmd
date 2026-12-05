@@ -134,13 +134,24 @@ mm_smm <- mutation_model( rate = 0.001, model = "smm" )
 
 ## Forward-Time Simulation
 
-The `simulate_pop()` function runs a multi-generation forward-time simulation with non-overlapping generations and a constant size in each population.  Each generation it migrates individuals, mates within populations (random mating, or mixed mating with `selfing_rate`), mutates the offspring, and saves a census if one is due.
+The `simulate_pop()` function runs a multi-generation forward-time simulation with non-overlapping generations and a constant size in each population.  Each generation it migrates individuals (or, with `migration_model = "parental"`, the parents of each offspring), mates within populations by the rule given in `mating` (with selfing at `selfing_rate`), mutates the offspring, and saves a census if one is due.
+
+### The Mating Rule
+
+`simulate_pop()` has no default mating rule, because the rule sets the rate of genetic drift.  Each population receives exactly as many offspring as it started with, produced by one of the rules below.  Under individual migration (the default) they come from the adults present in the population after migration; under parental migration (below) each offspring comes from the adults of its source population.
+
+- `mating = "wright_fisher"`: the mother of each offspring is drawn with replacement from the adults, and its father with replacement from the other adults, so family sizes vary as in the Wright–Fisher model and an isolated population of $N$ diploids has an effective size of about $N$.
+- `mating = "equal_family"`: every adult is the mother of the same number of offspring and, through a random permutation of the mothers, the father of the same number.  Without variance in family size, the effective size of an isolated population is about $2N - 1$, so drift is about half as fast as under `"wright_fisher"`.  With migration, families are equal only within each group of adults that produces offspring together, and those groups rarely produce exactly one offspring per adult, so some adults have an extra family; $F_{ST}$ at migration–drift equilibrium then runs about 30% above the finite island expectation computed with $2N - 1$ (10 populations of 20 at $Nm = 1$), and about 10% above even when every family is exactly equal.  Use `"wright_fisher"` when a simulation must match the Wright–Fisher island or stepping-stone expectations.
+- a function of the adults and the number of offspring, for any other scheme.  `mixed_mating()` takes the mothers as a table (a row listed twice is the mother of two offspring) and an optional table of `fathers`, row for row, so paternity or spatially restricted mating can be written in a few lines.
+
+Under either built-in rule an offspring is selfed only through `selfing_rate`, the probability that a mating is selfed; otherwise its father is never its mother.  When migration leaves a population with no adults, the population goes extinct and is dropped for the rest of the run; `allow_extinction = FALSE` stops the simulation instead.
+
 
 ### Basic Simulation
 
 ```{r}
 result <- pop |>
-  simulate_pop( ngen = 20, verbose = FALSE )
+  simulate_pop( mating = "wright_fisher", ngen = 20, verbose = FALSE )
 
 result |>
   head()
@@ -156,7 +167,25 @@ evt <- pop |>
   migration_event( start = 1 )
 
 result <- pop |>
-  simulate_pop( ngen = 20, migration = evt, verbose = FALSE )
+  simulate_pop( mating = "wright_fisher",
+                ngen = 20,
+                migration = evt,
+                verbose = FALSE )
+```
+
+### Individual or Parental Migration
+
+By default (`migration_model = "individual"`) adults move before mating, as `migrate()` moves them: each population's emigrants are a multinomial draw over its row of the migration matrix, so the number of adults present when mating varies from generation to generation.  Because whole individuals move in varying numbers, drift under migration is a little faster than in models that move a fixed fraction of gametes: at migration–drift equilibrium $F_{ST}$ runs a few percent above the finite island expectation for demes of 50, and somewhat more for smaller demes.
+
+With `migration_model = "parental"` no adult moves.  Instead, each offspring of population $i$ draws the population its parents come from, $j$ with probability proportional to $N_j m_{ji}$, and both parents are taken from $j$ by the mating rule.  The migration matrix keeps its meaning (rows are sources, forward rates), every population keeps exactly its size, and the fraction of offspring with immigrant parents is the nominal rate, so drift and migration do not interact through fluctuating population sizes.  Because both parents come from the source population, this is the same as offspring (or zygotes) dispersing after mating: the backward-migration form of the Wright–Fisher island and stepping-stone models, in which each gene of population $i$ has a parent in $j$ with probability $b_{ij}$.  Under `"wright_fisher"` mating, $F_{ST}$ in the finite island model then matches its exact expectation.
+
+```{r}
+result <- pop |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 20,
+                migration = evt,
+                migration_model = "parental",
+                verbose = FALSE )
 ```
 
 ### With Mutation
@@ -165,14 +194,20 @@ result <- pop |>
 mm <- mutation_model( rate = 0.01, model = "iam" )
 
 result <- pop |>
-  simulate_pop( ngen = 20, mutation = mm, verbose = FALSE )
+  simulate_pop( mating = "wright_fisher",
+                ngen = 20,
+                mutation = mm,
+                verbose = FALSE )
 ```
 
 ### With Mixed Mating (Selfing)
 
 ```{r}
 result <- pop |>
-  simulate_pop( ngen = 20, selfing_rate = 0.3, verbose = FALSE )
+  simulate_pop( mating = "wright_fisher",
+                ngen = 20,
+                selfing_rate = 0.3,
+                verbose = FALSE )
 ```
 
 ### Census Snapshots
@@ -182,13 +217,151 @@ Save population snapshots at regular intervals:
 ```{r}
 #| eval: false
 result <- pop |>
-  simulate_pop( ngen = 100,
+  simulate_pop( mating = "wright_fisher",
+                ngen = 100,
                 census_interval = 25,
                 census_dir = tempdir(),
                 verbose = FALSE )
 
 # Snapshots saved as gen_0025.rds, gen_0050.rds, etc.
 ```
+
+### Faster Runs: the Matrix Engine
+
+`engine = "matrix"` runs the same model on a `genotype_matrix`, which holds each individual's two alleles at every locus as integer indices into the locus's allele labels, so mating, migration and mutation are index operations.  For 25 populations of 100 diploids at 20 loci a generation takes about 2 ms, against about 70 ms on `locus` columns, and `to_mv()` on a `genotype_matrix` gives the matrix `popgraph()` needs without going through the `locus` columns (about 0.03 s against 0.6 s per graph).  The engine needs diploid loci without missing genotypes and one of the built-in mating rules; `selfing_rate`, `mutation` and both migration models work as on the default engine.  The two engines draw random numbers differently, so the same seed gives different runs from the same distribution.
+
+`as_genotype_matrix()` converts a `data.frame` and `as.data.frame()` converts back.  If `pop` is a `genotype_matrix`, the result is one too, so a long run can stay in the matrix form between calls:
+
+```{r}
+set.seed( 42 )
+gm <- pop |>
+  as_genotype_matrix()
+gm
+
+gm <- gm |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 100,
+                migration = evt,
+                engine = "matrix",
+                migration_model = "parental",
+                verbose = FALSE )
+
+gm |>
+  as.data.frame() |>
+  head()
+```
+
+### Summaries During a Run
+
+Instead of writing every census to disk, `on_census` takes a `function( x, generation )` that is called at every census with the population in the engine's form (a `data.frame` or a `genotype_matrix`).  Its results are returned, named by generation, in the `"census"` attribute of the result.  `population_graph()` and `to_genepop()` both accept a `genotype_matrix`, so a census function can build a Population Graph or write a GENEPOP file without converting the population first.  Here a Population Graph is built at each census and its number of edges kept:
+
+```{r}
+graph_edges <- function( x, generation ) {
+  graph <- population_graph( x )
+  igraph::ecount( graph )
+}
+
+result <- gm |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 100,
+                migration = evt,
+                engine = "matrix",
+                migration_model = "parental",
+                census_interval = 25,
+                on_census = graph_edges,
+                verbose = FALSE )
+
+attr( result, "census" ) |>
+  unlist()
+```
+
+The census function runs with the random number state saved and restored.  Whatever it does, including permutation tests that draw thousands of random numbers, the simulated populations are the ones the same seed gives without it.  Two consequences follow.  The analysis done at each census can be changed and the run repeated from its seed with exactly the same populations, so nothing has to be saved in case a summary is needed later.  And a census function that sets its own seed (from the generation, say) gives the same test results each time it is run.
+
+A census function can return anything; returning a named numeric vector makes the results easy to bind into one table, one row per census:
+
+```{r}
+census_row <- function( x, generation ) {
+  graph <- population_graph( x )
+  c( generation = generation,
+     edges = igraph::ecount( graph ),
+     diameter = igraph::diameter( graph ) )
+}
+
+result <- gm |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 100,
+                migration = evt,
+                engine = "matrix",
+                migration_model = "parental",
+                census_interval = 25,
+                on_census = census_row,
+                verbose = FALSE )
+
+attr( result, "census" ) |>
+  do.call( what = rbind )
+```
+
+### Stopping a Run Early
+
+`stop_when` takes a `function( x, generation )` that is checked at every census generation, after `on_census`.  When it returns `TRUE` the run ends there, the final generation is returned, and the generation at which it stopped is kept in the `"stopped_at"` attribute.  Like the census function, it runs with the random number state preserved.  In a closed population without mutation, for example, there is nothing left to simulate once every locus is fixed:
+
+```{r}
+all_fixed <- function( x, generation ) {
+  alleles <- rbind( x$a1, x$a2 )
+  n_alleles <- apply( alleles, 2, function( a ) length( unique( a ) ) )
+  all( n_alleles == 1 )
+}
+
+result <- gm |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 100,
+                migration = evt,
+                engine = "matrix",
+                migration_model = "parental",
+                census_interval = 25,
+                stop_when = all_fixed,
+                verbose = FALSE )
+
+attr( result, "stopped_at" )   # NULL unless every locus fixed before generation 100
+```
+
+A rule that depends on the census results (stop after three censuses in a row without a Population Graph, say) can share state with the census function through an environment that both functions see.
+
+### Branching from a Common Ancestor
+
+Because a run returns its final generation, a burn-in can be simulated once and every treatment started from it.  Setting the same seed before each branch gives the branches the same random stream, so differences among them come from the treatments rather than from different draws; the comparison is paired within each burn-in.
+
+```{r}
+#| eval: false
+set.seed( 1 )
+burn <- gm |>
+  simulate_pop( mating = "wright_fisher",
+                ngen = 1000,
+                migration = evt,
+                engine = "matrix",
+                migration_model = "parental",
+                verbose = FALSE )
+
+branches <- list( low = 0.005, high = 0.05 )
+results <- lapply( branches, function( m ) {
+  evt_m <- burn$strata |>
+    unique() |>
+    migration_matrix( model = "island", m = m ) |>
+    migration_event( start = 1 )
+  set.seed( 2 )
+  burn |>
+    simulate_pop( mating = "wright_fisher",
+                  ngen = 500,
+                  migration = evt_m,
+                  engine = "matrix",
+                  migration_model = "parental",
+                  census_interval = 25,
+                  on_census = census_row,
+                  verbose = FALSE )
+})
+```
+
+Generations in the census results of a branch count from its own start; add the length of the burn-in to place them on the lineage's clock.  Saving the burn-in (a `genotype_matrix` of a few kilobytes) lets any branch be rerun later with a different census function.
 
 ### Complete Worked Example
 
@@ -209,7 +382,10 @@ evt <- pop |>
 # Run simulation
 set.seed( 42 )
 final <- pop |>
-  simulate_pop( ngen = 50, migration = evt, verbose = FALSE )
+  simulate_pop( mating = "wright_fisher",
+                ngen = 50,
+                migration = evt,
+                verbose = FALSE )
 
 # Analyze structure in the final generation
 final |>
@@ -227,11 +403,11 @@ list( Start = pop, Final = final ) |>
 
 ## A Simulation Study: Directional Gene Flow
 
-The building blocks above are enough for a full simulation study.  This section reproduces, for a single lineage, the design used to evaluate genetic gravity (Dyer 2026): what happens to a Population Graph, and to the direction read from it, when gene flow along a stepping stone stops being symmetric?
+The building blocks above are enough for a full simulation study.  This section runs, for a single lineage, the design used to evaluate genetic gravity: what happens to a Population Graph, and to the direction read from it, when gene flow along a stepping stone stops being symmetric?
 
 ### The Design
 
-A metapopulation of $K = 25$ populations of $N = 100$ diploids is scored at $L = 20$ independently segregating, biallelic loci.  Generations do not overlap, mating is random within populations, and there is no mutation, so only migration and drift act.  Every lineage first runs a 2,000-generation *burn-in* of symmetric migration along a one-dimensional stepping stone ($m = 0.025$ in each direction).  From the end of the burn-in, the same lineage is continued for 1,000 generations under each of three scenarios that differ only in the migration matrix:
+A metapopulation of $K = 25$ populations of $N = 100$ diploids is scored at $L = 20$ independently segregating, biallelic loci.  Generations do not overlap, mating within populations follows the Wright–Fisher model, migration is parental (offspring disperse after mating, the backward-migration form of the stepping-stone model), and there is no mutation, so only migration and drift act.  The simulations use the matrix engine, which runs this design about 35 times faster than the default.  Every lineage first runs a 2,000-generation *burn-in* of symmetric migration along a one-dimensional stepping stone ($m = 0.025$ in each direction).  From the end of the burn-in, the same lineage is continued to generation 4,000 under each of three scenarios that differ only in the migration matrix:
 
 | Scenario | $m_{i \rightarrow i+1}$ | $m_{i \leftarrow i+1}$ | Total | Held constant |
 |:--|:--:|:--:|:--:|:--|
@@ -284,7 +460,7 @@ dim( start )
 
 ### From a Census to a Population Graph
 
-Each census will be turned into a Population Graph, from which the summaries of the manuscript are computed: mean degree centrality $\bar{C}_D$ and graph diameter $D_G$ (surrogates for $F_{ST}$ and Slatkin's $\hat{M}$; Dyer 2007), the mean absolute and signed edge asymmetry ($\overline{|\Delta|}$ and $\bar{\Delta}$, with edges oriented downstream, so $\bar{\Delta} > 0$ when upstream populations read as sources), and the source-sink gradient $r( S, x )$ along the stepping stone.  The graph itself is kept too, for testing later.
+Each census will be turned into a Population Graph, from which the summaries of the study are computed: mean degree centrality $\bar{C}_D$ and graph diameter $D_G$ (surrogates for $F_{ST}$ and Slatkin's $\hat{M}$; Dyer 2007), the mean absolute and signed edge asymmetry ($\overline{|\Delta|}$ and $\bar{\Delta}$, with edges oriented downstream, so $\bar{\Delta} > 0$ when upstream populations read as sources), and the source-sink gradient $r( S, x )$ along the stepping stone.  The graph itself is kept too, for testing later.
 
 ```{r}
 #| label: sim-summary
@@ -315,29 +491,33 @@ summarize_census <- function( pop ) {
 }
 ```
 
-A run that takes a census every 25 generations is then a loop over `simulate_pop()`, each call continuing from the population the last one returned.  (For long studies, `simulate_pop( census_interval =, census_dir = )` writes every census to disk instead, to be analysed afterwards.)
+`summarize_census()` is then handed to `simulate_pop()` as its census function, so each census is summarized during the run and only the summaries are kept.  `run_phase()` runs one stretch of a lineage and returns its summaries, named by generation on the lineage's clock (`offset` is the generation the stretch starts from), together with the final population:
 
 ```{r}
 #| label: sim-run-fn
 #| cache: true
 #| dependson: [sim-design, sim-summary]
-run_censuses <- function( pop, migration, generations, every = 25 ) {
-  out <- list()
-  for( gen in generations ) {
-    pop <- pop |>
-      simulate_pop( ngen = every,
-                    migration = migration,
-                    verbose = FALSE )
-    out[[as.character( gen )]] <- summarize_census( pop )
-  }
-  attr( out, "final" ) <- pop
+run_phase <- function( pop, migration, ngen, offset = 0, every = 25 ) {
+  result <- pop |>
+    simulate_pop( mating = "wright_fisher",
+                  engine = "matrix",
+                  migration_model = "parental",
+                  ngen = ngen,
+                  migration = migration,
+                  census_interval = every,
+                  on_census = function( x, generation ) summarize_census( x ),
+                  verbose = FALSE )
+  out <- attr( result, "census" )
+  names( out ) <- as.integer( names( out ) ) + offset
+  attr( result, "census" ) <- NULL
+  attr( out, "final" ) <- result
   out
 }
 ```
 
 ### Burn-in
 
-The burn-in runs symmetric migration for 2,000 generations, with a census every 25 generations over the last 200 as a reference for the forward phase.  With 2,500 individuals and 20 loci, a generation takes well under a tenth of a second.  Because this and the next chunk take a few minutes, they are cached: Quarto reruns them only when their code, or the chunks they depend on, change.
+The burn-in runs symmetric migration for 2,000 generations, with a census every 25 generations over the last 200 as a reference for the forward phase.  On the matrix engine, with 2,500 individuals and 20 loci, a generation takes a few milliseconds; most of the time goes to the census summaries.  This and the next chunk are cached: Quarto reruns them only when their code, or the chunks they depend on, change.
 
 ```{r}
 #| label: sim-burnin
@@ -351,18 +531,23 @@ symmetric <- demes |>
 
 set.seed( 2007 )
 burn_censuses <- start |>
-  simulate_pop( ngen = 1800,
+  as_genotype_matrix() |>
+  simulate_pop( mating = "wright_fisher",
+                engine = "matrix",
+                migration_model = "parental",
+                ngen = 1800,
                 migration = symmetric,
                 verbose = FALSE ) |>
-  run_censuses( migration = symmetric,
-                generations = seq( 1825, 2000, by = 25 ) )
+  run_phase( migration = symmetric,
+             ngen = 200,
+             offset = 1800 )
 
 burn <- attr( burn_censuses, "final" )
 ```
 
 ### The Forward Phase
 
-Each scenario continues the *same* burn-in population, so the three differ only in the migration matrix applied from generation 2,000:
+Each scenario continues the *same* burn-in population from the *same* seed, so the three share one random stream and differ only in the migration matrix applied from generation 2,000; contrasts among them are paired within the lineage:
 
 ```{r}
 #| label: sim-forward
@@ -375,12 +560,13 @@ run_scenario <- function( m_fwd, m_rev ) {
                       m_rev = m_rev ) |>
     migration_event()
 
+  set.seed( 2008 )
   burn |>
-    run_censuses( migration = forward,
-                  generations = seq( 2025, 3000, by = 25 ) )
+    run_phase( migration = forward,
+               ngen = 2000,
+               offset = 2000 )
 }
 
-set.seed( 1 )
 censuses <- Map( run_scenario, scenarios$m_fwd, scenarios$m_rev ) |>
   setNames( scenarios$Scenario )
 censuses <- c( list( `Burn-in` = burn_censuses ), censuses )
@@ -404,7 +590,7 @@ tidy_censuses <- function( part ) {
 trends <- tidy_censuses( "stats" )
 
 trends |>
-  filter( generation %in% c( 2000, 2500, 3000 ) ) |>
+  filter( generation %in% c( 2000, 2500, 3000, 3500, 4000 ) ) |>
   select( Scenario, generation, CD, diameter, mean_abs_delta, r_S )
 ```
 
@@ -445,13 +631,13 @@ trends |>
   geom_line( data = long( burnin ), colour = "grey50" ) +
   geom_line( colour = "firebrick" ) +
   facet_grid( statistic ~ Scenario, scales = "free_y" ) +
-  scale_x_continuous( breaks = c( 2000, 2500, 3000 ) ) +
+  scale_x_continuous( breaks = seq( 2000, 4000, by = 500 ) ) +
   labs( x = "Generation", y = NULL ) +
   theme_minimal() +
   theme( panel.spacing.x = unit( 1.5, "lines" ) )
 ```
 
-Under symmetric migration nothing changes systematically: mean degree and $\overline{|\Delta|}$ stay near their burn-in levels, and $r( S, x )$ wanders on either side of zero, at times as far as $\pm 0.4$.  A single census can therefore show a sizable gradient by chance, which is why the source-sink test draws its null from the graph itself.  Once migration is redistributed toward one end, $r( S, x )$ turns strongly negative within a few hundred generations (the sources are upstream), the diameter falls as the metapopulation homogenizes, and the asymmetry rises.  After about generation 2,700 the lineage enters what the manuscript calls *decay*: as populations lose their polymorphism the graph becomes erratic, part of the rise in $\overline{|\Delta|}$ is information loss rather than signal, and the gradient no longer holds.  *Obstructed* migration, with half the net bias, moves the same way more slowly, and its gradient is still building at generation 3,000.  These are single runs; the manuscript summarizes 50 lineages and, because each lineage moves through these phases at its own pace, compares them phase by phase.
+Under symmetric migration nothing changes systematically: mean degree and $\overline{|\Delta|}$ stay near their burn-in levels, and $r( S, x )$ wanders on either side of zero, here from about $-0.3$ to $+0.6$.  A single census can therefore show a sizable gradient by chance, which is why the source-sink test draws its null from the graph itself.  Once migration is redistributed toward one end, $r( S, x )$ turns strongly negative within 250 generations (the sources are upstream) and stays there for about 750 more, while the graph thins (from about 80 edges to about 50), its diameter falls as the metapopulation homogenizes, and $\overline{|\Delta|}$ rises.  Between generations 3,000 and 3,250 this lineage enters *decay*: as populations lose their polymorphism the diameter collapses, $\overline{|\Delta|}$ jumps (part of the rise is information loss rather than signal), and the gradient no longer holds.  From generation 3,800 too few loci remain polymorphic to build a graph.  *Obstructed* migration, with half the net bias, moves the same way more slowly: its gradient is established by generation 2,500 and holds to generation 4,000, while $\overline{|\Delta|}$ climbs gradually and no decay appears within the run.  These are single runs; the full study (below) summarizes 100 lineages, and because each lineage moves through these phases at its own pace, compares them phase by phase.
 
 ### The Source-Sink Score Through Time
 
@@ -471,7 +657,7 @@ tidy_censuses( "scores" ) |>
                         mid = "white",
                         high = "#b2182b" ) +
   scale_y_reverse( breaks = c( 1, 5, 10, 15, 20, 25 ) ) +
-  scale_x_continuous( breaks = c( 1900, seq( 2250, 3000, by = 250 ) ) ) +
+  scale_x_continuous( breaks = c( 1900, seq( 2500, 4000, by = 500 ) ) ) +
   facet_grid( . ~ Scenario, scales = "free_x", space = "free_x" ) +
   labs( x = "Generation",
         y = "Population (upstream at top)",
@@ -479,7 +665,7 @@ tidy_censuses( "scores" ) |>
   theme_minimal()
 ```
 
-Under symmetric migration the scores show no pattern.  Under *Redistributed* migration a band of sources forms upstream and the downstream end becomes a sink.  After about generation 2,700 the band moves downstream, while the populations it leaves behind fade to neutral: the lineage collapses from its upstream end.  Under *Obstructed* migration the band of sources holds its place upstream.  No single statistic captures that change; the scores do.
+Under symmetric migration the scores show no pattern.  Under *Redistributed* migration a band of sources forms upstream and the downstream end becomes a sink.  From about generation 3,000 the band moves downstream, through the middle of the stepping stone and on to its far end by generation 3,800, while the populations it leaves behind fade to neutral: the lineage collapses from its upstream end.  Under *Obstructed* migration the band of sources holds its place upstream and strengthens through generation 4,000.  No single statistic captures that change; the scores do.
 
 ### Testing One Census
 
@@ -503,38 +689,69 @@ censuses[scenarios$Scenario] |>
   round( 3 )
 ```
 
-At generation 2,500 both asymmetric scenarios are on their plateau.  The source-sink test rejects with the sources upstream, and the directional isolation comparison prefers the directional description ($\Delta R^2 > 0$), with a forward-to-reverse slope ratio far below one: genetic distance accumulates more slowly downstream than upstream.  Under symmetric migration neither test points anywhere.  With 25 well-sampled populations the rule $\Delta R^2 > 0$ is close to its nominal rate; for smaller designs, calibrate it with `popgraph_null()`.
+At generation 2,500 the source-sink test rejects in both asymmetric scenarios, with the sources upstream ($r( S, x ) \approx -0.7$, $p < 0.01$).  Under *Redistributed* migration the directional isolation comparison also prefers the directional description ($\Delta R^2 > 0$), with a forward-to-reverse slope ratio far below one: genetic distance accumulates more slowly downstream than upstream.  Under *Obstructed* migration, still reorganizing at this point (its diameter is near its peak), $\Delta R^2$ is negative; it turns positive later in the run.  Under symmetric migration neither test points anywhere, although $r( S, x )$ is above 0.5: the graph-based null absorbs a gradient of that size.  With 25 well-sampled populations the rule $\Delta R^2 > 0$ is close to its nominal rate; for smaller designs, calibrate it with `popgraph_null()`.
 
 ### Scaling Up
 
-The study in the manuscript repeats this for 50 lineages, with a census every five generations.  Each lineage is independent, so lineages can run in parallel; give each its own seed so that runs are reproducible and do not share random numbers.  On a laptop, one lineage of this design takes a few minutes.
+The full study repeats this for 100 lineages and six scenarios: the three above plus symmetric migration at $m$ = 0.010, 0.005 and 0.0025, which hold the burn-in's symmetry while strengthening drift.  Each lineage is independent, so lineages run in parallel.  Each gets its own seed, and every branch of a lineage restarts from that lineage's branch seed, so the six scenarios of a lineage share one random stream.  The census function does the whole analysis, and a stopping rule ends a branch once every locus is fixed, so only the summaries and the burn-in population of each lineage are saved.  On the matrix engine one lineage takes about 15 minutes, nearly all of it in the census analyses.
 
 ```{r}
 #| eval: false
-run_lineage <- function( lineage ) {
-  set.seed( lineage )
-  dir <- file.path( "simulations", sprintf( "lineage%02d", lineage ) )
-  burn <- start |>
-    simulate_pop( ngen = 2000,
-                  migration = symmetric,
-                  verbose = FALSE )
-  for( i in seq_len( nrow( scenarios ) ) ) {
-    forward <- demes |>
-      migration_matrix( model = "stepping_stone_1d_asym",
-                        m_fwd = scenarios$m_fwd[i],
-                        m_rev = scenarios$m_rev[i] ) |>
-      migration_event()
-    burn |>
-      simulate_pop( ngen = 1000,
-                    migration = forward,
-                    census_interval = 5,
-                    census_dir = file.path( dir, scenarios$Scenario[i] ),
-                    verbose = FALSE )
-  }
+all_fixed <- function( x, generation ) {
+  n_alleles <- apply( rbind( x$a1, x$a2 ), 2, function( a ) length( unique( a ) ) )
+  all( n_alleles == 1 )
 }
 
-parallel::mclapply( 1:50, run_lineage, mc.cores = 8 )
+all_scenarios <- tibble( Scenario = c( "Redistributed", "Obstructed",
+                                       "Symmetric (m = 0.025)", "Symmetric (m = 0.010)",
+                                       "Symmetric (m = 0.005)", "Symmetric (m = 0.0025)" ),
+                         m_fwd = c( 0.040, 0.025, 0.025, 0.010, 0.005, 0.0025 ),
+                         m_rev = c( 0.010, 0.010, 0.025, 0.010, 0.005, 0.0025 ) )
+
+run_lineage <- function( lineage ) {
+  seed <- 20261204 + 1000 * lineage
+  set.seed( seed )
+  burn <- start |>
+    as_genotype_matrix() |>
+    simulate_pop( mating = "wright_fisher",
+                  engine = "matrix",
+                  migration_model = "parental",
+                  ngen = 2000,
+                  migration = symmetric,
+                  verbose = FALSE )
+  saveRDS( burn, sprintf( "burnin_%03d.rds", lineage ) )
+
+  lapply( seq_len( nrow( all_scenarios ) ), function( i ) {
+    forward <- demes |>
+      migration_matrix( model = "stepping_stone_1d_asym",
+                        m_fwd = all_scenarios$m_fwd[i],
+                        m_rev = all_scenarios$m_rev[i] ) |>
+      migration_event()
+    set.seed( seed + 1 )
+    burn |>
+      simulate_pop( mating = "wright_fisher",
+                    engine = "matrix",
+                    migration_model = "parental",
+                    ngen = 2000,
+                    migration = forward,
+                    census_interval = 25,
+                    on_census = function( x, generation ) summarize_census( x )$stats,
+                    stop_when = all_fixed,
+                    verbose = FALSE ) |>
+      attr( "census" ) |>
+      bind_rows( .id = "generation" ) |>
+      mutate( generation = 2000 + as.integer( generation ),
+              Scenario = all_scenarios$Scenario[i],
+              lineage = lineage )
+  } ) |>
+    bind_rows()
+}
+
+results <- parallel::mclapply( 1:100, run_lineage, mc.cores = 8 ) |>
+  bind_rows()
 ```
+
+Because the census function and the stopping rule run with the random number state preserved, a lineage can be replayed later from its seed (or any branch from its saved burn-in) with a different census function, and it passes through exactly the same populations.
 
 Other designs need only different inputs: `migration_matrix()` for island, two-dimensional or distance-based migration; a list of `migration_event()`s for changes in the migration regime; `mutation_model()` for mutation; `selfing_rate` for mixed mating; and different `N` or allele frequencies for each population.  To calibrate the tests for a particular field design rather than study the method, `popgraph_null()` (@sec-genetic-gravity) runs the matching symmetric simulations for you.
 
@@ -553,7 +770,11 @@ m     <- migration_matrix( unique( pop$Population ),
                            model = "island",
                            m = 0.02 )
 evt   <- migration_event( m, start = 1 )
-final <- simulate_pop( pop, ngen = 50, migration = evt, verbose = FALSE )
+final <- simulate_pop( pop,
+                       mating = "wright_fisher",
+                       ngen = 50,
+                       migration = evt,
+                       verbose = FALSE )
 genetic_structure( final, stratum = "Population", mode = "Gst" )
 
 mm    <- migration_matrix( demes,
@@ -561,13 +782,19 @@ mm    <- migration_matrix( demes,
                            m_fwd = 0.04,
                            m_rev = 0.01 )
 burn  <- simulate_pop( start,
+                       mating = "wright_fisher",
+                       engine = "matrix",
+                       migration_model = "parental",
                        ngen = 2000,
                        migration = migration_event( mm ),
                        verbose = FALSE )
 graph <- population_graph( burn, stratum = "Population" )
 source_sink_scores( graph, x = deme )
 simulate_pop( burn,
-              ngen = 1000,
+              mating = "wright_fisher",
+              engine = "matrix",
+              migration_model = "parental",
+              ngen = 2000,
               migration = migration_event( mm ),
               census_interval = 25,
               census_dir = "census",

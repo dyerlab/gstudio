@@ -4,7 +4,7 @@
 \alias{mixed_mating}
 \title{Produce the next generation but allow for some level of selfing.}
 \usage{
-mixed_mating(data, N = 1, s = 0)
+mixed_mating(data, N = 1, s = 0, fathers = NULL)
 }
 \arguments{
 \item{data}{A \code{data.frame} containing individuals with objects of
@@ -12,10 +12,17 @@ type \code{locus}}
 
 \item{N}{The number of offspring produced by each mating (default 1).}
 
-\item{s}{The fraction of matings that are selfed.  The default, 0,
-pairs each adult as a mother with a father drawn by a random
-permutation of the adults, as \code{mate()} does without a father.
-With \code{s > 0}, mothers and fathers are drawn with replacement.}
+\item{s}{The probability that a mating is selfed (default 0).  Selfing
+is decided mating by mating, and the table of mothers is used as given
+whatever the value of \code{s}.}
+
+\item{fathers}{An optional \code{data.frame} of fathers with the same
+number of rows and the same locus columns as \code{data}; row \emph{i}
+fathers the mating of mother \emph{i}.  When \code{NULL} (the default),
+fathers are a random permutation of the mothers in which no row is its
+own father, so every row is a father as often as it is a mother.  (A row
+listed twice is two individuals here; to keep an individual listed more
+than once from fathering its own offspring, pass \code{fathers}.)}
 }
 \value{
 A \code{data.frame} of offspring.  Non-locus columns are copied
@@ -25,8 +32,13 @@ A \code{data.frame} of offspring.  Non-locus columns are copied
  offspring is missing at a locus when either parent is.
 }
 \description{
-Each adult is the mother of one mating; a fraction \code{s} of the
- matings are selfed and the rest are with a random father.  Every
+Each row of \code{data} is the mother of one mating, so the caller sets
+ family sizes by how the table of mothers is built (a row listed twice
+ is the mother of two matings).  Each mating is selfed with probability
+ \code{s}; the others are with a father taken from \code{fathers}, row
+ for row, or, when \code{fathers} is not given, from a random
+ permutation of the rows of \code{data} that pairs no row with itself,
+ so a mating is selfed only with probability \code{s}.  Every
  mating produces \code{N} offspring, each receiving one random allele
  from each parent at every locus (independent segregation).  The result
  is the same as calling \code{mate()} on the mating pairs, but all loci

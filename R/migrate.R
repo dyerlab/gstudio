@@ -45,7 +45,7 @@ migrate <- function( data, stratum="Population", m=0.1, relabel=TRUE){
 
   # align named matrix rows/cols to the sorted strata order
   if( !is.null(rownames(m)) )
-    m <- m[strata, strata]
+    m <- m[strata, strata, drop = FALSE]
 
   # catch errors
   if( any(m > 1.0))

@@ -7,7 +7,7 @@
 to_genepop(df, stratum = "Population")
 }
 \arguments{
-\item{df}{The \code{data.frame} to be written to the output.}
+\item{df}{The \code{data.frame} to be written to the output, or a \code{genotype_matrix} (its own stratum is used).}
 
 \item{stratum}{The stratum to use as "POP" (default="Population")}
 }
