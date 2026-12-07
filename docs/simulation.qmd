@@ -1,6 +1,6 @@
 # Individual-Based Simulation {#sec-simulation}
 
-`gstudio` includes a forward-time, individual-based simulator: populations of diploid individuals, scored at any number of codominant loci, pass through migration, mating, mutation and drift one generation at a time.  Because every census is an ordinary `data.frame` of `locus` columns, each one can be analysed with the rest of the package, from `genetic_structure()` to `population_graph()`.  The first part of this chapter introduces the building blocks; the second uses them for a complete simulation study, the design behind the genetic gravity simulations (@sec-genetic-gravity; Dyer 2026).
+`gstudio` includes a forward-time, individual-based simulator: populations of diploid individuals, scored at any number of codominant loci, pass through migration, mating, mutation and drift one generation at a time.  Every census is an ordinary `data.frame` of `locus` columns (or, on the faster matrix engine, a `genotype_matrix` that converts to one with `as.data.frame()`), so each one can be analysed with the rest of the package, from `genetic_structure()` to `population_graph()`, either afterwards or during the run.  The first part of this chapter introduces the building blocks; the second uses them for a complete simulation study, the design behind the genetic gravity simulations (@sec-genetic-gravity; Dyer 2026).
 
 ```{r}
 #| message: false
@@ -32,6 +32,7 @@ freqs <- expand.grid( Allele = c( "01", "02" ),
 ### Creating Populations
 
 ```{r}
+set.seed( 2026 )
 pop <- freqs |>
   make_populations( N = 30 )
 
@@ -238,7 +239,7 @@ gm <- pop |>
   as_genotype_matrix()
 gm
 
-gm <- gm |>
+gm_100 <- gm |>
   simulate_pop( mating = "wright_fisher",
                 ngen = 100,
                 migration = evt,
@@ -246,14 +247,14 @@ gm <- gm |>
                 migration_model = "parental",
                 verbose = FALSE )
 
-gm |>
+gm_100 |>
   as.data.frame() |>
   head()
 ```
 
 ### Summaries During a Run
 
-Instead of writing every census to disk, `on_census` takes a `function( x, generation )` that is called at every census with the population in the engine's form (a `data.frame` or a `genotype_matrix`).  Its results are returned, named by generation, in the `"census"` attribute of the result.  `population_graph()` and `to_genepop()` both accept a `genotype_matrix`, so a census function can build a Population Graph or write a GENEPOP file without converting the population first.  Here a Population Graph is built at each census and its number of edges kept:
+Instead of writing every census to disk, `on_census` takes a `function( x, generation )` that is called at every census with the population in the engine's form (a `data.frame` or a `genotype_matrix`).  Its results are returned, named by generation, in the `"census"` attribute of the result.  `population_graph()` and `to_genepop()` both accept a `genotype_matrix`, so a census function can build a Population Graph or write a GENEPOP file without converting the population first.  Here a Population Graph is built at each census of a run from the starting populations and its number of edges kept:
 
 ```{r}
 graph_edges <- function( x, generation ) {
@@ -657,8 +658,10 @@ tidy_censuses( "scores" ) |>
                         mid = "white",
                         high = "#b2182b" ) +
   scale_y_reverse( breaks = c( 1, 5, 10, 15, 20, 25 ) ) +
-  scale_x_continuous( breaks = c( 1900, seq( 2500, 4000, by = 500 ) ) ) +
-  facet_grid( . ~ Scenario, scales = "free_x", space = "free_x" ) +
+  scale_x_continuous( breaks = function( lim ) {
+    if ( lim[2] < 2100 ) c( 1850, 1950 ) else c( 2500, 3000, 3500 )
+  } ) +
+  facet_grid( . ~ Scenario, scales = "free_x" ) +
   labs( x = "Generation",
         y = "Population (upstream at top)",
         fill = "S" ) +

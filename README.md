@@ -206,10 +206,34 @@ arapat |>
   individual-based simulation, including directional stepping stones, fast
   enough for thousands of generations
   ([chapter](https://dyerlab.github.io/gstudio/simulation.html)).
+- `simulate_pop( engine = "matrix", migration_model = "parental" )`: a fast
+  engine on integer allele matrices (`as_genotype_matrix()`) and offspring
+  dispersal after mating; `on_census` and `stop_when` analyse each census
+  during the run and end it early.
+- `assignment_test()`, `exclusion_test()`, `multilocus_assignment()`,
+  `match_probability()`: assignment, migrant detection and forensic match
+  probabilities
+  ([chapter](https://dyerlab.github.io/gstudio/assignment.html)).
 - `paternity()`, `parent_finder()`, `transition_probability()`: parentage
   ([chapter](https://dyerlab.github.io/gstudio/parentage.html)).
 - `read_population()` / `write_population()`: read and write genotype files.
 - `to_genepop()`, `to_structure()`, ...: export to other programs.
+
+## What's new in 1.17 (development)
+
+- `simulate_pop( mating = )` is required (`"wright_fisher"`, `"equal_family"`
+  or a function), since the rule sets the rate of drift.  Simulations with
+  migration no longer resample offspring after migrating, which drifted twice
+  per generation: re-run any study that used migration.
+- `migration_model = "parental"`: offspring disperse after mating, so every
+  population keeps its size and $F_{ST}$ matches the island expectation.
+- `engine = "matrix"` and `as_genotype_matrix()`: the same model about 35
+  times faster; `population_graph()` and `to_genepop()` take the matrix.
+- `on_census` and `stop_when`: summaries during a run and early stopping,
+  with the random number state preserved so a run can be replayed exactly.
+- `assignment_test()`, `exclusion_test()` and `match_probability()`, with a
+  new Assignment and Forensic Identification chapter;
+  `multilocus_assignment()` works on log-likelihoods and gains `min_freq`.
 
 ## What's new in 1.16
 

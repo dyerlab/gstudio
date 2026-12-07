@@ -2,7 +2,7 @@
 
 The `gstudio` package provides a comprehensive set of tools for the spatial analysis of genetic marker data in R. Originally developed to support research in landscape genetics and population genomics, it offers a unified framework for estimating genetic diversity, population structure, inter-individual and inter-population distances, relatedness, and population graph topology.
 
-At the core of the package is the `locus` S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, `gstudio` provides four main analytical entry points --- `genetic_diversity()`, `genetic_structure()`, `genetic_distance()`, and `genetic_relatedness()` --- each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer & Nason 2004), are fully integrated with construction, analysis, and visualization tools.
+At the core of the package is the `locus` S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, `gstudio` provides four main analytical entry points --- `genetic_diversity()`, `genetic_structure()`, `genetic_distance()`, and `genetic_relatedness()` --- each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer & Nason 2004), are fully integrated with construction, analysis, and visualization tools. Alongside these are assignment tests and forensic match probabilities, parentage analysis, and a forward-time, individual-based simulator for building and testing population genetic scenarios.
 
 ## Who This Book Is For
 
