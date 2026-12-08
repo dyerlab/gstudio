@@ -397,8 +397,8 @@ is then the more reliable test.
 populations and poorly at the level of single edges: between $\gamma = 1$ and
 $\gamma = 1/2$ about a quarter of edges can change sign while the ordering of
 sources and sinks holds.  No edge-level test is calibrated (permutation tests
-of $\Delta$, such as `asymmetry_significance()`, are anti-conservative under
-symmetric migration), so the arrows on a gravity field are leads, not
+of $\Delta$ within one graph are anti-conservative under symmetric
+migration; Dyer 2026), so the arrows on a gravity field are leads, not
 findings.  Report the degree share, and check that conclusions hold across a
 range of $\gamma$.
 

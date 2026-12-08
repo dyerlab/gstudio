@@ -18,10 +18,11 @@ Description: Provides classes and functions for the spatial analysis of
     genetic structure as graph-theoretic networks as described in Dyer and
     Nason (2004) <doi:10.1111/j.1365-294X.2004.02177.x> and Dyer (2015)
     <doi:10.1146/annurev-ecolsys-112414-054150>. Methods are included for
-    evaluating network asymmetry, for estimating directional gene flow with
-    Gaussian kernels and perplexity-tuned Markov flow partitioning, and for
-    inferring the direction of gene flow from genetic gravity (Dyer 2026)
-    <doi:10.64898/2026.11.28.769910>, along with tools for individual-based
+    estimating directional gene flow with Gaussian kernels and
+    perplexity-tuned Markov flow partitioning, and for inferring the
+    direction of gene flow from genetic gravity (Dyer 2026)
+    <doi:10.64898/2026.11.28.769910>, with design-matched null data sets for
+    calibrating its tests, along with tools for individual-based
     simulation. Spatial and geographic data are supported through 'sf',
     'ggplot2', and interactive 'leaflet' maps.
 URL: https://github.com/dyerlab/gstudio, https://dyerlab.github.io/gstudio/

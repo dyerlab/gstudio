@@ -103,7 +103,7 @@ g <- graph_from_adjacency_matrix(A, mode = "undirected",
                                  weighted = TRUE, diag = FALSE)
 class(g) <- c("popgraph", class(g))
 
-g2 <- graph_asymmetries(g)
+g2 <- gstudio:::graph_asymmetries(g)
 
 # Inspect directional edge weights
 data.frame(
@@ -131,3 +131,4 @@ Dyer RJ (2015) Population Graphs and Landscape Genetics.
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}
 }
+\keyword{internal}

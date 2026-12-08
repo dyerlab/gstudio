@@ -103,32 +103,6 @@ test_that( "graph_asymmetries() bandwidth vectors and kernel underflow", {
 })
 
 
-test_that( "directional_test() checks graphs and orientation, subsets edges", {
-  g <- chain_graph()
-  pos <- seq_len( 8 )
-  expect_error( directional_test( matrix( 1 ), pos ), "igraph/popgraph" )
-  expect_error( directional_test( igraph::as_directed( g ), pos ),
-                "undirected" )
-  expect_error( directional_test( g, 1:3 ), "one entry per vertex" )
-  un <- igraph::delete_vertex_attr( g, "name" )
-  r <- directional_test( un, pos, subset = 1:4 )
-  expect_s3_class( r, "htest" )
-  expect_lte( r$parameter[[1]], 4 )
-})
-
-
-test_that( ".handle_pendant_edges() drops the matching null rows", {
-  g <- igraph::make_graph( ~ A - B, B - C, C - D, B - D )
-  ret <- data.frame( from = c( "A", "B", "C", "B" ),
-                     to = c( "B", "C", "D", "D" ) )
-  attr( ret, "null_distribution" ) <- matrix( 1:8, 4 )
-  out <- .handle_pendant_edges( ret, g, "drop" )
-  expect_equal( nrow( out ), 3 )
-  expect_equal( attr( out, "null_distribution" ), matrix( 1:8, 4 )[-1, ] )
-  expect_equal( attr( out, "pendants_dropped" ), 1 )
-})
-
-
 test_that( "asymmetric_weights() copes with degree-one nodes", {
   g <- igraph::graph_from_literal( A - B, B - C, C - D, B - D )
   igraph::E( g )$weight <- c( 1, 2, 1.5, 2.5 )

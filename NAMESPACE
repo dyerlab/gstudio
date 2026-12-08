@@ -51,11 +51,6 @@ export(as_genotype_matrix)
 export(assignment_test)
 export(asymmetric_popgraph)
 export(asymmetric_weights)
-export(asymmetry_bandwidth)
-export(asymmetry_ci)
-export(asymmetry_network)
-export(asymmetry_permutation)
-export(asymmetry_significance)
 export(bad_parents)
 export(centroid_distance)
 export(centroid_variance)
@@ -64,7 +59,6 @@ export(congruence_topology)
 export(cov2dist)
 export(dcgd)
 export(decorate_graph)
-export(directional_test)
 export(dist2cov)
 export(distance_to_covariance)
 export(edge_contortion)
@@ -80,7 +74,6 @@ export(genetic_relatedness)
 export(genetic_structure)
 export(genotype_counts)
 export(genotype_frequencies)
-export(graph_asymmetries)
 export(gravity_congruence)
 export(gravity_edges)
 export(gravity_field)
@@ -162,13 +155,10 @@ export(write_population)
 importFrom(MASS,ginv)
 importFrom(dplyr,
   all_of,
-  arrange,
   filter,
-  group_by,
   group_vars,
   mutate,
-  select,
-  summarize
+  select
 )
 importFrom(ggplot2,
   .data,
@@ -196,7 +186,6 @@ importFrom(igraph,
   as_edgelist,
   degree,
   distances,
-  ecount,
   edge_attr,
   edge_attr_names,
   ends,
@@ -211,7 +200,6 @@ importFrom(igraph,
   set_edge_attr,
   set_vertex_attr,
   strength,
-  vcount,
   vertex_attr,
   vertex_attr_names
 )
@@ -222,18 +210,14 @@ importFrom(sf,
 )
 importFrom(stats,
   anova,
-  binom.test,
   cor.test,
   cov,
-  median,
   na.omit,
   pchisq,
   prcomp,
   qchisq,
-  quantile,
   setNames,
-  var,
-  wilcox.test
+  var
 )
 importFrom(utils,
   read.csv,

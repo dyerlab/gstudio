@@ -70,8 +70,6 @@ test_that("every test returns an htest that broom can tidy", {
     source_sink_test       = source_sink_test(g, x = deme, nperm = 49),
     ibgd_cgd               = ibgd(g, x = deme, nperm = 49),
     ibgd_dcgd               = ibgd(g, x = deme, mode = "dcGD"),
-    directional_test       = directional_test(g, orientation = deme),
-    asymmetry_existence    = asymmetry_significance(g, nperm = 19),
     genetic_isolation      = genetic_isolation(gravity, axis = deme, nperm = 19),
     hwe.test               = hwe.test(gravity$L01, method = "chisq", suppress_warnings = TRUE))
   for (nm in names(tests)) {
@@ -80,7 +78,4 @@ test_that("every test returns an htest that broom can tidy", {
     expect_equal(nrow(td), 1L, label = nm)
     expect_true(all(c("statistic", "method") %in% names(td)), label = nm)
   }
-  # tidied tests and per-edge tables share column names, so they stack
-  edges <- asymmetry_significance(g, mode = "mechanism", nperm = 19)
-  expect_true(all(c("statistic", "p.value") %in% names(edges)))
 })

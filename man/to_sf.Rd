@@ -2,8 +2,7 @@
 % Please edit documentation in R/to_sf.R
 \name{to_sf}
 \alias{to_sf}
-\title{This function converts the popgraph object into an object that can be plot using
- the leaflet library.}
+\title{Population Graph nodes or edges as simple features}
 \usage{
 to_sf(
   x,
@@ -26,11 +25,23 @@ for plotting on a leaflet object.}
 \item{CRS}{The coordinate reference system (see https://epsg.io for values).}
 }
 \value{
-A \code{data.frame} object suitable for passing to \code{leaflet}.
+An \code{sf} data frame: for nodes, \code{name} and the other vertex
+  attributes; for edges, \code{from}, \code{to} and the edge attributes.
 }
 \description{
-This function converts the popgraph object into an object that can be plot using
- the leaflet library.
+Converts a Population Graph with node coordinates into an \code{sf} object
+ for mapping (ggplot2's \code{geom_sf()}, leaflet) or export to GIS formats
+ (\code{sf::st_write()}).
+}
+\details{
+Nodes become \code{POINT} features carrying every vertex attribute (the
+ stratum name as \code{name}).  Edges become \code{LINESTRING} features
+ from the \code{from} node to the \code{to} node, carrying every edge
+ attribute (\code{weight} and, for example, bootstrap support from
+ \code{\link{permute_popgraph}} or contortion from
+ \code{\link{edge_contortion}} once added to the graph).  Edges keep the
+ graph's edge order.  An edge with an endpoint lacking coordinates gets an
+ empty geometry.
 }
 \examples{
 \donttest{

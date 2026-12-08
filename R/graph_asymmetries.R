@@ -106,7 +106,7 @@
 #'                                  weighted = TRUE, diag = FALSE)
 #' class(g) <- c("popgraph", class(g))
 #'
-#' g2 <- graph_asymmetries(g)
+#' g2 <- gstudio:::graph_asymmetries(g)
 #'
 #' # Inspect directional edge weights
 #' data.frame(
@@ -119,7 +119,7 @@
 #'
 #' @importFrom igraph is_igraph is_directed E V strength degree neighbors get_edge_ids as_edgelist
 #' @importFrom stats setNames
-#' @export
+#' @keywords internal
 graph_asymmetries <- function(graph, bandwidth = NULL, scale = 1, gamma = NULL) {
   if (!is.null(gamma)) scale <- gamma
   if (!igraph::is_igraph(graph))

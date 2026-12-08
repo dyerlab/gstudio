@@ -150,19 +150,35 @@ deg <- lopho |>
 
 ### Edge Contortion
 
-A measure of how edges deviate from geographic expectations.  It needs a graph decorated with coordinates and a physical distance matrix among its nodes, in node order:
+A Population Graph is estimated in genetic space, where each edge's length is its conditional genetic distance.  Drawn at the sites' physical locations, some edges are *compressed* (the sites are physically closer than their genetic distance implies, so straight-line distance understates their separation, suggesting an intermediate barrier) and some are *extended* (physically farther apart than their genetic distance implies, suggesting a corridor).  `edge_contortion()` measures this for every edge as the log of its genetic distance per km relative to the graph-wide ratio: 0 is the graph's typical edge, positive values are compressed and negative values extended.  By default the physical distance is the great-circle distance between the nodes' coordinates; pass `P =` for any other distance matrix (resistance, for example).
 
 ```{r}
-nodes <- igraph::V( lopho_dec )$name
-P     <- baja |>
-  strata_distance( stratum = "Population" )
-
 contorted <- lopho_dec |>
-  edge_contortion( P = P[nodes, nodes] )
+  edge_contortion()
+
+igraph::E( contorted )$contortion |>
+  summary()
+```
+
+With the genotypes the graph was built from, a bootstrap over individuals within sites gives each edge a confidence interval and labels it `"Compressed"` or `"Extended"` when the interval excludes zero, and `"Neither"` otherwise.  The interval reflects the sampling of individuals, not drift, so a label says the edge's departure is estimated with confidence, not that gene flow along it is significantly reduced.  Every site needs at least four individuals:
+
+```{r}
+#| warning: false
+n_site <- table( arapat$Population )
+arapat4 <- arapat |>
+  filter( Population %in% names( n_site )[n_site >= 4] ) |>
+  droplevels()
+
+set.seed( 42 )
+contorted <- arapat4 |>
+  population_graph( stratum = "Population", decorate = TRUE ) |>
+  edge_contortion( x = arapat4, nboot = 99 )
 
 igraph::E( contorted )$stretch |>
   table()
 ```
+
+The numeric `contortion` suits a diverging colour scale on a map of the edges (`to_sf( contorted, what = "edges" )` keeps every edge attribute), with `stretch` marking the edges whose sign is estimated with confidence.
 
 ## Congruence Testing
 
