@@ -36,6 +36,11 @@
 #'    \code{mode = "bruvo"}; other modes take none, and unused arguments are
 #'    reported.
 #' @return A pairwise distance matrix (asymmetric for \code{mode = "dcGD"}).
+#'    Stratum-level matrices have the stratum names as row and column names,
+#'    in order of first appearance in \code{x}, the same order as
+#'    \code{\link{strata_coordinates}} and \code{\link{strata_distance}}.
+#'    Individual-level matrices (\code{amova}, \code{bray}, \code{bruvo})
+#'    keep the row order of \code{x}.
 #' @seealso \code{\link{dcgd}} to compute dcGD from an existing Population Graph.
 #' @export
 #' @author Rodney J. Dyer \email{rjdyer@@vcu.edu}
@@ -116,6 +121,15 @@ genetic_distance <- function( x, stratum="Population", mode, ... ){
   
   else
     stop("Unrecognized genetic distance metric being requested.")
+
+  # Rows and columns follow the data: individuals in row order, strata in
+  #   order of first appearance (as strata_coordinates() and
+  #   strata_distance() return them), not sorted as text.
+  if( mode != "amova" && mode != "bruvo" && !is.null( rownames( ret ) ) ) {
+    ord <- unique( as.character( x[[stratum]] ) )
+    if( setequal( ord, rownames( ret ) ) )
+      ret <- ret[ord, ord, drop = FALSE]
+  }
 
 
   return(ret)

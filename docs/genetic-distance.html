@@ -385,10 +385,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_distance</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"Nei"</span> )</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>D_nei</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>               Cape  Mainland Peninsula
-Cape      0.0000000 0.7267072 0.9233605
-Mainland  0.7267072 0.0000000 0.6812596
-Peninsula 0.9233605 0.6812596 0.0000000</code></pre>
+<pre><code>          Peninsula      Cape  Mainland
+Peninsula 0.0000000 0.9233304 0.6804367
+Cape      0.9233304 0.0000000 0.7258777
+Mainland  0.6804367 0.7258777 0.0000000</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -400,10 +400,10 @@ variables are collinear and being dropped from the discriminant rotation.</code>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>D_cgd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Cape  Mainland Peninsula
-Cape      0.000000  9.913083  7.136108
-Mainland  9.913083  0.000000 16.490315
-Peninsula 7.136108 16.490315  0.000000</code></pre>
+<pre><code>          Peninsula     Cape  Mainland
+Peninsula  0.000000 7.136108 16.490315
+Cape       7.136108 0.000000  9.913083
+Mainland  16.490315 9.913083  0.000000</code></pre>
 </div>
 </div>
 <p>Directional conditional genetic distance (dcGD) splits each Population Graph edge’s cGD into two directed shares using the genetic-gravity neighbourhood weights, so the matrix is asymmetric: <code>[i, j]</code> is the distance from <code>i</code> to <code>j</code>, shorter in the direction of gene flow. The bandwidth multiplier is set with <code>gamma</code> (default 0.5); see <code>vignette("genetic_gravity")</code>.</p>
@@ -416,10 +416,10 @@ variables are collinear and being dropped from the discriminant rotation.</code>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>D_dcgd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Cape Mainland Peninsula
-Cape      0.000000 1.936519  3.214012
-Mainland  7.976564 0.000000 11.190575
-Peninsula 3.922096 4.155494  0.000000</code></pre>
+<pre><code>          Peninsula     Cape Mainland
+Peninsula  0.000000 3.922096 4.155494
+Cape       3.214012 0.000000 1.936519
+Mainland  11.190575 7.976564 0.000000</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -430,10 +430,10 @@ Peninsula 3.922096 4.155494  0.000000</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>D_euc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Cape Mainland Peninsula
-Cape      0.000000 2.418731  2.494205
-Mainland  2.418731 0.000000  2.140258
-Peninsula 2.494205 2.140258  0.000000</code></pre>
+<pre><code>          Peninsula     Cape Mainland
+Peninsula  0.000000 2.494205 2.140258
+Cape       2.494205 0.000000 2.418731
+Mainland   2.140258 2.418731 0.000000</code></pre>
 </div>
 </div>
 </section>
