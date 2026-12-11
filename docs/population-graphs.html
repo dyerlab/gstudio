@@ -324,9 +324,9 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 1333270 UNW- 3 3 -- 
+<pre><code>IGRAPH 38cfcad UNW- 3 3 -- 
 + attr: name (v/c), size (v/n), weight (e/n)
-+ edges from 1333270 (vertex names):
++ edges from 38cfcad (vertex names):
 [1] Cape    --Mainland  Cape    --Peninsula Mainland--Peninsula</code></pre>
 </div>
 </div>
@@ -350,9 +350,9 @@ from the discriminant rotation.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 28faa32 UNW- 3 3 -- 
+<pre><code>IGRAPH 08c177c UNW- 3 3 -- 
 + attr: name (v/c), size (v/n), weight (e/n)
-+ edges from 28faa32 (vertex names):
++ edges from 08c177c (vertex names):
 [1] Cape    --Mainland  Cape    --Peninsula Mainland--Peninsula</code></pre>
 </div>
 </div>
@@ -366,9 +366,9 @@ being dropped from the discriminant rotation.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>graph_strict</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 6c992f5 UNW- 3 3 -- 
+<pre><code>IGRAPH 593107f UNW- 3 3 -- 
 + attr: name (v/c), size (v/n), weight (e/n)
-+ edges from 6c992f5 (vertex names):
++ edges from 593107f (vertex names):
 [1] Cape    --Mainland  Cape    --Peninsula Mainland--Peninsula</code></pre>
 </div>
 </div>
@@ -386,9 +386,9 @@ being dropped from the discriminant rotation.</code></pre>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.popgraph</span>()</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 8540c1e UNW- 4 4 -- 
+<pre><code>IGRAPH 6abb369 UNW- 4 4 -- 
 + attr: name (v/c), weight (e/n)
-+ edges from 8540c1e (vertex names):
++ edges from 6abb369 (vertex names):
 [1] A--B A--D B--C C--D</code></pre>
 </div>
 </div>
@@ -564,23 +564,76 @@ Peninsula  0.00 0.0000000  0.00</code></pre>
 </section>
 <section id="edge-contortion" class="level3" data-number="9.4.5">
 <h3 data-number="9.4.5" class="anchored" data-anchor-id="edge-contortion"><span class="header-section-number">9.4.5</span> Edge Contortion</h3>
-<p>A measure of how edges deviate from geographic expectations. It needs a graph decorated with coordinates and a physical distance matrix among its nodes, in node order:</p>
+<p>A Population Graph is estimated in genetic space, where each edge’s length is its conditional genetic distance (cGD), and its layout represents genetic covariance among sites. Pin the nodes to the sites’ physical locations instead and the edges are put under stress: some are <em>compressed</em> (the edge’s genetic distance is larger than its physical length implies, so straight-line distance understates the sites’ separation, suggesting an intermediate barrier, such as a pollinator that goes around a mountain range rather than over it) and some are <em>extended</em> (genetically closer than their physical separation implies, suggesting long-distance dispersal or a corridor).</p>
+<p><code>edge_contortion()</code> measures this for every edge as a log ratio, 0 for an edge that matches the reference, positive for compressed and negative for extended. The reference depends on <code>mode</code>:</p>
+<ul>
+<li><code>mode = "spatial"</code> (default) compares each edge’s cGD with the cGD expected for two sites that far apart under the graph’s isolation by graph distance (<code>ibgd()</code>): the least-squares line of all-pairs cGD on distance, centred on the graph’s edges (an edge is the shortest path between its sites, so edges sit below a line fitted to paths). This is the projection view, and the one for locating barriers and long-distance connections.</li>
+<li><code>mode = "graph"</code> compares each edge’s cGD per km with the graph-wide ratio over all edges. An edge’s cGD reflects the conditional dependence of its two sites rather than accumulated distance, so it often barely changes with edge length, and this ratio then mostly separates short edges (positive) from long ones (negative). Use it for questions asked in graph space, such as whether genetic covariance differs between short and long edges.</li>
+</ul>
+<p>By default the physical distance is the great-circle distance between the nodes’ coordinates; pass <code>P =</code> for any other distance matrix (resistance, for example).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">V</span>( lopho_dec )<span class="sc">$</span>name</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>P     <span class="ot">&lt;-</span> baja <span class="sc">|&gt;</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">strata_distance</span>( <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>( <span class="at">P =</span> P[nodes, nodes] )</span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>stretch <span class="sc">|&gt;</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">table</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>()</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>contortion <span class="sc">|&gt;</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+-1.1262 -0.3998 -0.1020  0.0000  0.4437  0.8665 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the IBGD line each edge was compared with</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">graph_attr</span>( contorted, <span class="st">"contortion_ibgd"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> intercept      slope 
+9.63163404 0.01982064 </code></pre>
+</div>
+</div>
+<p>With the genotypes the graph was built from, a bootstrap over individuals within sites gives each edge a confidence interval and labels it <code>"Compressed"</code> or <code>"Extended"</code> when the interval excludes zero, and <code>"Neither"</code> otherwise. The interval reflects the sampling of individuals, not drift, so a label says the edge’s departure from the reference (re-estimated in every replicate) is estimated with confidence, not that gene flow along it is significantly reduced. Every site needs at least four individuals:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>n_site <span class="ot">&lt;-</span> <span class="fu">table</span>( arapat<span class="sc">$</span>Population )</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>arapat4 <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Population <span class="sc">%in%</span> <span class="fu">names</span>( n_site )[n_site <span class="sc">&gt;=</span> <span class="dv">4</span>] ) <span class="sc">|&gt;</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">42</span> )</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> arapat4 <span class="sc">|&gt;</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>( <span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">decorate =</span> <span class="cn">TRUE</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>( <span class="at">x =</span> arapat4, <span class="at">nboot =</span> <span class="dv">99</span> )</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>stretch <span class="sc">|&gt;</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">table</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Compressed   Extended 
-        26         24 </code></pre>
+Compressed   Extended    Neither 
+         7          1         63 </code></pre>
 </div>
 </div>
+<p>The numeric <code>contortion</code> suits a diverging colour scale on a map of the edges (<code>to_sf( contorted, what = "edges" )</code> keeps every edge attribute), with <code>stretch</code> marking the edges whose sign is estimated with confidence.</p>
+<p>The same comparison can be made for every pair of sites, not just the adjacent ones. <code>to_sf( graph, what = "paths" )</code> returns the shortest path between each connected pair as a line through the sites on it, with the path’s cGD (the sum of its edges), the distance between its ends, and its contortion against the graph’s isolation by graph distance:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">to_sf</span>( contorted, <span class="at">what =</span> <span class="st">"paths"</span> )</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>paths <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>( <span class="fu">desc</span>( contortion ) ) <span class="sc">|&gt;</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  from   to steps                                            path      cGD
+1  153   48     7  153 &gt; 58 &gt; 169 &gt; 164 &gt; Const &gt; 163 &gt; ESan &gt; 48 32.64722
+2  153  156     7   153 &gt; 58 &gt; 169 &gt; 164 &gt; Const &gt; 163 &gt; 75 &gt; 156 36.09546
+3  153  157     7 153 &gt; 58 &gt; 169 &gt; 164 &gt; Const &gt; 163 &gt; ESan &gt; 157 32.92234
+4   75   77     5               75 &gt; 163 &gt; Const &gt; 164 &gt; 165 &gt; 77 31.06266
+5  153 ESan     6       153 &gt; 58 &gt; 169 &gt; 164 &gt; Const &gt; 163 &gt; ESan 29.16229
+6  153   73     7  153 &gt; 58 &gt; 169 &gt; 164 &gt; Const &gt; 163 &gt; ESan &gt; 73 32.79067
+  distance contortion
+1 21.23762   1.721337
+2 49.08449   1.648668
+3 39.30805   1.614065
+4 32.45421   1.598230
+5 37.35675   1.504655
+6 63.65897   1.472745</code></pre>
+</div>
+</div>
+<p>As an <code>sf</code> data frame it maps directly, for example with <code>ggplot( paths ) + geom_sf( aes( colour = contortion ) )</code>.</p>
 </section>
 </section>
 <section id="congruence-testing" class="level2" data-number="9.5">
@@ -589,20 +642,20 @@ Compressed   Extended
 <h3 data-number="9.5.1" class="anchored" data-anchor-id="topology-congruence"><span class="header-section-number">9.5.1</span> Topology Congruence</h3>
 <p>Compare the topology of two population graphs. Here we ask whether two independent sets of markers give the beetles the same graph, building one graph from the first four loci and one from the last four:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, LTRS, WNT, EN, EF ) <span class="sc">|&gt;</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>graph_b <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, ZMP, AML, ATPS, MP20 ) <span class="sc">|&gt;</span></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">congruence_topology</span>( graph_b )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, LTRS, WNT, EN, EF ) <span class="sc">|&gt;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>graph_b <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, ZMP, AML, ATPS, MP20 ) <span class="sc">|&gt;</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">congruence_topology</span>( graph_b )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 3f79022 UN-- 39 28 -- 
+<pre><code>IGRAPH 86ab8b4 UN-- 39 28 -- 
 + attr: name (v/c), size.1 (v/n), size.2 (v/n)
-+ edges from 3f79022 (vertex names):
++ edges from 86ab8b4 (vertex names):
  [1] 101--102   101--32    102--32    12 --161   153--58    156--157  
  [7] 157--ESan  159--171   159--89    160--SFr   161--162   161--93   
 [13] 163--ESan  164--Const 165--168   168--51    168--64    171--173  
@@ -615,8 +668,8 @@ Compressed   Extended
 <h3 data-number="9.5.2" class="anchored" data-anchor-id="statistical-testing"><span class="header-section-number">9.5.2</span> Statistical Testing</h3>
 <p>Use <code>test_congruence()</code> to test whether two graphs are more similar in topology than expected by chance:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test_congruence</span>( graph_b )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test_congruence</span>( graph_b )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Pearson's product-moment correlation
@@ -636,8 +689,8 @@ sample estimates:
 <h3 data-number="9.5.3" class="anchored" data-anchor-id="edge-stability"><span class="header-section-number">9.5.3</span> Edge Stability</h3>
 <p>The <code>permute_popgraph()</code> function bootstraps individuals within each stratum, rebuilds the graph <code>nboot</code> times (default 999) and returns a graph whose edge weights are the fraction of bootstrap graphs containing each edge:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>boot_graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">permute_popgraph</span>( groups, <span class="at">nboot =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>boot_graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">permute_popgraph</span>( groups, <span class="at">nboot =</span> <span class="dv">999</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
@@ -645,9 +698,9 @@ sample estimates:
 <h2 data-number="9.6" class="anchored" data-anchor-id="subgraph-operations"><span class="header-section-number">9.6</span> Subgraph Operations</h2>
 <p>The <code>-</code> operator computes the difference between two popgraphs (removes edges in common). You can also extract subgraphs using igraph functions:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>smaller <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">delete_vertices</span>( <span class="st">"SenBas"</span> )</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( smaller )<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>smaller <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">delete_vertices</span>( <span class="st">"SenBas"</span> )</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( smaller )<span class="sc">$</span>name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "BaC"  "Ctv"  "LaV"  "Lig"  "PtC"  "PtP"  "SLG"  "SnE"  "SnF"  "SnI" 
 [11] "StR"  "TsS"  "CP"   "LF"   "PL"   "Seri" "SG"   "SI"   "SN"   "TS"  </code></pre>
@@ -659,9 +712,9 @@ sample estimates:
 <section id="to-adjacency-matrix" class="level3" data-number="9.7.1">
 <h3 data-number="9.7.1" class="anchored" data-anchor-id="to-adjacency-matrix"><span class="header-section-number">9.7.1</span> To Adjacency Matrix</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_matrix</span>()</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_matrix</span>()</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    BaC Ctv LaV Lig PtC
 BaC   0   0   1   1   0
@@ -675,9 +728,9 @@ PtC   0   0   0   1   0</code></pre>
 <section id="to-data-frame" class="level3" data-number="9.7.2">
 <h3 data-number="9.7.2" class="anchored" data-anchor-id="to-data-frame"><span class="header-section-number">9.7.2</span> To Data Frame</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_df</span>() <span class="sc">|&gt;</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_df</span>() <span class="sc">|&gt;</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Stratum      size region
 1     BaC 12.158810   Baja
@@ -692,42 +745,42 @@ PtC   0   0   0   1   0</code></pre>
 <section id="to-json" class="level3" data-number="9.7.3">
 <h3 data-number="9.7.3" class="anchored" data-anchor-id="to-json"><span class="header-section-number">9.7.3</span> To JSON</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_json</span>() <span class="sc">|&gt;</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_json</span>() <span class="sc">|&gt;</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="to-spatial-formats" class="level3" data-number="9.7.4">
 <h3 data-number="9.7.4" class="anchored" data-anchor-id="to-spatial-formats"><span class="header-section-number">9.7.4</span> To Spatial Formats</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># As sf object</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>sf_obj <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_sf</span>()</span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="co"># As KML</span></span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_kml</span>( <span class="at">file =</span> <span class="st">"lopho.kml"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># As sf object</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>sf_obj <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_sf</span>()</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="co"># As KML</span></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_kml</span>( <span class="at">file =</span> <span class="st">"lopho.kml"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="to-pgraph-format" class="level3" data-number="9.7.5">
 <h3 data-number="9.7.5" class="anchored" data-anchor-id="to-pgraph-format"><span class="header-section-number">9.7.5</span> To pgraph Format</h3>
 <p>The <code>.pgraph</code> format is a simple text representation:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_popgraph</span>( <span class="at">file =</span> <span class="st">"lopho.pgraph"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_popgraph</span>( <span class="at">file =</span> <span class="st">"lopho.pgraph"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="reading-a-population-graph" class="level3" data-number="9.7.6">
 <h3 data-number="9.7.6" class="anchored" data-anchor-id="reading-a-population-graph"><span class="header-section-number">9.7.6</span> Reading a Population Graph</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>, <span class="st">"lopho.pgraph"</span>, <span class="at">package =</span> <span class="st">"gstudio"</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_popgraph</span>()</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>, <span class="st">"lopho.pgraph"</span>, <span class="at">package =</span> <span class="st">"gstudio"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_popgraph</span>()</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH 6f81c6a UNW- 21 50 -- 
+<pre><code>IGRAPH 5cb2c33 UNW- 21 50 -- 
 + attr: name (v/c), size (v/n), color (v/c), weight (e/n)
-+ edges from 6f81c6a (vertex names):
++ edges from 5cb2c33 (vertex names):
  [1] BaC --LaV    BaC --Lig    BaC --PtP    BaC --SnE    BaC --SnI   
  [6] BaC --StR    BaC --SenBas Ctv --PtP    Ctv --SLG    Ctv --SnF   
 [11] Ctv --SenBas LaV --Lig    LaV --SnE    LaV --SnF    LaV --TsS   
@@ -745,33 +798,33 @@ PtC   0   0   0   1   0</code></pre>
 <h2 data-number="9.8" class="anchored" data-anchor-id="plotting"><span class="header-section-number">9.8</span> Plotting</h2>
 <p><code>plot()</code> draws a Population Graph with ggplot2 and returns a <code>ggplot</code> you can extend with <code>+</code>. Nodes are placed from <code>Longitude</code>/<code>Latitude</code> vertex attributes when present (for example after <code>decorate_graph()</code>), and otherwise with a Kamada-Kawai layout; pass <code>layout =</code> to choose another layout name, a layout function, or a coordinate table. The same <code>layout</code>, <code>node_size</code>, <code>node_labels</code>, <code>node_fill</code>, <code>edges</code> and <code>edge_width</code> options apply to <code>plot()</code> on a gravity field and to <code>animate_popgraphs()</code>. Directed graphs from <code>asymmetric_popgraph()</code> are drawn with arrows. For fully custom figures, use ggraph (see the Visualization article).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="population-graphs_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="population-graphs_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>On a decorated graph, nodes are placed at their coordinates. For context, draw the graph over a map: <code>base =</code> takes any ggplot, here a grey outline of the land from Natural Earth (the <code>rnaturalearth</code> package), and the graph’s layers go on top. The Visualization chapter (<a href="visualization.html" class="quarto-xref"><span>Chapter 13</span></a>) adds sea labels and a north arrow.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>land      <span class="ot">&lt;-</span> rnaturalearth<span class="sc">::</span><span class="fu">ne_countries</span>( <span class="at">country =</span> countries,</span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">scale =</span> <span class="st">"medium"</span>,</span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">returnclass =</span> <span class="st">"sf"</span> )</span>
-<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>baja_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>( <span class="at">data =</span> land, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"grey55"</span> ) <span class="sc">+</span></span>
-<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>( <span class="at">xlim =</span> <span class="fu">c</span>( <span class="sc">-</span><span class="dv">116</span>, <span class="sc">-</span><span class="fl">108.5</span> ), <span class="at">ylim =</span> <span class="fu">c</span>( <span class="fl">22.5</span>, <span class="fl">32.5</span> ) )</span>
-<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>( <span class="at">base =</span> baja_map )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>land      <span class="ot">&lt;-</span> rnaturalearth<span class="sc">::</span><span class="fu">ne_countries</span>( <span class="at">country =</span> countries,</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">scale =</span> <span class="st">"medium"</span>,</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">returnclass =</span> <span class="st">"sf"</span> )</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>baja_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>( <span class="at">data =</span> land, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"grey55"</span> ) <span class="sc">+</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>( <span class="at">xlim =</span> <span class="fu">c</span>( <span class="sc">-</span><span class="dv">116</span>, <span class="sc">-</span><span class="fl">108.5</span> ), <span class="at">ylim =</span> <span class="fu">c</span>( <span class="fl">22.5</span>, <span class="fl">32.5</span> ) )</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>( <span class="at">base =</span> baja_map )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="population-graphs_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="576"></p>
+<p><img src="population-graphs_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="576"></p>
 </figure>
 </div>
 </div>
@@ -781,21 +834,21 @@ PtC   0   0   0   1   0</code></pre>
 <h2 data-number="9.9" class="anchored" data-anchor-id="randomization"><span class="header-section-number">9.9</span> Randomization</h2>
 <p>Generate a random graph with the same nodes and degree sequence as the original (the default, <code>mode = "degree"</code>, uses degree-preserving edge swaps), or with the same number of edges placed at random (<code>mode = "full"</code>):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>rg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">randomize_graph</span>()</span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>rg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>rg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">randomize_graph</span>()</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>rg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>IGRAPH a379136 UN-- 21 50 -- 
+<pre><code>IGRAPH a2bfe20 UN-- 21 50 -- 
 + attr: name (v/c), size (v/n), region (v/c)
-+ edges from a379136 (vertex names):
- [1] PtC   --SnE    SnF   --SN     SnI   --CP     LaV   --TsS    Lig   --Seri  
- [6] Ctv   --PtP    PtC   --SnI    SnE   --SnF    TsS   --CP     SI    --SN    
-[11] PtP   --SnF    Lig   --TS     Ctv   --LaV    PL    --SI     BaC   --LF    
-[16] Lig   --PtP    LF    --Seri   SLG   --LF     SenBas--Seri   SnF   --StR   
-[21] BaC   --SenBas SLG   --SI     StR   --PL     LF    --SN     SnI   --StR   
-[26] PtP   --SnE    PtC   --SN     BaC   --Lig    SnI   --PL     PL    --SenBas
-[31] LaV   --Lig    SenBas--SG     PtC   --CP     SLG   --CP     BaC   --SI    
-[36] StR   --TS     SnI   --TS     Ctv   --StR    BaC   --SG     SnF   --SG    
++ edges from a2bfe20 (vertex names):
+ [1] BaC   --SnF    Ctv   --PtP    CP    --SI     SI    --SN     LaV   --Lig   
+ [6] LaV   --StR    PtP   --StR    SnF   --Seri   LaV   --PtP    PtC   --SG    
+[11] PL    --SenBas SenBas--Seri   BaC   --StR    SnE   --SnF    SnF   --PL    
+[16] BaC   --PL     BaC   --CP     Lig   --SnI    PtP   --Seri   LaV   --TS    
+[21] PtC   --LF     CP    --SG     BaC   --SnE    Lig   --StR    Lig   --LF    
+[26] SnI   --SenBas SLG   --StR    Lig   --CP     SnI   --StR    PtC   --SLG   
+[31] Lig   --SI     SN    --TS     Ctv   --StR    SnI   --TS     SnI   --TsS   
+[36] PtC   --SenBas Ctv   --TsS    SLG   --SI     SG    --SN     LaV   --SnE   
 + ... omitted several edges</code></pre>
 </div>
 </div>
@@ -804,20 +857,20 @@ PtC   0   0   0   1   0</code></pre>
 <section id="without-pipes" class="level2" data-number="9.10">
 <h2 data-number="9.10" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">9.10</span> Without Pipes</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">population_graph</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( arapat ),</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ),</span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alpha =</span> <span class="fl">0.05</span> )</span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> <span class="fu">decorate_graph</span>( lopho, baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>cd        <span class="ot">&lt;-</span> <span class="fu">centroid_distance</span>( <span class="fu">to_mv</span>( arapat ), <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ) )</span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="fu">congruence_topology</span>( graph_a, graph_b )</span>
-<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="fu">test_congruence</span>( graph_a, graph_b )</span>
-<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>M    <span class="ot">&lt;-</span> <span class="fu">to_matrix</span>( lopho )</span>
-<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>,</span>
-<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"lopho.pgraph"</span>,</span>
-<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"gstudio"</span> )</span>
-<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>g    <span class="ot">&lt;-</span> <span class="fu">read_popgraph</span>( path )</span>
-<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( lopho, <span class="at">layout =</span> <span class="st">"kk"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">population_graph</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( arapat ),</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ),</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alpha =</span> <span class="fl">0.05</span> )</span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> <span class="fu">decorate_graph</span>( lopho, baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>cd        <span class="ot">&lt;-</span> <span class="fu">centroid_distance</span>( <span class="fu">to_mv</span>( arapat ), <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ) )</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a><span class="fu">congruence_topology</span>( graph_a, graph_b )</span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a><span class="fu">test_congruence</span>( graph_a, graph_b )</span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>M    <span class="ot">&lt;-</span> <span class="fu">to_matrix</span>( lopho )</span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>,</span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"lopho.pgraph"</span>,</span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"gstudio"</span> )</span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>g    <span class="ot">&lt;-</span> <span class="fu">read_popgraph</span>( path )</span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( lopho, <span class="at">layout =</span> <span class="st">"kk"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -1289,339 +1342,377 @@ PtC   0   0   0   1   0</code></pre>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Population Graphs</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>Population Graphs are a graph-theoretic approach to understanding among-population genetic connectivity (Dyer &amp; Nason 2004). Rather than assuming a specific model of gene flow (e.g., island or stepping-stone), population graphs estimate the conditional genetic covariance structure among populations, retaining only statistically significant edges.</span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
-<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
-<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( igraph )</span>
-<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span>
-<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
-<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Constructing a Population Graph</span></span>
-<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### From a Data Frame</span></span>
-<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a>The easiest way to create a population graph is with <span class="in">`population_graph()`</span>, which handles the conversion from genotypes to multivariate data internally:</span>
-<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-25"><a href="#cb57-25" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-26"><a href="#cb57-26" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb57-27"><a href="#cb57-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb57-28"><a href="#cb57-28" aria-hidden="true" tabindex="-1"></a>graph</span>
-<span id="cb57-29"><a href="#cb57-29" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-30"><a href="#cb57-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-31"><a href="#cb57-31" aria-hidden="true" tabindex="-1"></a><span class="fu">### From a Multivariate Matrix</span></span>
-<span id="cb57-32"><a href="#cb57-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-33"><a href="#cb57-33" aria-hidden="true" tabindex="-1"></a>For more control, convert genotypes to multivariate format first, then call <span class="in">`popgraph()`</span> directly:</span>
-<span id="cb57-34"><a href="#cb57-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-37"><a href="#cb57-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-38"><a href="#cb57-38" aria-hidden="true" tabindex="-1"></a>mv <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb57-39"><a href="#cb57-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_mv</span>()</span>
-<span id="cb57-40"><a href="#cb57-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-41"><a href="#cb57-41" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb57-42"><a href="#cb57-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( Species ) <span class="sc">|&gt;</span></span>
-<span id="cb57-43"><a href="#cb57-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>()</span>
-<span id="cb57-44"><a href="#cb57-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-45"><a href="#cb57-45" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb57-46"><a href="#cb57-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">popgraph</span>( groups )</span>
-<span id="cb57-47"><a href="#cb57-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-48"><a href="#cb57-48" aria-hidden="true" tabindex="-1"></a>graph</span>
-<span id="cb57-49"><a href="#cb57-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-50"><a href="#cb57-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-51"><a href="#cb57-51" aria-hidden="true" tabindex="-1"></a>The <span class="in">`alpha`</span> parameter controls edge retention significance (default 0.05):</span>
-<span id="cb57-52"><a href="#cb57-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-55"><a href="#cb57-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-56"><a href="#cb57-56" aria-hidden="true" tabindex="-1"></a>graph_strict <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb57-57"><a href="#cb57-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">popgraph</span>( groups, <span class="at">alpha =</span> <span class="fl">0.01</span> )</span>
-<span id="cb57-58"><a href="#cb57-58" aria-hidden="true" tabindex="-1"></a>graph_strict</span>
-<span id="cb57-59"><a href="#cb57-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-60"><a href="#cb57-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-61"><a href="#cb57-61" aria-hidden="true" tabindex="-1"></a><span class="fu">### From an Adjacency Matrix</span></span>
-<span id="cb57-62"><a href="#cb57-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-63"><a href="#cb57-63" aria-hidden="true" tabindex="-1"></a>Use <span class="in">`as.popgraph()`</span> to convert a pre-computed adjacency matrix:</span>
-<span id="cb57-64"><a href="#cb57-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-67"><a href="#cb57-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-68"><a href="#cb57-68" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>( <span class="fu">c</span>( <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
-<span id="cb57-69"><a href="#cb57-69" aria-hidden="true" tabindex="-1"></a>                <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
-<span id="cb57-70"><a href="#cb57-70" aria-hidden="true" tabindex="-1"></a>                <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
-<span id="cb57-71"><a href="#cb57-71" aria-hidden="true" tabindex="-1"></a>                <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span> ), <span class="at">nrow =</span> <span class="dv">4</span> )</span>
-<span id="cb57-72"><a href="#cb57-72" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>( A ) <span class="ot">&lt;-</span> <span class="fu">colnames</span>( A ) <span class="ot">&lt;-</span> LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
-<span id="cb57-73"><a href="#cb57-73" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> A <span class="sc">|&gt;</span></span>
-<span id="cb57-74"><a href="#cb57-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.popgraph</span>()</span>
-<span id="cb57-75"><a href="#cb57-75" aria-hidden="true" tabindex="-1"></a>g</span>
-<span id="cb57-76"><a href="#cb57-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-77"><a href="#cb57-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-78"><a href="#cb57-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bundled Population Graphs</span></span>
-<span id="cb57-79"><a href="#cb57-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-80"><a href="#cb57-80" aria-hidden="true" tabindex="-1"></a>The package includes one pre-computed population graph, *Lophocereus* from Dyer &amp; Nason (2004):</span>
-<span id="cb57-81"><a href="#cb57-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-84"><a href="#cb57-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-85"><a href="#cb57-85" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( lopho )</span>
-<span id="cb57-86"><a href="#cb57-86" aria-hidden="true" tabindex="-1"></a>lopho</span>
-<span id="cb57-87"><a href="#cb57-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-88"><a href="#cb57-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-89"><a href="#cb57-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Decorating a Graph</span></span>
-<span id="cb57-90"><a href="#cb57-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-91"><a href="#cb57-91" aria-hidden="true" tabindex="-1"></a>The <span class="in">`decorate_graph()`</span> function merges external data into graph vertex attributes. This is essential for spatial visualization:</span>
-<span id="cb57-92"><a href="#cb57-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-95"><a href="#cb57-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-96"><a href="#cb57-96" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( baja )</span>
-<span id="cb57-97"><a href="#cb57-97" aria-hidden="true" tabindex="-1"></a>baja <span class="sc">|&gt;</span></span>
-<span id="cb57-98"><a href="#cb57-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
-<span id="cb57-99"><a href="#cb57-99" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-100"><a href="#cb57-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-103"><a href="#cb57-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-104"><a href="#cb57-104" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-105"><a href="#cb57-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">decorate_graph</span>( baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
-<span id="cb57-106"><a href="#cb57-106" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-107"><a href="#cb57-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vertex_attr_names</span>()</span>
-<span id="cb57-108"><a href="#cb57-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-109"><a href="#cb57-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-110"><a href="#cb57-110" aria-hidden="true" tabindex="-1"></a>Now the graph nodes carry coordinate and metadata attributes.</span>
-<span id="cb57-111"><a href="#cb57-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-112"><a href="#cb57-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Graph Metrics</span></span>
-<span id="cb57-113"><a href="#cb57-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-114"><a href="#cb57-114" aria-hidden="true" tabindex="-1"></a><span class="fu">### Node Properties</span></span>
-<span id="cb57-115"><a href="#cb57-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-118"><a href="#cb57-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-119"><a href="#cb57-119" aria-hidden="true" tabindex="-1"></a><span class="co"># Vertex names</span></span>
-<span id="cb57-120"><a href="#cb57-120" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( lopho )<span class="sc">$</span>name</span>
-<span id="cb57-121"><a href="#cb57-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-122"><a href="#cb57-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-125"><a href="#cb57-125" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-126"><a href="#cb57-126" aria-hidden="true" tabindex="-1"></a><span class="co"># Degree (number of edges)</span></span>
-<span id="cb57-127"><a href="#cb57-127" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-128"><a href="#cb57-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">degree</span>()</span>
-<span id="cb57-129"><a href="#cb57-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-130"><a href="#cb57-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-133"><a href="#cb57-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-134"><a href="#cb57-134" aria-hidden="true" tabindex="-1"></a><span class="co"># Betweenness centrality</span></span>
-<span id="cb57-135"><a href="#cb57-135" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-136"><a href="#cb57-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">betweenness</span>()</span>
-<span id="cb57-137"><a href="#cb57-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-138"><a href="#cb57-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-139"><a href="#cb57-139" aria-hidden="true" tabindex="-1"></a><span class="fu">### Centroid Distance</span></span>
-<span id="cb57-140"><a href="#cb57-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-141"><a href="#cb57-141" aria-hidden="true" tabindex="-1"></a>The multivariate centroid distance between population centroids in discriminant space:</span>
-<span id="cb57-142"><a href="#cb57-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-145"><a href="#cb57-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-146"><a href="#cb57-146" aria-hidden="true" tabindex="-1"></a>cd <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb57-147"><a href="#cb57-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">centroid_distance</span>( groups )</span>
-<span id="cb57-148"><a href="#cb57-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-149"><a href="#cb57-149" aria-hidden="true" tabindex="-1"></a>cd</span>
-<span id="cb57-150"><a href="#cb57-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-151"><a href="#cb57-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-152"><a href="#cb57-152" aria-hidden="true" tabindex="-1"></a><span class="fu">### Centroid Variance</span></span>
-<span id="cb57-153"><a href="#cb57-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-154"><a href="#cb57-154" aria-hidden="true" tabindex="-1"></a>Multivariate variance around each population centroid:</span>
-<span id="cb57-155"><a href="#cb57-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-158"><a href="#cb57-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-159"><a href="#cb57-159" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb57-160"><a href="#cb57-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">centroid_variance</span>( groups )</span>
-<span id="cb57-161"><a href="#cb57-161" aria-hidden="true" tabindex="-1"></a>cv</span>
-<span id="cb57-162"><a href="#cb57-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-163"><a href="#cb57-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-164"><a href="#cb57-164" aria-hidden="true" tabindex="-1"></a><span class="fu">### Shannon Entropy</span></span>
-<span id="cb57-165"><a href="#cb57-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-166"><a href="#cb57-166" aria-hidden="true" tabindex="-1"></a>Shannon entropy quantifies the uncertainty in a probability distribution:</span>
-<span id="cb57-167"><a href="#cb57-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-170"><a href="#cb57-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-171"><a href="#cb57-171" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy of the degree distribution</span></span>
-<span id="cb57-172"><a href="#cb57-172" aria-hidden="true" tabindex="-1"></a>deg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-173"><a href="#cb57-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">degree</span>()</span>
-<span id="cb57-174"><a href="#cb57-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-175"><a href="#cb57-175" aria-hidden="true" tabindex="-1"></a>( deg <span class="sc">/</span> <span class="fu">sum</span>( deg ) ) <span class="sc">|&gt;</span></span>
-<span id="cb57-176"><a href="#cb57-176" aria-hidden="true" tabindex="-1"></a>  <span class="fu">shannon_entropy</span>()</span>
-<span id="cb57-177"><a href="#cb57-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-178"><a href="#cb57-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-179"><a href="#cb57-179" aria-hidden="true" tabindex="-1"></a><span class="fu">### Edge Contortion</span></span>
-<span id="cb57-180"><a href="#cb57-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-181"><a href="#cb57-181" aria-hidden="true" tabindex="-1"></a>A measure of how edges deviate from geographic expectations.  It needs a graph decorated with coordinates and a physical distance matrix among its nodes, in node order:</span>
-<span id="cb57-182"><a href="#cb57-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-185"><a href="#cb57-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-186"><a href="#cb57-186" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> igraph<span class="sc">::</span><span class="fu">V</span>( lopho_dec )<span class="sc">$</span>name</span>
-<span id="cb57-187"><a href="#cb57-187" aria-hidden="true" tabindex="-1"></a>P     <span class="ot">&lt;-</span> baja <span class="sc">|&gt;</span></span>
-<span id="cb57-188"><a href="#cb57-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">strata_distance</span>( <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
-<span id="cb57-189"><a href="#cb57-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-190"><a href="#cb57-190" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-191"><a href="#cb57-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>( <span class="at">P =</span> P[nodes, nodes] )</span>
-<span id="cb57-192"><a href="#cb57-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-193"><a href="#cb57-193" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>stretch <span class="sc">|&gt;</span></span>
-<span id="cb57-194"><a href="#cb57-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">table</span>()</span>
-<span id="cb57-195"><a href="#cb57-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-196"><a href="#cb57-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-197"><a href="#cb57-197" aria-hidden="true" tabindex="-1"></a><span class="fu">## Congruence Testing</span></span>
-<span id="cb57-198"><a href="#cb57-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-199"><a href="#cb57-199" aria-hidden="true" tabindex="-1"></a><span class="fu">### Topology Congruence</span></span>
-<span id="cb57-200"><a href="#cb57-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-201"><a href="#cb57-201" aria-hidden="true" tabindex="-1"></a>Compare the topology of two population graphs.  Here we ask whether two independent sets of markers give the beetles the same graph, building one graph from the first four loci and one from the last four:</span>
-<span id="cb57-202"><a href="#cb57-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-205"><a href="#cb57-205" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-206"><a href="#cb57-206" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
-<span id="cb57-207"><a href="#cb57-207" aria-hidden="true" tabindex="-1"></a>graph_a <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb57-208"><a href="#cb57-208" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, LTRS, WNT, EN, EF ) <span class="sc">|&gt;</span></span>
-<span id="cb57-209"><a href="#cb57-209" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
-<span id="cb57-210"><a href="#cb57-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-211"><a href="#cb57-211" aria-hidden="true" tabindex="-1"></a>graph_b <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
-<span id="cb57-212"><a href="#cb57-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, ZMP, AML, ATPS, MP20 ) <span class="sc">|&gt;</span></span>
-<span id="cb57-213"><a href="#cb57-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
-<span id="cb57-214"><a href="#cb57-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-215"><a href="#cb57-215" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
-<span id="cb57-216"><a href="#cb57-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">congruence_topology</span>( graph_b )</span>
-<span id="cb57-217"><a href="#cb57-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-218"><a href="#cb57-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-219"><a href="#cb57-219" aria-hidden="true" tabindex="-1"></a><span class="fu">### Statistical Testing</span></span>
-<span id="cb57-220"><a href="#cb57-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-221"><a href="#cb57-221" aria-hidden="true" tabindex="-1"></a>Use <span class="in">`test_congruence()`</span> to test whether two graphs are more similar in topology than expected by chance:</span>
-<span id="cb57-222"><a href="#cb57-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-225"><a href="#cb57-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-226"><a href="#cb57-226" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
-<span id="cb57-227"><a href="#cb57-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test_congruence</span>( graph_b )</span>
-<span id="cb57-228"><a href="#cb57-228" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-229"><a href="#cb57-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-230"><a href="#cb57-230" aria-hidden="true" tabindex="-1"></a><span class="fu">### Edge Stability</span></span>
-<span id="cb57-231"><a href="#cb57-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-232"><a href="#cb57-232" aria-hidden="true" tabindex="-1"></a>The <span class="in">`permute_popgraph()`</span> function bootstraps individuals within each stratum, rebuilds the graph <span class="in">`nboot`</span> times (default 999) and returns a graph whose edge weights are the fraction of bootstrap graphs containing each edge:</span>
-<span id="cb57-233"><a href="#cb57-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-236"><a href="#cb57-236" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-237"><a href="#cb57-237" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb57-238"><a href="#cb57-238" aria-hidden="true" tabindex="-1"></a>boot_graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
-<span id="cb57-239"><a href="#cb57-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">permute_popgraph</span>( groups, <span class="at">nboot =</span> <span class="dv">999</span> )</span>
-<span id="cb57-240"><a href="#cb57-240" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-241"><a href="#cb57-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-242"><a href="#cb57-242" aria-hidden="true" tabindex="-1"></a><span class="fu">## Subgraph Operations</span></span>
-<span id="cb57-243"><a href="#cb57-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-244"><a href="#cb57-244" aria-hidden="true" tabindex="-1"></a>The <span class="in">`-`</span> operator computes the difference between two popgraphs (removes edges in common). You can also extract subgraphs using igraph functions:</span>
-<span id="cb57-245"><a href="#cb57-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-248"><a href="#cb57-248" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-249"><a href="#cb57-249" aria-hidden="true" tabindex="-1"></a>smaller <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-250"><a href="#cb57-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">delete_vertices</span>( <span class="st">"SenBas"</span> )</span>
-<span id="cb57-251"><a href="#cb57-251" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( smaller )<span class="sc">$</span>name</span>
-<span id="cb57-252"><a href="#cb57-252" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-253"><a href="#cb57-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-254"><a href="#cb57-254" aria-hidden="true" tabindex="-1"></a><span class="fu">## Export Formats</span></span>
-<span id="cb57-255"><a href="#cb57-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-256"><a href="#cb57-256" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Adjacency Matrix</span></span>
-<span id="cb57-257"><a href="#cb57-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-260"><a href="#cb57-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-261"><a href="#cb57-261" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-262"><a href="#cb57-262" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_matrix</span>()</span>
-<span id="cb57-263"><a href="#cb57-263" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
-<span id="cb57-264"><a href="#cb57-264" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-265"><a href="#cb57-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-266"><a href="#cb57-266" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Data Frame</span></span>
-<span id="cb57-267"><a href="#cb57-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-270"><a href="#cb57-270" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-271"><a href="#cb57-271" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-272"><a href="#cb57-272" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_df</span>() <span class="sc">|&gt;</span></span>
-<span id="cb57-273"><a href="#cb57-273" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
-<span id="cb57-274"><a href="#cb57-274" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-275"><a href="#cb57-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-276"><a href="#cb57-276" aria-hidden="true" tabindex="-1"></a><span class="fu">### To JSON</span></span>
-<span id="cb57-277"><a href="#cb57-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-280"><a href="#cb57-280" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-281"><a href="#cb57-281" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb57-282"><a href="#cb57-282" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-283"><a href="#cb57-283" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_json</span>() <span class="sc">|&gt;</span></span>
-<span id="cb57-284"><a href="#cb57-284" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
-<span id="cb57-285"><a href="#cb57-285" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-286"><a href="#cb57-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-287"><a href="#cb57-287" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Spatial Formats</span></span>
-<span id="cb57-288"><a href="#cb57-288" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-291"><a href="#cb57-291" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-292"><a href="#cb57-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb57-293"><a href="#cb57-293" aria-hidden="true" tabindex="-1"></a><span class="co"># As sf object</span></span>
-<span id="cb57-294"><a href="#cb57-294" aria-hidden="true" tabindex="-1"></a>sf_obj <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-295"><a href="#cb57-295" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_sf</span>()</span>
-<span id="cb57-296"><a href="#cb57-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-297"><a href="#cb57-297" aria-hidden="true" tabindex="-1"></a><span class="co"># As KML</span></span>
-<span id="cb57-298"><a href="#cb57-298" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-299"><a href="#cb57-299" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_kml</span>( <span class="at">file =</span> <span class="st">"lopho.kml"</span> )</span>
-<span id="cb57-300"><a href="#cb57-300" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-301"><a href="#cb57-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-302"><a href="#cb57-302" aria-hidden="true" tabindex="-1"></a><span class="fu">### To pgraph Format</span></span>
-<span id="cb57-303"><a href="#cb57-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-304"><a href="#cb57-304" aria-hidden="true" tabindex="-1"></a>The <span class="in">`.pgraph`</span> format is a simple text representation:</span>
-<span id="cb57-305"><a href="#cb57-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-308"><a href="#cb57-308" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-309"><a href="#cb57-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb57-310"><a href="#cb57-310" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-311"><a href="#cb57-311" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_popgraph</span>( <span class="at">file =</span> <span class="st">"lopho.pgraph"</span> )</span>
-<span id="cb57-312"><a href="#cb57-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-313"><a href="#cb57-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-314"><a href="#cb57-314" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reading a Population Graph</span></span>
-<span id="cb57-315"><a href="#cb57-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-318"><a href="#cb57-318" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-319"><a href="#cb57-319" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>, <span class="st">"lopho.pgraph"</span>, <span class="at">package =</span> <span class="st">"gstudio"</span> ) <span class="sc">|&gt;</span></span>
-<span id="cb57-320"><a href="#cb57-320" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_popgraph</span>()</span>
-<span id="cb57-321"><a href="#cb57-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-322"><a href="#cb57-322" aria-hidden="true" tabindex="-1"></a>g</span>
-<span id="cb57-323"><a href="#cb57-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-324"><a href="#cb57-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-325"><a href="#cb57-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plotting</span></span>
-<span id="cb57-326"><a href="#cb57-326" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-327"><a href="#cb57-327" aria-hidden="true" tabindex="-1"></a><span class="in">`plot()`</span> draws a Population Graph with ggplot2 and returns a <span class="in">`ggplot`</span> you can extend with <span class="in">`+`</span>. Nodes are placed from <span class="in">`Longitude`</span>/<span class="in">`Latitude`</span> vertex attributes when present (for example after <span class="in">`decorate_graph()`</span>), and otherwise with a Kamada-Kawai layout; pass <span class="in">`layout =`</span> to choose another layout name, a layout function, or a coordinate table. The same <span class="in">`layout`</span>, <span class="in">`node_size`</span>, <span class="in">`node_labels`</span>, <span class="in">`node_fill`</span>, <span class="in">`edges`</span> and <span class="in">`edge_width`</span> options apply to <span class="in">`plot()`</span> on a gravity field and to <span class="in">`animate_popgraphs()`</span>. Directed graphs from <span class="in">`asymmetric_popgraph()`</span> are drawn with arrows. For fully custom figures, use ggraph (see the Visualization article).</span>
-<span id="cb57-328"><a href="#cb57-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-331"><a href="#cb57-331" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-332"><a href="#cb57-332" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-333"><a href="#cb57-333" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span>
-<span id="cb57-334"><a href="#cb57-334" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-335"><a href="#cb57-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-336"><a href="#cb57-336" aria-hidden="true" tabindex="-1"></a>On a decorated graph, nodes are placed at their coordinates.  For context, draw the graph over a map: <span class="in">`base =`</span> takes any ggplot, here a grey outline of the land from Natural Earth (the <span class="in">`rnaturalearth`</span> package), and the graph's layers go on top.  The Visualization chapter (@sec-visualization) adds sea labels and a north arrow.</span>
-<span id="cb57-337"><a href="#cb57-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-340"><a href="#cb57-340" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-341"><a href="#cb57-341" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
-<span id="cb57-342"><a href="#cb57-342" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 6</span></span>
-<span id="cb57-343"><a href="#cb57-343" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
-<span id="cb57-344"><a href="#cb57-344" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
-<span id="cb57-345"><a href="#cb57-345" aria-hidden="true" tabindex="-1"></a>land      <span class="ot">&lt;-</span> rnaturalearth<span class="sc">::</span><span class="fu">ne_countries</span>( <span class="at">country =</span> countries,</span>
-<span id="cb57-346"><a href="#cb57-346" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">scale =</span> <span class="st">"medium"</span>,</span>
-<span id="cb57-347"><a href="#cb57-347" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">returnclass =</span> <span class="st">"sf"</span> )</span>
-<span id="cb57-348"><a href="#cb57-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-349"><a href="#cb57-349" aria-hidden="true" tabindex="-1"></a>baja_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb57-350"><a href="#cb57-350" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>( <span class="at">data =</span> land, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"grey55"</span> ) <span class="sc">+</span></span>
-<span id="cb57-351"><a href="#cb57-351" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>( <span class="at">xlim =</span> <span class="fu">c</span>( <span class="sc">-</span><span class="dv">116</span>, <span class="sc">-</span><span class="fl">108.5</span> ), <span class="at">ylim =</span> <span class="fu">c</span>( <span class="fl">22.5</span>, <span class="fl">32.5</span> ) )</span>
-<span id="cb57-352"><a href="#cb57-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-353"><a href="#cb57-353" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
-<span id="cb57-354"><a href="#cb57-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>( <span class="at">base =</span> baja_map )</span>
-<span id="cb57-355"><a href="#cb57-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-356"><a href="#cb57-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-357"><a href="#cb57-357" aria-hidden="true" tabindex="-1"></a><span class="fu">## Randomization</span></span>
-<span id="cb57-358"><a href="#cb57-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-359"><a href="#cb57-359" aria-hidden="true" tabindex="-1"></a>Generate a random graph with the same nodes and degree sequence as the original (the default, <span class="in">`mode = "degree"`</span>, uses degree-preserving edge swaps), or with the same number of edges placed at random (<span class="in">`mode = "full"`</span>):</span>
-<span id="cb57-360"><a href="#cb57-360" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-363"><a href="#cb57-363" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-364"><a href="#cb57-364" aria-hidden="true" tabindex="-1"></a>rg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
-<span id="cb57-365"><a href="#cb57-365" aria-hidden="true" tabindex="-1"></a>  <span class="fu">randomize_graph</span>()</span>
-<span id="cb57-366"><a href="#cb57-366" aria-hidden="true" tabindex="-1"></a>rg</span>
-<span id="cb57-367"><a href="#cb57-367" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb57-368"><a href="#cb57-368" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-369"><a href="#cb57-369" aria-hidden="true" tabindex="-1"></a>To read the direction of gene flow from a Population Graph, see @sec-genetic-gravity.</span>
-<span id="cb57-370"><a href="#cb57-370" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-371"><a href="#cb57-371" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
-<span id="cb57-372"><a href="#cb57-372" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-375"><a href="#cb57-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb57-376"><a href="#cb57-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb57-377"><a href="#cb57-377" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">population_graph</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
-<span id="cb57-378"><a href="#cb57-378" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( arapat ),</span>
-<span id="cb57-379"><a href="#cb57-379" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ),</span>
-<span id="cb57-380"><a href="#cb57-380" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alpha =</span> <span class="fl">0.05</span> )</span>
-<span id="cb57-381"><a href="#cb57-381" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> <span class="fu">decorate_graph</span>( lopho, baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
-<span id="cb57-382"><a href="#cb57-382" aria-hidden="true" tabindex="-1"></a>cd        <span class="ot">&lt;-</span> <span class="fu">centroid_distance</span>( <span class="fu">to_mv</span>( arapat ), <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ) )</span>
-<span id="cb57-383"><a href="#cb57-383" aria-hidden="true" tabindex="-1"></a><span class="fu">congruence_topology</span>( graph_a, graph_b )</span>
-<span id="cb57-384"><a href="#cb57-384" aria-hidden="true" tabindex="-1"></a><span class="fu">test_congruence</span>( graph_a, graph_b )</span>
-<span id="cb57-385"><a href="#cb57-385" aria-hidden="true" tabindex="-1"></a>M    <span class="ot">&lt;-</span> <span class="fu">to_matrix</span>( lopho )</span>
-<span id="cb57-386"><a href="#cb57-386" aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>,</span>
-<span id="cb57-387"><a href="#cb57-387" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"lopho.pgraph"</span>,</span>
-<span id="cb57-388"><a href="#cb57-388" aria-hidden="true" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"gstudio"</span> )</span>
-<span id="cb57-389"><a href="#cb57-389" aria-hidden="true" tabindex="-1"></a>g    <span class="ot">&lt;-</span> <span class="fu">read_popgraph</span>( path )</span>
-<span id="cb57-390"><a href="#cb57-390" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( lopho, <span class="at">layout =</span> <span class="st">"kk"</span> )</span>
-<span id="cb57-391"><a href="#cb57-391" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Population Graphs</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>Population Graphs are a graph-theoretic approach to understanding among-population genetic connectivity (Dyer &amp; Nason 2004). Rather than assuming a specific model of gene flow (e.g., island or stepping-stone), population graphs estimate the conditional genetic covariance structure among populations, retaining only statistically significant edges.</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( gstudio )</span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( dplyr )</span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( igraph )</span>
+<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggplot2 )</span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span>
+<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Constructing a Population Graph</span></span>
+<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### From a Data Frame</span></span>
+<span id="cb63-20"><a href="#cb63-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-21"><a href="#cb63-21" aria-hidden="true" tabindex="-1"></a>The easiest way to create a population graph is with <span class="in">`population_graph()`</span>, which handles the conversion from genotypes to multivariate data internally:</span>
+<span id="cb63-22"><a href="#cb63-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-25"><a href="#cb63-25" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-26"><a href="#cb63-26" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-27"><a href="#cb63-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>( <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb63-28"><a href="#cb63-28" aria-hidden="true" tabindex="-1"></a>graph</span>
+<span id="cb63-29"><a href="#cb63-29" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-30"><a href="#cb63-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-31"><a href="#cb63-31" aria-hidden="true" tabindex="-1"></a><span class="fu">### From a Multivariate Matrix</span></span>
+<span id="cb63-32"><a href="#cb63-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-33"><a href="#cb63-33" aria-hidden="true" tabindex="-1"></a>For more control, convert genotypes to multivariate format first, then call <span class="in">`popgraph()`</span> directly:</span>
+<span id="cb63-34"><a href="#cb63-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-37"><a href="#cb63-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-38"><a href="#cb63-38" aria-hidden="true" tabindex="-1"></a>mv <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-39"><a href="#cb63-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_mv</span>()</span>
+<span id="cb63-40"><a href="#cb63-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-41"><a href="#cb63-41" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-42"><a href="#cb63-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>( Species ) <span class="sc">|&gt;</span></span>
+<span id="cb63-43"><a href="#cb63-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>()</span>
+<span id="cb63-44"><a href="#cb63-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-45"><a href="#cb63-45" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb63-46"><a href="#cb63-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">popgraph</span>( groups )</span>
+<span id="cb63-47"><a href="#cb63-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-48"><a href="#cb63-48" aria-hidden="true" tabindex="-1"></a>graph</span>
+<span id="cb63-49"><a href="#cb63-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-50"><a href="#cb63-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-51"><a href="#cb63-51" aria-hidden="true" tabindex="-1"></a>The <span class="in">`alpha`</span> parameter controls edge retention significance (default 0.05):</span>
+<span id="cb63-52"><a href="#cb63-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-55"><a href="#cb63-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-56"><a href="#cb63-56" aria-hidden="true" tabindex="-1"></a>graph_strict <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb63-57"><a href="#cb63-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">popgraph</span>( groups, <span class="at">alpha =</span> <span class="fl">0.01</span> )</span>
+<span id="cb63-58"><a href="#cb63-58" aria-hidden="true" tabindex="-1"></a>graph_strict</span>
+<span id="cb63-59"><a href="#cb63-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-60"><a href="#cb63-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-61"><a href="#cb63-61" aria-hidden="true" tabindex="-1"></a><span class="fu">### From an Adjacency Matrix</span></span>
+<span id="cb63-62"><a href="#cb63-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-63"><a href="#cb63-63" aria-hidden="true" tabindex="-1"></a>Use <span class="in">`as.popgraph()`</span> to convert a pre-computed adjacency matrix:</span>
+<span id="cb63-64"><a href="#cb63-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-67"><a href="#cb63-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-68"><a href="#cb63-68" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>( <span class="fu">c</span>( <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb63-69"><a href="#cb63-69" aria-hidden="true" tabindex="-1"></a>                <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb63-70"><a href="#cb63-70" aria-hidden="true" tabindex="-1"></a>                <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb63-71"><a href="#cb63-71" aria-hidden="true" tabindex="-1"></a>                <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span> ), <span class="at">nrow =</span> <span class="dv">4</span> )</span>
+<span id="cb63-72"><a href="#cb63-72" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>( A ) <span class="ot">&lt;-</span> <span class="fu">colnames</span>( A ) <span class="ot">&lt;-</span> LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
+<span id="cb63-73"><a href="#cb63-73" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> A <span class="sc">|&gt;</span></span>
+<span id="cb63-74"><a href="#cb63-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.popgraph</span>()</span>
+<span id="cb63-75"><a href="#cb63-75" aria-hidden="true" tabindex="-1"></a>g</span>
+<span id="cb63-76"><a href="#cb63-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-77"><a href="#cb63-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-78"><a href="#cb63-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bundled Population Graphs</span></span>
+<span id="cb63-79"><a href="#cb63-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-80"><a href="#cb63-80" aria-hidden="true" tabindex="-1"></a>The package includes one pre-computed population graph, *Lophocereus* from Dyer &amp; Nason (2004):</span>
+<span id="cb63-81"><a href="#cb63-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-84"><a href="#cb63-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-85"><a href="#cb63-85" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( lopho )</span>
+<span id="cb63-86"><a href="#cb63-86" aria-hidden="true" tabindex="-1"></a>lopho</span>
+<span id="cb63-87"><a href="#cb63-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-88"><a href="#cb63-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-89"><a href="#cb63-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Decorating a Graph</span></span>
+<span id="cb63-90"><a href="#cb63-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-91"><a href="#cb63-91" aria-hidden="true" tabindex="-1"></a>The <span class="in">`decorate_graph()`</span> function merges external data into graph vertex attributes. This is essential for spatial visualization:</span>
+<span id="cb63-92"><a href="#cb63-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-95"><a href="#cb63-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-96"><a href="#cb63-96" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( baja )</span>
+<span id="cb63-97"><a href="#cb63-97" aria-hidden="true" tabindex="-1"></a>baja <span class="sc">|&gt;</span></span>
+<span id="cb63-98"><a href="#cb63-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb63-99"><a href="#cb63-99" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-100"><a href="#cb63-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-103"><a href="#cb63-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-104"><a href="#cb63-104" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-105"><a href="#cb63-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">decorate_graph</span>( baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
+<span id="cb63-106"><a href="#cb63-106" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-107"><a href="#cb63-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vertex_attr_names</span>()</span>
+<span id="cb63-108"><a href="#cb63-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-109"><a href="#cb63-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-110"><a href="#cb63-110" aria-hidden="true" tabindex="-1"></a>Now the graph nodes carry coordinate and metadata attributes.</span>
+<span id="cb63-111"><a href="#cb63-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-112"><a href="#cb63-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Graph Metrics</span></span>
+<span id="cb63-113"><a href="#cb63-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-114"><a href="#cb63-114" aria-hidden="true" tabindex="-1"></a><span class="fu">### Node Properties</span></span>
+<span id="cb63-115"><a href="#cb63-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-118"><a href="#cb63-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-119"><a href="#cb63-119" aria-hidden="true" tabindex="-1"></a><span class="co"># Vertex names</span></span>
+<span id="cb63-120"><a href="#cb63-120" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( lopho )<span class="sc">$</span>name</span>
+<span id="cb63-121"><a href="#cb63-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-122"><a href="#cb63-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-125"><a href="#cb63-125" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-126"><a href="#cb63-126" aria-hidden="true" tabindex="-1"></a><span class="co"># Degree (number of edges)</span></span>
+<span id="cb63-127"><a href="#cb63-127" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-128"><a href="#cb63-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">degree</span>()</span>
+<span id="cb63-129"><a href="#cb63-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-130"><a href="#cb63-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-133"><a href="#cb63-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-134"><a href="#cb63-134" aria-hidden="true" tabindex="-1"></a><span class="co"># Betweenness centrality</span></span>
+<span id="cb63-135"><a href="#cb63-135" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-136"><a href="#cb63-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">betweenness</span>()</span>
+<span id="cb63-137"><a href="#cb63-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-138"><a href="#cb63-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-139"><a href="#cb63-139" aria-hidden="true" tabindex="-1"></a><span class="fu">### Centroid Distance</span></span>
+<span id="cb63-140"><a href="#cb63-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-141"><a href="#cb63-141" aria-hidden="true" tabindex="-1"></a>The multivariate centroid distance between population centroids in discriminant space:</span>
+<span id="cb63-142"><a href="#cb63-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-145"><a href="#cb63-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-146"><a href="#cb63-146" aria-hidden="true" tabindex="-1"></a>cd <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb63-147"><a href="#cb63-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">centroid_distance</span>( groups )</span>
+<span id="cb63-148"><a href="#cb63-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-149"><a href="#cb63-149" aria-hidden="true" tabindex="-1"></a>cd</span>
+<span id="cb63-150"><a href="#cb63-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-151"><a href="#cb63-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-152"><a href="#cb63-152" aria-hidden="true" tabindex="-1"></a><span class="fu">### Centroid Variance</span></span>
+<span id="cb63-153"><a href="#cb63-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-154"><a href="#cb63-154" aria-hidden="true" tabindex="-1"></a>Multivariate variance around each population centroid:</span>
+<span id="cb63-155"><a href="#cb63-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-158"><a href="#cb63-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-159"><a href="#cb63-159" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb63-160"><a href="#cb63-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">centroid_variance</span>( groups )</span>
+<span id="cb63-161"><a href="#cb63-161" aria-hidden="true" tabindex="-1"></a>cv</span>
+<span id="cb63-162"><a href="#cb63-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-163"><a href="#cb63-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-164"><a href="#cb63-164" aria-hidden="true" tabindex="-1"></a><span class="fu">### Shannon Entropy</span></span>
+<span id="cb63-165"><a href="#cb63-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-166"><a href="#cb63-166" aria-hidden="true" tabindex="-1"></a>Shannon entropy quantifies the uncertainty in a probability distribution:</span>
+<span id="cb63-167"><a href="#cb63-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-170"><a href="#cb63-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-171"><a href="#cb63-171" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy of the degree distribution</span></span>
+<span id="cb63-172"><a href="#cb63-172" aria-hidden="true" tabindex="-1"></a>deg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-173"><a href="#cb63-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">degree</span>()</span>
+<span id="cb63-174"><a href="#cb63-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-175"><a href="#cb63-175" aria-hidden="true" tabindex="-1"></a>( deg <span class="sc">/</span> <span class="fu">sum</span>( deg ) ) <span class="sc">|&gt;</span></span>
+<span id="cb63-176"><a href="#cb63-176" aria-hidden="true" tabindex="-1"></a>  <span class="fu">shannon_entropy</span>()</span>
+<span id="cb63-177"><a href="#cb63-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-178"><a href="#cb63-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-179"><a href="#cb63-179" aria-hidden="true" tabindex="-1"></a><span class="fu">### Edge Contortion</span></span>
+<span id="cb63-180"><a href="#cb63-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-181"><a href="#cb63-181" aria-hidden="true" tabindex="-1"></a>A Population Graph is estimated in genetic space, where each edge's length is its conditional genetic distance (cGD), and its layout represents genetic covariance among sites.  Pin the nodes to the sites' physical locations instead and the edges are put under stress: some are *compressed* (the edge's genetic distance is larger than its physical length implies, so straight-line distance understates the sites' separation, suggesting an intermediate barrier, such as a pollinator that goes around a mountain range rather than over it) and some are *extended* (genetically closer than their physical separation implies, suggesting long-distance dispersal or a corridor).</span>
+<span id="cb63-182"><a href="#cb63-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-183"><a href="#cb63-183" aria-hidden="true" tabindex="-1"></a><span class="in">`edge_contortion()`</span> measures this for every edge as a log ratio, 0 for an edge that matches the reference, positive for compressed and negative for extended.  The reference depends on <span class="in">`mode`</span>:</span>
+<span id="cb63-184"><a href="#cb63-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-185"><a href="#cb63-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mode = "spatial"`</span> (default) compares each edge's cGD with the cGD expected for two sites that far apart under the graph's isolation by graph distance (<span class="in">`ibgd()`</span>): the least-squares line of all-pairs cGD on distance, centred on the graph's edges (an edge is the shortest path between its sites, so edges sit below a line fitted to paths).  This is the projection view, and the one for locating barriers and long-distance connections.</span>
+<span id="cb63-186"><a href="#cb63-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mode = "graph"`</span> compares each edge's cGD per km with the graph-wide ratio over all edges.  An edge's cGD reflects the conditional dependence of its two sites rather than accumulated distance, so it often barely changes with edge length, and this ratio then mostly separates short edges (positive) from long ones (negative).  Use it for questions asked in graph space, such as whether genetic covariance differs between short and long edges.</span>
+<span id="cb63-187"><a href="#cb63-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-188"><a href="#cb63-188" aria-hidden="true" tabindex="-1"></a>By default the physical distance is the great-circle distance between the nodes' coordinates; pass <span class="in">`P =`</span> for any other distance matrix (resistance, for example).</span>
+<span id="cb63-189"><a href="#cb63-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-192"><a href="#cb63-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-193"><a href="#cb63-193" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-194"><a href="#cb63-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>()</span>
+<span id="cb63-195"><a href="#cb63-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-196"><a href="#cb63-196" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>contortion <span class="sc">|&gt;</span></span>
+<span id="cb63-197"><a href="#cb63-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>()</span>
+<span id="cb63-198"><a href="#cb63-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-199"><a href="#cb63-199" aria-hidden="true" tabindex="-1"></a><span class="co"># the IBGD line each edge was compared with</span></span>
+<span id="cb63-200"><a href="#cb63-200" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">graph_attr</span>( contorted, <span class="st">"contortion_ibgd"</span> )</span>
+<span id="cb63-201"><a href="#cb63-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-202"><a href="#cb63-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-203"><a href="#cb63-203" aria-hidden="true" tabindex="-1"></a>With the genotypes the graph was built from, a bootstrap over individuals within sites gives each edge a confidence interval and labels it <span class="in">`"Compressed"`</span> or <span class="in">`"Extended"`</span> when the interval excludes zero, and <span class="in">`"Neither"`</span> otherwise.  The interval reflects the sampling of individuals, not drift, so a label says the edge's departure from the reference (re-estimated in every replicate) is estimated with confidence, not that gene flow along it is significantly reduced.  Every site needs at least four individuals:</span>
+<span id="cb63-204"><a href="#cb63-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-207"><a href="#cb63-207" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-208"><a href="#cb63-208" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb63-209"><a href="#cb63-209" aria-hidden="true" tabindex="-1"></a>n_site <span class="ot">&lt;-</span> <span class="fu">table</span>( arapat<span class="sc">$</span>Population )</span>
+<span id="cb63-210"><a href="#cb63-210" aria-hidden="true" tabindex="-1"></a>arapat4 <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-211"><a href="#cb63-211" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>( Population <span class="sc">%in%</span> <span class="fu">names</span>( n_site )[n_site <span class="sc">&gt;=</span> <span class="dv">4</span>] ) <span class="sc">|&gt;</span></span>
+<span id="cb63-212"><a href="#cb63-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span>
+<span id="cb63-213"><a href="#cb63-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-214"><a href="#cb63-214" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>( <span class="dv">42</span> )</span>
+<span id="cb63-215"><a href="#cb63-215" aria-hidden="true" tabindex="-1"></a>contorted <span class="ot">&lt;-</span> arapat4 <span class="sc">|&gt;</span></span>
+<span id="cb63-216"><a href="#cb63-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>( <span class="at">stratum =</span> <span class="st">"Population"</span>, <span class="at">decorate =</span> <span class="cn">TRUE</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb63-217"><a href="#cb63-217" aria-hidden="true" tabindex="-1"></a>  <span class="fu">edge_contortion</span>( <span class="at">x =</span> arapat4, <span class="at">nboot =</span> <span class="dv">99</span> )</span>
+<span id="cb63-218"><a href="#cb63-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-219"><a href="#cb63-219" aria-hidden="true" tabindex="-1"></a>igraph<span class="sc">::</span><span class="fu">E</span>( contorted )<span class="sc">$</span>stretch <span class="sc">|&gt;</span></span>
+<span id="cb63-220"><a href="#cb63-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">table</span>()</span>
+<span id="cb63-221"><a href="#cb63-221" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-222"><a href="#cb63-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-223"><a href="#cb63-223" aria-hidden="true" tabindex="-1"></a>The numeric <span class="in">`contortion`</span> suits a diverging colour scale on a map of the edges (<span class="in">`to_sf( contorted, what = "edges" )`</span> keeps every edge attribute), with <span class="in">`stretch`</span> marking the edges whose sign is estimated with confidence.</span>
+<span id="cb63-224"><a href="#cb63-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-225"><a href="#cb63-225" aria-hidden="true" tabindex="-1"></a>The same comparison can be made for every pair of sites, not just the adjacent ones.  <span class="in">`to_sf( graph, what = "paths" )`</span> returns the shortest path between each connected pair as a line through the sites on it, with the path's cGD (the sum of its edges), the distance between its ends, and its contortion against the graph's isolation by graph distance:</span>
+<span id="cb63-226"><a href="#cb63-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-229"><a href="#cb63-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-230"><a href="#cb63-230" aria-hidden="true" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">to_sf</span>( contorted, <span class="at">what =</span> <span class="st">"paths"</span> )</span>
+<span id="cb63-231"><a href="#cb63-231" aria-hidden="true" tabindex="-1"></a>paths <span class="sc">|&gt;</span></span>
+<span id="cb63-232"><a href="#cb63-232" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb63-233"><a href="#cb63-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>( <span class="fu">desc</span>( contortion ) ) <span class="sc">|&gt;</span></span>
+<span id="cb63-234"><a href="#cb63-234" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb63-235"><a href="#cb63-235" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-236"><a href="#cb63-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-237"><a href="#cb63-237" aria-hidden="true" tabindex="-1"></a>As an <span class="in">`sf`</span> data frame it maps directly, for example with <span class="in">`ggplot( paths ) + geom_sf( aes( colour = contortion ) )`</span>.</span>
+<span id="cb63-238"><a href="#cb63-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-239"><a href="#cb63-239" aria-hidden="true" tabindex="-1"></a><span class="fu">## Congruence Testing</span></span>
+<span id="cb63-240"><a href="#cb63-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-241"><a href="#cb63-241" aria-hidden="true" tabindex="-1"></a><span class="fu">### Topology Congruence</span></span>
+<span id="cb63-242"><a href="#cb63-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-243"><a href="#cb63-243" aria-hidden="true" tabindex="-1"></a>Compare the topology of two population graphs.  Here we ask whether two independent sets of markers give the beetles the same graph, building one graph from the first four loci and one from the last four:</span>
+<span id="cb63-244"><a href="#cb63-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-247"><a href="#cb63-247" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-248"><a href="#cb63-248" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb63-249"><a href="#cb63-249" aria-hidden="true" tabindex="-1"></a>graph_a <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-250"><a href="#cb63-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, LTRS, WNT, EN, EF ) <span class="sc">|&gt;</span></span>
+<span id="cb63-251"><a href="#cb63-251" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
+<span id="cb63-252"><a href="#cb63-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-253"><a href="#cb63-253" aria-hidden="true" tabindex="-1"></a>graph_b <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
+<span id="cb63-254"><a href="#cb63-254" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>( Population, ZMP, AML, ATPS, MP20 ) <span class="sc">|&gt;</span></span>
+<span id="cb63-255"><a href="#cb63-255" aria-hidden="true" tabindex="-1"></a>  <span class="fu">population_graph</span>()</span>
+<span id="cb63-256"><a href="#cb63-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-257"><a href="#cb63-257" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
+<span id="cb63-258"><a href="#cb63-258" aria-hidden="true" tabindex="-1"></a>  <span class="fu">congruence_topology</span>( graph_b )</span>
+<span id="cb63-259"><a href="#cb63-259" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-260"><a href="#cb63-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-261"><a href="#cb63-261" aria-hidden="true" tabindex="-1"></a><span class="fu">### Statistical Testing</span></span>
+<span id="cb63-262"><a href="#cb63-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-263"><a href="#cb63-263" aria-hidden="true" tabindex="-1"></a>Use <span class="in">`test_congruence()`</span> to test whether two graphs are more similar in topology than expected by chance:</span>
+<span id="cb63-264"><a href="#cb63-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-267"><a href="#cb63-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-268"><a href="#cb63-268" aria-hidden="true" tabindex="-1"></a>graph_a <span class="sc">|&gt;</span></span>
+<span id="cb63-269"><a href="#cb63-269" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test_congruence</span>( graph_b )</span>
+<span id="cb63-270"><a href="#cb63-270" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-271"><a href="#cb63-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-272"><a href="#cb63-272" aria-hidden="true" tabindex="-1"></a><span class="fu">### Edge Stability</span></span>
+<span id="cb63-273"><a href="#cb63-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-274"><a href="#cb63-274" aria-hidden="true" tabindex="-1"></a>The <span class="in">`permute_popgraph()`</span> function bootstraps individuals within each stratum, rebuilds the graph <span class="in">`nboot`</span> times (default 999) and returns a graph whose edge weights are the fraction of bootstrap graphs containing each edge:</span>
+<span id="cb63-275"><a href="#cb63-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-278"><a href="#cb63-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-279"><a href="#cb63-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb63-280"><a href="#cb63-280" aria-hidden="true" tabindex="-1"></a>boot_graph <span class="ot">&lt;-</span> mv <span class="sc">|&gt;</span></span>
+<span id="cb63-281"><a href="#cb63-281" aria-hidden="true" tabindex="-1"></a>  <span class="fu">permute_popgraph</span>( groups, <span class="at">nboot =</span> <span class="dv">999</span> )</span>
+<span id="cb63-282"><a href="#cb63-282" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-283"><a href="#cb63-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-284"><a href="#cb63-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Subgraph Operations</span></span>
+<span id="cb63-285"><a href="#cb63-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-286"><a href="#cb63-286" aria-hidden="true" tabindex="-1"></a>The <span class="in">`-`</span> operator computes the difference between two popgraphs (removes edges in common). You can also extract subgraphs using igraph functions:</span>
+<span id="cb63-287"><a href="#cb63-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-290"><a href="#cb63-290" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-291"><a href="#cb63-291" aria-hidden="true" tabindex="-1"></a>smaller <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-292"><a href="#cb63-292" aria-hidden="true" tabindex="-1"></a>  <span class="fu">delete_vertices</span>( <span class="st">"SenBas"</span> )</span>
+<span id="cb63-293"><a href="#cb63-293" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>( smaller )<span class="sc">$</span>name</span>
+<span id="cb63-294"><a href="#cb63-294" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-295"><a href="#cb63-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-296"><a href="#cb63-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## Export Formats</span></span>
+<span id="cb63-297"><a href="#cb63-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-298"><a href="#cb63-298" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Adjacency Matrix</span></span>
+<span id="cb63-299"><a href="#cb63-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-302"><a href="#cb63-302" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-303"><a href="#cb63-303" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-304"><a href="#cb63-304" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_matrix</span>()</span>
+<span id="cb63-305"><a href="#cb63-305" aria-hidden="true" tabindex="-1"></a>M[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb63-306"><a href="#cb63-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-307"><a href="#cb63-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-308"><a href="#cb63-308" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Data Frame</span></span>
+<span id="cb63-309"><a href="#cb63-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-312"><a href="#cb63-312" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-313"><a href="#cb63-313" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-314"><a href="#cb63-314" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_df</span>() <span class="sc">|&gt;</span></span>
+<span id="cb63-315"><a href="#cb63-315" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
+<span id="cb63-316"><a href="#cb63-316" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-317"><a href="#cb63-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-318"><a href="#cb63-318" aria-hidden="true" tabindex="-1"></a><span class="fu">### To JSON</span></span>
+<span id="cb63-319"><a href="#cb63-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-322"><a href="#cb63-322" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-323"><a href="#cb63-323" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb63-324"><a href="#cb63-324" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-325"><a href="#cb63-325" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_json</span>() <span class="sc">|&gt;</span></span>
+<span id="cb63-326"><a href="#cb63-326" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
+<span id="cb63-327"><a href="#cb63-327" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-328"><a href="#cb63-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-329"><a href="#cb63-329" aria-hidden="true" tabindex="-1"></a><span class="fu">### To Spatial Formats</span></span>
+<span id="cb63-330"><a href="#cb63-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-333"><a href="#cb63-333" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-334"><a href="#cb63-334" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb63-335"><a href="#cb63-335" aria-hidden="true" tabindex="-1"></a><span class="co"># As sf object</span></span>
+<span id="cb63-336"><a href="#cb63-336" aria-hidden="true" tabindex="-1"></a>sf_obj <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-337"><a href="#cb63-337" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_sf</span>()</span>
+<span id="cb63-338"><a href="#cb63-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-339"><a href="#cb63-339" aria-hidden="true" tabindex="-1"></a><span class="co"># As KML</span></span>
+<span id="cb63-340"><a href="#cb63-340" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-341"><a href="#cb63-341" aria-hidden="true" tabindex="-1"></a>  <span class="fu">to_kml</span>( <span class="at">file =</span> <span class="st">"lopho.kml"</span> )</span>
+<span id="cb63-342"><a href="#cb63-342" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-343"><a href="#cb63-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-344"><a href="#cb63-344" aria-hidden="true" tabindex="-1"></a><span class="fu">### To pgraph Format</span></span>
+<span id="cb63-345"><a href="#cb63-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-346"><a href="#cb63-346" aria-hidden="true" tabindex="-1"></a>The <span class="in">`.pgraph`</span> format is a simple text representation:</span>
+<span id="cb63-347"><a href="#cb63-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-350"><a href="#cb63-350" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-351"><a href="#cb63-351" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb63-352"><a href="#cb63-352" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-353"><a href="#cb63-353" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_popgraph</span>( <span class="at">file =</span> <span class="st">"lopho.pgraph"</span> )</span>
+<span id="cb63-354"><a href="#cb63-354" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-355"><a href="#cb63-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-356"><a href="#cb63-356" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reading a Population Graph</span></span>
+<span id="cb63-357"><a href="#cb63-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-360"><a href="#cb63-360" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-361"><a href="#cb63-361" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>, <span class="st">"lopho.pgraph"</span>, <span class="at">package =</span> <span class="st">"gstudio"</span> ) <span class="sc">|&gt;</span></span>
+<span id="cb63-362"><a href="#cb63-362" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_popgraph</span>()</span>
+<span id="cb63-363"><a href="#cb63-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-364"><a href="#cb63-364" aria-hidden="true" tabindex="-1"></a>g</span>
+<span id="cb63-365"><a href="#cb63-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-366"><a href="#cb63-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-367"><a href="#cb63-367" aria-hidden="true" tabindex="-1"></a><span class="fu">## Plotting</span></span>
+<span id="cb63-368"><a href="#cb63-368" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-369"><a href="#cb63-369" aria-hidden="true" tabindex="-1"></a><span class="in">`plot()`</span> draws a Population Graph with ggplot2 and returns a <span class="in">`ggplot`</span> you can extend with <span class="in">`+`</span>. Nodes are placed from <span class="in">`Longitude`</span>/<span class="in">`Latitude`</span> vertex attributes when present (for example after <span class="in">`decorate_graph()`</span>), and otherwise with a Kamada-Kawai layout; pass <span class="in">`layout =`</span> to choose another layout name, a layout function, or a coordinate table. The same <span class="in">`layout`</span>, <span class="in">`node_size`</span>, <span class="in">`node_labels`</span>, <span class="in">`node_fill`</span>, <span class="in">`edges`</span> and <span class="in">`edge_width`</span> options apply to <span class="in">`plot()`</span> on a gravity field and to <span class="in">`animate_popgraphs()`</span>. Directed graphs from <span class="in">`asymmetric_popgraph()`</span> are drawn with arrows. For fully custom figures, use ggraph (see the Visualization article).</span>
+<span id="cb63-370"><a href="#cb63-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-373"><a href="#cb63-373" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-374"><a href="#cb63-374" aria-hidden="true" tabindex="-1"></a>lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-375"><a href="#cb63-375" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span>
+<span id="cb63-376"><a href="#cb63-376" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-377"><a href="#cb63-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-378"><a href="#cb63-378" aria-hidden="true" tabindex="-1"></a>On a decorated graph, nodes are placed at their coordinates.  For context, draw the graph over a map: <span class="in">`base =`</span> takes any ggplot, here a grey outline of the land from Natural Earth (the <span class="in">`rnaturalearth`</span> package), and the graph's layers go on top.  The Visualization chapter (@sec-visualization) adds sea labels and a north arrow.</span>
+<span id="cb63-379"><a href="#cb63-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-382"><a href="#cb63-382" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-383"><a href="#cb63-383" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb63-384"><a href="#cb63-384" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 6</span></span>
+<span id="cb63-385"><a href="#cb63-385" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb63-386"><a href="#cb63-386" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
+<span id="cb63-387"><a href="#cb63-387" aria-hidden="true" tabindex="-1"></a>land      <span class="ot">&lt;-</span> rnaturalearth<span class="sc">::</span><span class="fu">ne_countries</span>( <span class="at">country =</span> countries,</span>
+<span id="cb63-388"><a href="#cb63-388" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">scale =</span> <span class="st">"medium"</span>,</span>
+<span id="cb63-389"><a href="#cb63-389" aria-hidden="true" tabindex="-1"></a>                                          <span class="at">returnclass =</span> <span class="st">"sf"</span> )</span>
+<span id="cb63-390"><a href="#cb63-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-391"><a href="#cb63-391" aria-hidden="true" tabindex="-1"></a>baja_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb63-392"><a href="#cb63-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>( <span class="at">data =</span> land, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"grey55"</span> ) <span class="sc">+</span></span>
+<span id="cb63-393"><a href="#cb63-393" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>( <span class="at">xlim =</span> <span class="fu">c</span>( <span class="sc">-</span><span class="dv">116</span>, <span class="sc">-</span><span class="fl">108.5</span> ), <span class="at">ylim =</span> <span class="fu">c</span>( <span class="fl">22.5</span>, <span class="fl">32.5</span> ) )</span>
+<span id="cb63-394"><a href="#cb63-394" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-395"><a href="#cb63-395" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="sc">|&gt;</span></span>
+<span id="cb63-396"><a href="#cb63-396" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>( <span class="at">base =</span> baja_map )</span>
+<span id="cb63-397"><a href="#cb63-397" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-398"><a href="#cb63-398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-399"><a href="#cb63-399" aria-hidden="true" tabindex="-1"></a><span class="fu">## Randomization</span></span>
+<span id="cb63-400"><a href="#cb63-400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-401"><a href="#cb63-401" aria-hidden="true" tabindex="-1"></a>Generate a random graph with the same nodes and degree sequence as the original (the default, <span class="in">`mode = "degree"`</span>, uses degree-preserving edge swaps), or with the same number of edges placed at random (<span class="in">`mode = "full"`</span>):</span>
+<span id="cb63-402"><a href="#cb63-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-405"><a href="#cb63-405" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-406"><a href="#cb63-406" aria-hidden="true" tabindex="-1"></a>rg <span class="ot">&lt;-</span> lopho <span class="sc">|&gt;</span></span>
+<span id="cb63-407"><a href="#cb63-407" aria-hidden="true" tabindex="-1"></a>  <span class="fu">randomize_graph</span>()</span>
+<span id="cb63-408"><a href="#cb63-408" aria-hidden="true" tabindex="-1"></a>rg</span>
+<span id="cb63-409"><a href="#cb63-409" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb63-410"><a href="#cb63-410" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-411"><a href="#cb63-411" aria-hidden="true" tabindex="-1"></a>To read the direction of gene flow from a Population Graph, see @sec-genetic-gravity.</span>
+<span id="cb63-412"><a href="#cb63-412" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-413"><a href="#cb63-413" aria-hidden="true" tabindex="-1"></a><span class="fu">## Without Pipes</span></span>
+<span id="cb63-414"><a href="#cb63-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-417"><a href="#cb63-417" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb63-418"><a href="#cb63-418" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb63-419"><a href="#cb63-419" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">population_graph</span>( arapat, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
+<span id="cb63-420"><a href="#cb63-420" aria-hidden="true" tabindex="-1"></a>graph     <span class="ot">&lt;-</span> <span class="fu">popgraph</span>( <span class="fu">to_mv</span>( arapat ),</span>
+<span id="cb63-421"><a href="#cb63-421" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ),</span>
+<span id="cb63-422"><a href="#cb63-422" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alpha =</span> <span class="fl">0.05</span> )</span>
+<span id="cb63-423"><a href="#cb63-423" aria-hidden="true" tabindex="-1"></a>lopho_dec <span class="ot">&lt;-</span> <span class="fu">decorate_graph</span>( lopho, baja, <span class="at">stratum =</span> <span class="st">"Population"</span> )</span>
+<span id="cb63-424"><a href="#cb63-424" aria-hidden="true" tabindex="-1"></a>cd        <span class="ot">&lt;-</span> <span class="fu">centroid_distance</span>( <span class="fu">to_mv</span>( arapat ), <span class="fu">factor</span>( arapat<span class="sc">$</span>Species ) )</span>
+<span id="cb63-425"><a href="#cb63-425" aria-hidden="true" tabindex="-1"></a><span class="fu">congruence_topology</span>( graph_a, graph_b )</span>
+<span id="cb63-426"><a href="#cb63-426" aria-hidden="true" tabindex="-1"></a><span class="fu">test_congruence</span>( graph_a, graph_b )</span>
+<span id="cb63-427"><a href="#cb63-427" aria-hidden="true" tabindex="-1"></a>M    <span class="ot">&lt;-</span> <span class="fu">to_matrix</span>( lopho )</span>
+<span id="cb63-428"><a href="#cb63-428" aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">system.file</span>( <span class="st">"extdata"</span>,</span>
+<span id="cb63-429"><a href="#cb63-429" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"lopho.pgraph"</span>,</span>
+<span id="cb63-430"><a href="#cb63-430" aria-hidden="true" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"gstudio"</span> )</span>
+<span id="cb63-431"><a href="#cb63-431" aria-hidden="true" tabindex="-1"></a>g    <span class="ot">&lt;-</span> <span class="fu">read_popgraph</span>( path )</span>
+<span id="cb63-432"><a href="#cb63-432" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>( lopho, <span class="at">layout =</span> <span class="st">"kk"</span> )</span>
+<span id="cb63-433"><a href="#cb63-433" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

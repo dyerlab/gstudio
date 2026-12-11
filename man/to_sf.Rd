@@ -6,7 +6,7 @@
 \usage{
 to_sf(
   x,
-  what = c("nodes", "edges")[1],
+  what = c("nodes", "edges", "paths")[1],
   Longitude = "Longitude",
   Latitude = "Latitude",
   CRS = 4326
@@ -15,8 +15,8 @@ to_sf(
 \arguments{
 \item{x}{A population graph}
 
-\item{what}{An indication of either \code{node} or \code{edge} objects to be returned
-for plotting on a leaflet object.}
+\item{what}{\code{"nodes"} (default), \code{"edges"} or \code{"paths"}
+(shortest paths between all connected pairs of nodes).}
 
 \item{Longitude}{The name of the column with the longitude (or equivalent) coordinates}
 
@@ -26,7 +26,8 @@ for plotting on a leaflet object.}
 }
 \value{
 An \code{sf} data frame: for nodes, \code{name} and the other vertex
-  attributes; for edges, \code{from}, \code{to} and the edge attributes.
+  attributes; for edges, \code{from}, \code{to} and the edge attributes;
+  for paths, the columns described in Details.
 }
 \description{
 Converts a Population Graph with node coordinates into an \code{sf} object
@@ -42,6 +43,32 @@ Nodes become \code{POINT} features carrying every vertex attribute (the
  \code{\link{edge_contortion}} once added to the graph).  Edges keep the
  graph's edge order.  An edge with an endpoint lacking coordinates gets an
  empty geometry.
+
+Paths (\code{what = "paths"}) become one \code{LINESTRING} per pair of
+ connected nodes, running through every node on the weighted shortest path
+ between them, with columns
+ \describe{
+   \item{\code{from}, \code{to}}{The end nodes (each unordered pair once, in
+     node order).}
+   \item{\code{steps}}{The number of edges on the path (1 for an edge).}
+   \item{\code{path}}{The nodes on the path, separated by \code{" > "}.}
+   \item{\code{cGD}}{The path's conditional genetic distance: the sum of its
+     edge weights, as in \code{to_matrix(x, mode = "shortest path")}.}
+   \item{\code{distance}}{The straight-line distance between the end nodes:
+     great-circle km for a geographic \code{CRS}, otherwise in the units of
+     the coordinates.}
+   \item{\code{contortion}}{The log ratio of \code{cGD} to the cGD expected
+     at that distance under the graph's isolation by graph distance (the
+     least-squares line of \code{cGD} on \code{distance} over these pairs,
+     as in \code{\link{ibgd}}), centred on its mean over the pairs: positive
+     when the pair is genetically farther apart than its separation implies
+     (compressed), negative when closer (extended).  The fit is the
+     \code{ibgd} attribute of the result.  This is the path counterpart of
+     \code{edge_contortion(mode = "spatial")}, without a bootstrap.}
+ }
+ Where two paths tie for shortest, one is returned.  Pairs in different
+ components have no path and are left out.  A path through a node lacking
+ coordinates gets an empty geometry and \code{NA} distance and contortion.
 }
 \examples{
 \donttest{
@@ -51,6 +78,9 @@ data(baja)
 graph <- decorate_graph(lopho, baja )
 nodes <- to_sf( graph, what="nodes")
 edges <- to_sf( graph, what="edges")
+paths <- to_sf( graph, what="paths")
+head( sf::st_drop_geometry( paths ) )
+# e.g. ggplot2::ggplot( paths ) + ggplot2::geom_sf( ggplot2::aes( colour = contortion ) )
 }
 }
 \author{

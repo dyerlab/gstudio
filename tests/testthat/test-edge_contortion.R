@@ -27,18 +27,60 @@ test_that( "contortion is the log ratio of cGD to distance, relative to the grap
   igraph::E( g )$weight <- c( 1, 2, 4, 3 )
   coords <- cbind( igraph::V( g )$Longitude, igraph::V( g )$Latitude )
   P <- as.matrix( dist( coords ) )
-  out <- edge_contortion( g, P = P )
+  out <- edge_contortion( g, P = P, mode = "graph" )
 
   ends <- igraph::ends( g, igraph::E( g ), names = FALSE )
   e <- igraph::E( g )$weight
   d <- P[ends]
   expect_equal( igraph::E( out )$contortion,
                 log( ( e / mean( e ) ) / ( d / mean( d ) ) ) )
+  expect_equal( igraph::graph_attr( out, "contortion_mode" ), "graph" )
+  expect_null( igraph::graph_attr( out, "contortion_ibgd" ) )
   # no label without a bootstrap
   expect_null( igraph::E( out )$stretch )
   # invariant to the units of either distance
-  expect_equal( igraph::E( edge_contortion( g, P = 1000 * P ) )$contortion,
+  expect_equal( igraph::E( edge_contortion( g, P = 1000 * P, mode = "Graph" ) )$contortion,
                 igraph::E( out )$contortion )
+})
+
+test_that( "spatial contortion is the log ratio of cGD to its IBGD expectation", {
+  g <- geo_popgraph()
+  igraph::E( g )$weight <- c( 1, 2, 4, 3 )
+  coords <- cbind( igraph::V( g )$Longitude, igraph::V( g )$Latitude )
+  P <- as.matrix( dist( coords ) )
+  out <- edge_contortion( g, P = P )
+  expect_equal( igraph::graph_attr( out, "contortion_mode" ), "spatial" )
+
+  C <- igraph::distances( g, weights = igraph::E( g )$weight )
+  ut <- upper.tri( C )
+  cf <- unname( coef( lm( C[ut] ~ P[ut] ) ) )
+  expect_equal( unname( igraph::graph_attr( out, "contortion_ibgd" ) ), cf )
+
+  ends <- igraph::ends( g, igraph::E( g ), names = FALSE )
+  e <- igraph::E( g )$weight
+  expected <- cf[1] + cf[2] * P[ends]
+  r <- ifelse( expected > 0, log( e / expected ), NA_real_ )
+  ctr <- r - mean( r, na.rm = TRUE )
+  expect_equal( igraph::E( out )$contortion, ctr )
+  # invariant to the units of the physical distance
+  expect_equal( igraph::E( edge_contortion( g, P = 1000 * P ) )$contortion, ctr )
+  expect_error( edge_contortion( g, P = P, mode = "nope" ) )
+})
+
+test_that( "spatial contortion is zero when cGD follows IBGD exactly", {
+  g <- geo_popgraph()
+  coords <- cbind( igraph::V( g )$Longitude, igraph::V( g )$Latitude )
+  P <- as.matrix( dist( coords ) )
+  # a complete graph whose edge cGD is a line in distance
+  K <- igraph::make_full_graph( igraph::vcount( g ) )
+  igraph::V( K )$name <- igraph::V( g )$name
+  igraph::V( K )$Longitude <- igraph::V( g )$Longitude
+  igraph::V( K )$Latitude <- igraph::V( g )$Latitude
+  ends <- igraph::ends( K, igraph::E( K ), names = FALSE )
+  igraph::E( K )$weight <- 0.5 + 2 * P[ends]
+  class( K ) <- class( g )
+  out <- edge_contortion( K, P = P )
+  expect_equal( igraph::E( out )$contortion, rep( 0, igraph::ecount( K ) ) )
 })
 
 test_that( "the default distance is great-circle km among the nodes", {
@@ -92,6 +134,12 @@ test_that( "the bootstrap adds an interval and a label consistent with it", {
   expect_equal( E$stretch[ok] == "Extended", E$contortion_high[ok] < 0 )
   # the point estimate is unchanged by the bootstrap
   expect_equal( E$contortion, igraph::E( edge_contortion( graph ) )$contortion )
+  # and the graph mode bootstraps the same way
+  set.seed( 3 )
+  og <- edge_contortion( graph, x = x, nboot = 19, mode = "graph" )
+  Eg <- igraph::E( og )
+  okg <- !is.na( Eg$contortion_low )
+  expect_equal( Eg$stretch[okg] == "Compressed", Eg$contortion_low[okg] > 0 )
 })
 
 test_that( "the bootstrap checks its genotypes", {

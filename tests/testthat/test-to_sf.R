@@ -61,3 +61,47 @@ test_that( "to_sf() gives an empty line for an endpoint without coordinates", {
 test_that( "to_sf() needs a longitude", {
   expect_error( to_sf( geo_popgraph(), Longitude = "Bogus" ), "longitude" )
 })
+
+test_that( "to_sf() paths: one shortest path per connected pair", {
+  g <- geo_popgraph()
+  igraph::E( g )$weight <- c( 1, 2, 4, 3 )
+  p <- to_sf( g, what = "paths" )
+  K <- igraph::vcount( g )
+  expect_s3_class( p, "sf" )
+  expect_true( all( sf::st_geometry_type( p ) == "LINESTRING" ) )
+  expect_equal( nrow( p ), choose( K, 2 ) )
+  expect_named( sf::st_drop_geometry( p ),
+                c( "from", "to", "steps", "path", "cGD", "distance", "contortion" ) )
+
+  # cGD is the shortest-path distance; steps and vertices match the path
+  C <- igraph::distances( g, weights = igraph::E( g )$weight )
+  expect_equal( p$cGD, C[ cbind( p$from, p$to ) ] )
+  n_vert <- vapply( sf::st_geometry( p ), nrow, 0L )
+  expect_equal( n_vert, p$steps + 1L )
+  expect_equal( lengths( strsplit( p$path, " > " ) ), p$steps + 1L )
+  # an edge is a one-step path whose cGD is its weight
+  el <- igraph::as_edgelist( g )
+  one <- p[ p$steps == 1, ]
+  expect_true( all( paste( one$from, one$to ) %in%
+                      c( paste( el[, 1], el[, 2] ), paste( el[, 2], el[, 1] ) ) ) )
+
+  # distance is great-circle km between the ends
+  v <- igraph::V( g )
+  D <- as.matrix( strata_distance( data.frame( Stratum = v$name, Longitude = v$Longitude,
+                                               Latitude = v$Latitude ), mode = "Circle" ) )
+  expect_equal( p$distance, D[ cbind( p$from, p$to ) ] )
+
+  # contortion against the IBGD line over the same pairs, centred
+  cf <- unname( coef( lm( p$cGD ~ p$distance ) ) )
+  expect_equal( unname( attr( p, "ibgd" ) ), cf )
+  r <- log( p$cGD / ( cf[1] + cf[2] * p$distance ) )
+  expect_equal( p$contortion, r - mean( r ) )
+})
+
+test_that( "to_sf() paths leave out disconnected pairs", {
+  g <- geo_popgraph()
+  g <- igraph::delete_edges( g, igraph::E( g )[ .from( "Richmond" ) | .to( "Richmond" ) ] )
+  p <- to_sf( g, what = "paths" )
+  expect_false( any( c( p$from, p$to ) == "Richmond" ) )
+  expect_equal( nrow( p ), 3 )
+})

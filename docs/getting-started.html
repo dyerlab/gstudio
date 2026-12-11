@@ -313,7 +313,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_diversity</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"He"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Tests (<code>source_sink_test()</code>, <code>ibgd()</code>, <code>directional_test()</code>, the graph-level <code>asymmetry_significance()</code> and others) return standard <code>htest</code> objects, so they print like <code>t.test()</code> and can be turned into a one-row data frame with <code>broom::tidy()</code>.</p>
+<p>Tests (<code>source_sink_test()</code>, <code>ibgd()</code>, <code>genetic_isolation()</code> and others) return standard <code>htest</code> objects, so they print like <code>t.test()</code> and can be turned into a one-row data frame with <code>broom::tidy()</code>.</p>
 <p>Each chapter uses pipelines in its running examples and ends with a short, non-evaluated <em>Without pipes</em> block giving the argument-style equivalents. The help pages (<code>?genetic_diversity</code> and so on) use the argument style throughout.</p>
 </section>
 <section id="bundled-datasets" class="level2" data-number="1.3">
@@ -1030,7 +1030,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">genetic_diversity</span>( <span class="at">stratum =</span> <span class="st">"Species"</span>, <span class="at">mode =</span> <span class="st">"He"</span> )</span>
 <span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>Tests (<span class="in">`source_sink_test()`</span>, <span class="in">`ibgd()`</span>, <span class="in">`directional_test()`</span>, the graph-level <span class="in">`asymmetry_significance()`</span> and others) return standard <span class="in">`htest`</span> objects, so they print like <span class="in">`t.test()`</span> and can be turned into a one-row data frame with <span class="in">`broom::tidy()`</span>.</span>
+<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>Tests (<span class="in">`source_sink_test()`</span>, <span class="in">`ibgd()`</span>, <span class="in">`genetic_isolation()`</span> and others) return standard <span class="in">`htest`</span> objects, so they print like <span class="in">`t.test()`</span> and can be turned into a one-row data frame with <span class="in">`broom::tidy()`</span>.</span>
 <span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>Each chapter uses pipelines in its running examples and ends with a short, non-evaluated *Without pipes* block giving the argument-style equivalents. The help pages (<span class="in">`?genetic_diversity`</span> and so on) use the argument style throughout.</span>
 <span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a></span>

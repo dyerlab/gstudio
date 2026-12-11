@@ -150,7 +150,14 @@ deg <- lopho |>
 
 ### Edge Contortion
 
-A Population Graph is estimated in genetic space, where each edge's length is its conditional genetic distance.  Drawn at the sites' physical locations, some edges are *compressed* (the sites are physically closer than their genetic distance implies, so straight-line distance understates their separation, suggesting an intermediate barrier) and some are *extended* (physically farther apart than their genetic distance implies, suggesting a corridor).  `edge_contortion()` measures this for every edge as the log of its genetic distance per km relative to the graph-wide ratio: 0 is the graph's typical edge, positive values are compressed and negative values extended.  By default the physical distance is the great-circle distance between the nodes' coordinates; pass `P =` for any other distance matrix (resistance, for example).
+A Population Graph is estimated in genetic space, where each edge's length is its conditional genetic distance (cGD), and its layout represents genetic covariance among sites.  Pin the nodes to the sites' physical locations instead and the edges are put under stress: some are *compressed* (the edge's genetic distance is larger than its physical length implies, so straight-line distance understates the sites' separation, suggesting an intermediate barrier, such as a pollinator that goes around a mountain range rather than over it) and some are *extended* (genetically closer than their physical separation implies, suggesting long-distance dispersal or a corridor).
+
+`edge_contortion()` measures this for every edge as a log ratio, 0 for an edge that matches the reference, positive for compressed and negative for extended.  The reference depends on `mode`:
+
+- `mode = "spatial"` (default) compares each edge's cGD with the cGD expected for two sites that far apart under the graph's isolation by graph distance (`ibgd()`): the least-squares line of all-pairs cGD on distance, centred on the graph's edges (an edge is the shortest path between its sites, so edges sit below a line fitted to paths).  This is the projection view, and the one for locating barriers and long-distance connections.
+- `mode = "graph"` compares each edge's cGD per km with the graph-wide ratio over all edges.  An edge's cGD reflects the conditional dependence of its two sites rather than accumulated distance, so it often barely changes with edge length, and this ratio then mostly separates short edges (positive) from long ones (negative).  Use it for questions asked in graph space, such as whether genetic covariance differs between short and long edges.
+
+By default the physical distance is the great-circle distance between the nodes' coordinates; pass `P =` for any other distance matrix (resistance, for example).
 
 ```{r}
 contorted <- lopho_dec |>
@@ -158,9 +165,12 @@ contorted <- lopho_dec |>
 
 igraph::E( contorted )$contortion |>
   summary()
+
+# the IBGD line each edge was compared with
+igraph::graph_attr( contorted, "contortion_ibgd" )
 ```
 
-With the genotypes the graph was built from, a bootstrap over individuals within sites gives each edge a confidence interval and labels it `"Compressed"` or `"Extended"` when the interval excludes zero, and `"Neither"` otherwise.  The interval reflects the sampling of individuals, not drift, so a label says the edge's departure is estimated with confidence, not that gene flow along it is significantly reduced.  Every site needs at least four individuals:
+With the genotypes the graph was built from, a bootstrap over individuals within sites gives each edge a confidence interval and labels it `"Compressed"` or `"Extended"` when the interval excludes zero, and `"Neither"` otherwise.  The interval reflects the sampling of individuals, not drift, so a label says the edge's departure from the reference (re-estimated in every replicate) is estimated with confidence, not that gene flow along it is significantly reduced.  Every site needs at least four individuals:
 
 ```{r}
 #| warning: false
@@ -179,6 +189,18 @@ igraph::E( contorted )$stretch |>
 ```
 
 The numeric `contortion` suits a diverging colour scale on a map of the edges (`to_sf( contorted, what = "edges" )` keeps every edge attribute), with `stretch` marking the edges whose sign is estimated with confidence.
+
+The same comparison can be made for every pair of sites, not just the adjacent ones.  `to_sf( graph, what = "paths" )` returns the shortest path between each connected pair as a line through the sites on it, with the path's cGD (the sum of its edges), the distance between its ends, and its contortion against the graph's isolation by graph distance:
+
+```{r}
+paths <- to_sf( contorted, what = "paths" )
+paths |>
+  sf::st_drop_geometry() |>
+  arrange( desc( contortion ) ) |>
+  head()
+```
+
+As an `sf` data frame it maps directly, for example with `ggplot( paths ) + geom_sf( aes( colour = contortion ) )`.
 
 ## Congruence Testing
 

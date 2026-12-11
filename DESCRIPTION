@@ -57,4 +57,4 @@ Suggests:
     terra,
     withr
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
