@@ -3,6 +3,9 @@
 gstudio
 =======
 
+[![R-CMD-check](https://github.com/dyerlab/gstudio/actions/workflows/R-CMD-check.yaml/badge.svg?branch=develop)](https://github.com/dyerlab/gstudio/actions/workflows/R-CMD-check.yaml)
+[![docs](https://github.com/dyerlab/gstudio/actions/workflows/docs.yaml/badge.svg?branch=develop)](https://github.com/dyerlab/gstudio/actions/workflows/docs.yaml)
+
 An R package for the spatial analysis of population genetic marker data: a
 `locus` data type, genetic diversity, structure, distance and relatedness,
 Population Graphs, directional gene flow (genetic gravity), and simulation.

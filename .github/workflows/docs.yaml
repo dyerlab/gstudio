@@ -1,0 +1,107 @@
+# Documentation checks.
+#
+#   roxygen: man/ and NAMESPACE must match the roxygen comments in R/
+#            (i.e. devtools::document() was run before committing).
+#   quarto:  the Quarto book in docs/ must render against the package as
+#            it stands. The rendered site is uploaded as a build artifact
+#            for review; it is NOT deployed. GitHub Pages still serves the
+#            HTML committed to docs/ on master.
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+  workflow_dispatch:
+
+name: docs
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  roxygen:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::roxygen2, any::devtools
+          needs: roxygen
+
+      - name: Regenerate man/ and NAMESPACE
+        run: devtools::document()
+        shell: Rscript {0}
+
+      - name: Fail if man/ or NAMESPACE are out of date
+        run: |
+          if ! git diff --exit-code -- man NAMESPACE; then
+            echo "::error::man/ or NAMESPACE differ from the roxygen comments. Run devtools::document() and commit the result."
+            exit 1
+          fi
+          untracked=$(git ls-files --others --exclude-standard -- man)
+          if [ -n "$untracked" ]; then
+            echo "::error::devtools::document() created files that are not committed:"
+            echo "$untracked"
+            exit 1
+          fi
+
+  quarto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      # local::. installs gstudio itself: the book calls library(gstudio),
+      # which loads the installed package.
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            local::.
+            any::rmarkdown
+            any::knitr
+            any::tidyr
+            any::ggraph
+            any::gifski
+            any::leaflet
+            any::leaflet.minicharts
+            any::terra
+            any::broom
+            any::ggrepel
+            any::rnaturalearth
+            any::rnaturalearthdata
+          needs: website
+
+      - name: Render the Quarto book
+        run: quarto render docs
+
+      - name: Upload the rendered site
+        uses: actions/upload-artifact@v4
+        with:
+          name: gstudio-docs
+          path: |
+            docs/*.html
+            docs/*_files/
+            docs/site_libs/
+            docs/media/
+            docs/search.json
+          retention-days: 14
