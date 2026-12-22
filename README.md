@@ -19,7 +19,7 @@ gene flow.
 
 ## Installation
 
-The current version is 1.16.1, for R 4.1 or later:
+The current version is 1.17.0, for R 4.1 or later:
 
 ```r
 # install.packages( "pak" )
