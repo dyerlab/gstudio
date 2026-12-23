@@ -4,34 +4,81 @@
 \alias{multilocus_assignment}
 \title{Returns multilocus assignment probability}
 \usage{
-multilocus_assignment(individual, frequencies, F = 0, verbose = FALSE)
+multilocus_assignment(
+  individual,
+  frequencies,
+  F = 0,
+  min_freq = 0,
+  verbose = FALSE
+)
 }
 \arguments{
-\item{individual}{A \code{data.frame} with a single row for an individual with one or 
-more \code{locus} objects}
+\item{individual}{A \code{data.frame} with a single row for an individual
+with one or more \code{locus} objects.}
 
-\item{frequencies}{A \code{data.frame} of allele frequencies from \code{frequencies()}
-that will be used for assignment.  This MUST be a frequency data.frame 
-estimated using stratum!}
+\item{frequencies}{A \code{data.frame} of allele frequencies from
+\code{frequencies()} estimated among strata (with a \code{Stratum} column).}
 
-\item{F}{The inbreeding parameter (default=0)}
+\item{F}{The inbreeding coefficient (default = 0).}
 
-\item{verbose}{Dump verbose output (default=FALSE)}
+\item{min_freq}{The frequency given to an allele that a stratum lacks
+(default = 0, which excludes that stratum).}
+
+\item{verbose}{Print the per-locus probabilities and keep excluded strata
+in the result (default = FALSE).}
 }
 \value{
-A \code{data.frame} consisting of assignment probabilities.
+A \code{data.frame} with one row per stratum, most probable first:
+ \describe{
+   \item{Stratum}{The stratum.}
+   \item{Probability}{The multilocus genotype probability.}
+   \item{LogLik}{Its natural logarithm.}
+   \item{Posterior}{The posterior probability of coming from the stratum.}
+ }
+ Strata with probability zero are dropped unless \code{verbose = TRUE}.
 }
 \description{
-This function takes one or more individuals and estimates
-their probability of coming from individual populations
-from multilocus genotype frequencies.
+Estimates the probability of one individual's multilocus genotype in each
+stratum of a table of allele frequencies, and the posterior probability that
+it came from each stratum (Paetkau et al. 1995).
+}
+\details{
+At each locus the genotype probability is \eqn{p_i^2(1 - F) + p_iF} for a
+homozygote and \eqn{2p_ip_j(1 - F)} for a heterozygote, and the multilocus
+probability is the product across loci.  The calculation is done with
+log-likelihoods, so the posterior stays accurate with many loci even when
+\code{Probability} itself is too small to represent.  The posterior
+assumes the individual came from one of the strata, each equally likely
+beforehand: \eqn{\lambda_k = P_k / \sum_j P_j}.
+
+An allele that a stratum lacks gives that stratum a probability of zero,
+excluding it, unless \code{min_freq} is set.  Alleles missing from a sample
+are often present at low frequency in the population, so a small
+\code{min_freq} (such as 0.01) is usual for real data.
+
+With a single stratum, \code{Probability} is the random match probability
+of the genotype under Hardy-Weinberg equilibrium (the product rule); see
+\code{\link{match_probability}} for per-locus values, the coancestry
+correction and relatives.
 }
 \examples{
-data(arapat)
-freqs <- frequencies(arapat, stratum = "Population")
-ind <- arapat[1, ]
-res <- multilocus_assignment(ind, freqs)
-head(res)
+data( arapat )
+beetle <- arapat[arapat$ID == "101_4A", ]
+freqs <- frequencies( arapat, stratum = "Cluster" )
+multilocus_assignment( beetle, freqs )
+
+# Keep strata that lack one of the individual's alleles
+freqs <- frequencies( arapat, stratum = "Population" )
+head( multilocus_assignment( beetle, freqs, min_freq = 0.01 ) )
+}
+\references{
+Paetkau D, Calvert W, Stirling I, Strobeck C (1995)
+ Microsatellite analysis of population structure in Canadian polar bears.
+ Molecular Ecology 4: 347-354.
+}
+\seealso{
+\code{\link{assignment_test}}, \code{\link{exclusion_test}},
+ \code{\link{match_probability}}
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}

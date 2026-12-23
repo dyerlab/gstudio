@@ -3,6 +3,9 @@
 gstudio
 =======
 
+[![R-CMD-check](https://github.com/dyerlab/gstudio/actions/workflows/R-CMD-check.yaml/badge.svg?branch=develop)](https://github.com/dyerlab/gstudio/actions/workflows/R-CMD-check.yaml)
+[![docs](https://github.com/dyerlab/gstudio/actions/workflows/docs.yaml/badge.svg?branch=develop)](https://github.com/dyerlab/gstudio/actions/workflows/docs.yaml)
+
 An R package for the spatial analysis of population genetic marker data: a
 `locus` data type, genetic diversity, structure, distance and relatedness,
 Population Graphs, directional gene flow (genetic gravity), and simulation.
@@ -16,7 +19,7 @@ gene flow.
 
 ## Installation
 
-The current version is 1.16.1, for R 4.1 or later:
+The current version is 1.17.0, for R 4.1 or later:
 
 ```r
 # install.packages( "pak" )
@@ -206,10 +209,50 @@ arapat |>
   individual-based simulation, including directional stepping stones, fast
   enough for thousands of generations
   ([chapter](https://dyerlab.github.io/gstudio/simulation.html)).
+- `simulate_pop( engine = "matrix", migration_model = "parental" )`: a fast
+  engine on integer allele matrices (`as_genotype_matrix()`) and offspring
+  dispersal after mating; `on_census` and `stop_when` analyse each census
+  during the run and end it early.
+- `assignment_test()`, `exclusion_test()`, `multilocus_assignment()`,
+  `match_probability()`: assignment, migrant detection and forensic match
+  probabilities
+  ([chapter](https://dyerlab.github.io/gstudio/assignment.html)).
+- `genetic_admixture()`: individual admixture proportions, by maximum likelihood
+  (`mode = "EM"`) or STRUCTURE's sampler (`mode = "Gibbs"`).
 - `paternity()`, `parent_finder()`, `transition_probability()`: parentage
   ([chapter](https://dyerlab.github.io/gstudio/parentage.html)).
 - `read_population()` / `write_population()`: read and write genotype files.
 - `to_genepop()`, `to_structure()`, ...: export to other programs.
+
+## What's new in 1.17
+
+- `simulate_pop( mating = )` is required (`"wright_fisher"`, `"equal_family"`
+  or a function), since the rule sets the rate of drift.  Simulations with
+  migration no longer resample offspring after migrating, which drifted twice
+  per generation: re-run any study that used migration.
+- `migration_model = "parental"`: offspring disperse after mating, so every
+  population keeps its size and $F_{ST}$ matches the island expectation.
+- `engine = "matrix"` and `as_genotype_matrix()`: the same model about 35
+  times faster; `population_graph()` and `to_genepop()` take the matrix.
+- `on_census` and `stop_when`: summaries during a run and early stopping,
+  with the random number state preserved so a run can be replayed exactly.
+- `assignment_test()`, `exclusion_test()` and `match_probability()`, with a
+  new Assignment and Forensic Identification chapter;
+  `multilocus_assignment()` works on log-likelihoods and gains `min_freq`.
+- `genetic_admixture()`: admixture proportions under the model of Pritchard
+  et al. (2000), by EM or Gibbs sampling.
+- `edge_contortion()` reports a log ratio (0 is the graph's typical edge), so
+  values differ from earlier versions; bootstrap intervals are optional.
+- `to_sf( what = "paths" )` returns the shortest path between every pair of
+  nodes, and `what = "edges"` now keeps every edge attribute, with columns
+  `from`, `to` and `weight` in place of `EdgeGroup` and `Weight`.
+- `genetic_distance()` returns strata in order of first appearance in the data,
+  so index the matrix by name; `mode = "Nei"` is corrected for missing data.
+- Removed: `asymmetry_significance()`, `asymmetry_permutation()`,
+  `asymmetry_network()`, `asymmetry_bandwidth()`, `asymmetry_ci()` and
+  `directional_test()`, whose tests gave too many false positives.  Use
+  `source_sink_test()`, `ibgd( mode = "dcGD" )` and `popgraph_null()`.
+  `graph_asymmetries()` is now internal; use `gravity_edges()`.
 
 ## What's new in 1.16
 
@@ -244,7 +287,7 @@ convention (`Stratum`, `from`/`to`, `statistic`, `p.value`).  See
 
 ## Citation
 
-Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24780545
+Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.17.0). Zenodo. https://doi.org/10.5281/zenodo.24635401
 
 The package succeeds GeneticStudio: Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. *Molecular Ecology Resources*, 9, 110–113. https://doi.org/10.1111/j.1755-0998.2008.02384.x
 

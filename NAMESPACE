@@ -8,6 +8,7 @@ S3method(alleles,default)
 S3method(alleles,locus)
 S3method(anova,amova)
 S3method(as.data.frame,amova)
+S3method(as.data.frame,genotype_matrix)
 S3method(as.data.frame,gravity_congruence)
 S3method(as.data.frame,gravity_field)
 S3method(as.data.frame,locus)
@@ -24,6 +25,7 @@ S3method(plot,gravity_congruence)
 S3method(plot,gravity_field)
 S3method(plot,popgraph)
 S3method(print,amova)
+S3method(print,genotype_matrix)
 S3method(print,gravity_congruence)
 S3method(print,gravity_field)
 S3method(print,ibgd)
@@ -37,6 +39,7 @@ S3method(rep,locus)
 S3method(summary,locus)
 S3method(to_mv,data.frame)
 S3method(to_mv,default)
+S3method(to_mv,genotype_matrix)
 S3method(to_mv,locus)
 export(addAlleleFrequencies)
 export(allele_counts)
@@ -44,13 +47,10 @@ export(alleles)
 export(animate_popgraphs)
 export(as.locus)
 export(as.popgraph)
+export(as_genotype_matrix)
+export(assignment_test)
 export(asymmetric_popgraph)
 export(asymmetric_weights)
-export(asymmetry_bandwidth)
-export(asymmetry_ci)
-export(asymmetry_network)
-export(asymmetry_permutation)
-export(asymmetry_significance)
 export(bad_parents)
 export(centroid_distance)
 export(centroid_variance)
@@ -59,12 +59,13 @@ export(congruence_topology)
 export(cov2dist)
 export(dcgd)
 export(decorate_graph)
-export(directional_test)
 export(dist2cov)
 export(distance_to_covariance)
 export(edge_contortion)
+export(exclusion_test)
 export(frequencies)
 export(frequency_matrix)
+export(genetic_admixture)
 export(genetic_autocorrelation)
 export(genetic_distance)
 export(genetic_diversity)
@@ -74,7 +75,6 @@ export(genetic_relatedness)
 export(genetic_structure)
 export(genotype_counts)
 export(genotype_frequencies)
-export(graph_asymmetries)
 export(gravity_congruence)
 export(gravity_edges)
 export(gravity_field)
@@ -93,6 +93,7 @@ export(locus_subsample_null)
 export(make_loci)
 export(make_population)
 export(make_populations)
+export(match_probability)
 export(mate)
 export(maximum_allele_size)
 export(migrate)
@@ -155,13 +156,10 @@ export(write_population)
 importFrom(MASS,ginv)
 importFrom(dplyr,
   all_of,
-  arrange,
   filter,
-  group_by,
   group_vars,
   mutate,
-  select,
-  summarize
+  select
 )
 importFrom(ggplot2,
   .data,
@@ -189,7 +187,6 @@ importFrom(igraph,
   as_edgelist,
   degree,
   distances,
-  ecount,
   edge_attr,
   edge_attr_names,
   ends,
@@ -204,7 +201,6 @@ importFrom(igraph,
   set_edge_attr,
   set_vertex_attr,
   strength,
-  vcount,
   vertex_attr,
   vertex_attr_names
 )
@@ -215,18 +211,14 @@ importFrom(sf,
 )
 importFrom(stats,
   anova,
-  binom.test,
   cor.test,
   cov,
-  median,
   na.omit,
   pchisq,
   prcomp,
   qchisq,
-  quantile,
   setNames,
-  var,
-  wilcox.test
+  var
 )
 importFrom(utils,
   read.csv,

@@ -51,7 +51,7 @@ arapat |>
   genetic_diversity( stratum = "Species", mode = "He" )
 ```
 
-Tests (`source_sink_test()`, `ibgd()`, `directional_test()`, the graph-level `asymmetry_significance()` and others) return standard `htest` objects, so they print like `t.test()` and can be turned into a one-row data frame with `broom::tidy()`.
+Tests (`source_sink_test()`, `ibgd()`, `genetic_isolation()` and others) return standard `htest` objects, so they print like `t.test()` and can be turned into a one-row data frame with `broom::tidy()`.
 
 Each chapter uses pipelines in its running examples and ends with a short, non-evaluated *Without pipes* block giving the argument-style equivalents. The help pages (`?genetic_diversity` and so on) use the argument style throughout.
 

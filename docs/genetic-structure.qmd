@@ -1,4 +1,4 @@
-# Population Structure
+# Population Structure {#sec-structure}
 
 This chapter covers the estimation of genetic structure statistics --- measures of how genetic variation is partitioned among populations.
 
@@ -193,20 +193,7 @@ cornus_florida |>
 
 ## Multilocus Assignment
 
-The `multilocus_assignment()` function estimates the probability that an individual originates from each population based on multilocus genotype frequencies:
-
-```{r}
-# Compute stratum-level frequencies
-freqs <- arapat |>
-  frequencies( stratum = "Species" )
-
-# Assign the first individual
-arapat |>
-  slice( 1 ) |>
-  multilocus_assignment( freqs )
-```
-
-The `Posterior` column gives the relative probability of assignment to each stratum given the individual's multilocus genotype.
+Assigning individuals to strata from their multilocus genotypes, testing assignment accuracy and screening for migrants are covered in @sec-assignment.
 
 ## Without Pipes
 
@@ -222,6 +209,4 @@ genetic_structure( arapat,
                    stratum = "Species",
                    mode = "Gst",
                    locus = c( "LTRS", "WNT" ) )
-freqs <- frequencies( arapat, stratum = "Species" )
-multilocus_assignment( arapat[1, ], freqs )
 ```

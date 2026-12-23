@@ -7,46 +7,161 @@
 simulate_pop(
   pop,
   ngen,
+  mating,
   mutation = NULL,
   selfing_rate = 0,
   migration = NULL,
   census_interval = NULL,
   census_dir = NULL,
+  allow_extinction = TRUE,
   stratum = "Population",
-  verbose = TRUE
+  verbose = TRUE,
+  engine = c("data.frame", "matrix"),
+  migration_model = c("individual", "parental"),
+  on_census = NULL,
+  stop_when = NULL
 )
 }
 \arguments{
 \item{pop}{A \code{data.frame} with at least one \code{locus} column and
-a stratum column (the initial generation).}
+a stratum column (the initial generation), or a
+\code{\link{genotype_matrix}}.  Unused levels of a factor stratum are
+dropped.}
 
 \item{ngen}{Number of generations to simulate.}
 
+\item{mating}{How the \emph{N} offspring of a population are produced from
+its adults; required.  One of
+\describe{
+  \item{\code{"wright_fisher"}}{The mother of each offspring is drawn
+    with replacement from the adults, and its father with replacement
+    from the other adults.  Family sizes vary as in the Wright--Fisher
+    model, and the effective size of an isolated population is about
+    \emph{N} (\emph{N} + 1/2 without selfing).}
+  \item{\code{"equal_family"}}{Every adult is the mother of the same
+    number of offspring (to within one, when the number of adults after
+    migration differs from \emph{N}) and, through a random permutation
+    of the mothers that pairs no mother with herself, the father of the
+    same number.  With no variance in family size the effective size of
+    an isolated population is about 2\emph{N} - 1.  With migration,
+    family sizes are equal only within each group of adults that
+    produces offspring together (a population's adults after migration,
+    or a source population's adults under the parental model), and
+    those groups rarely produce exactly one offspring per adult, so some
+    adults have an extra family.  \eqn{F_{ST}} at migration--drift
+    equilibrium then runs above the island-model expectation computed
+    with 2\emph{N} - 1 (about 30\% above for 10 populations of 20 at
+    \emph{Nm} = 1, under either migration model), and about 10\% above
+    even when every family is exactly equal.  Use
+    \code{"wright_fisher"} when the simulation must match the
+    Wright--Fisher island or stepping-stone expectations.}
+  \item{a function}{\code{function(adults, n)} that returns a
+    \code{data.frame} of \code{n} offspring from the \code{data.frame}
+    of \code{adults} in one population, for any other scheme (for
+    example one built with \code{mixed_mating()} and its
+    \code{fathers} argument).  \code{selfing_rate} is not applied.
+    Not available with \code{engine = "matrix"}.}
+}}
+
 \item{mutation}{A \code{mutation_model} object or \code{NULL} (no mutation).}
 
-\item{selfing_rate}{Fraction of selfing on \code{[0,1]}, passed to
-\code{mixed_mating()}.}
+\item{selfing_rate}{Probability that a mating is selfed, on \code{[0,1]},
+for the two built-in \code{mating} rules.}
 
 \item{migration}{A single \code{migration_event}, a list of them, or
 \code{NULL} (no migration).}
 
-\item{census_interval}{Save a snapshot every N generations, or \code{NULL}
-for no census.}
+\item{census_interval}{Take a census every this many generations, or
+\code{NULL} for none.}
 
-\item{census_dir}{Directory in which to save \code{.rds} census files.
-Created if it does not exist.}
+\item{census_dir}{Directory in which to save \code{.rds} census files
+(\code{gen_0000.rds}), created if it does not exist.  A census holds the
+population in the engine's form: a \code{data.frame}, or a
+\code{genotype_matrix} (a few kilobytes) with \code{engine = "matrix"}.}
 
-\item{stratum}{Name of the population column (default \code{"Population"}).}
+\item{allow_extinction}{What happens when migration leaves a population
+with no adults (individual migration model only).  When \code{TRUE} (the
+default) the population goes extinct: it is dropped for the rest of the
+run and receives no further migrants (its share of each migration matrix
+row goes to the remaining populations), with a message when
+\code{verbose}.  When \code{FALSE} the simulation stops with an error
+naming the population and generation.}
+
+\item{stratum}{Name of the population column (default \code{"Population"});
+taken from \code{pop} when it is a \code{genotype_matrix}.}
 
 \item{verbose}{Print progress messages (default \code{TRUE}).}
+
+\item{engine}{\code{"data.frame"} (default) or \code{"matrix"}; see
+Details.}
+
+\item{migration_model}{\code{"individual"} (default) or \code{"parental"};
+see Details.}
+
+\item{on_census}{An optional \code{function(x, generation)} called at
+every census (and at the last generation if it is not a census
+generation) with the population in the engine's form.  Its return values
+are kept, named by generation, in the \code{"census"} attribute of the
+result, so summaries can be computed during the run instead of saving
+every census.  It runs with the random number state saved and restored,
+so whatever it does (permutation tests, say) leaves the simulation's
+random stream, and hence the run, unchanged.}
+
+\item{stop_when}{An optional \code{function(x, generation)} called at every
+census generation, after \code{on_census}; when it returns \code{TRUE}
+the run ends there.  It also runs with the random number state preserved.
+A census is taken only if \code{census_interval} is set.}
 }
 \value{
-The final-generation \code{data.frame}.
+The final generation, in the class of \code{pop}
+  (\code{data.frame} or \code{genotype_matrix}), with attribute
+  \code{"census"} when \code{on_census} is given and attribute
+  \code{"stopped_at"} (the generation) when \code{stop_when} ended the run.
 }
 \description{
 Runs a multi-generation forward-time simulation with optional mutation,
 selfing, migration (with temporal regime changes), and census snapshots.
-Each generation cycle: census, migrate, mate, mutate.
+Each generation cycle: migrate, mate, mutate, census.  Every population
+keeps the size it has in \code{pop}: it receives exactly that many
+offspring, produced by the rule given in \code{mating} (from its own adults
+after migration under the individual migration model, or from the adults
+of each offspring's source population under the parental model).  There is no default rule,
+because the choice sets the rate of genetic drift.  Under both built-in
+rules an offspring is selfed only through \code{selfing_rate}: an
+outcrossed offspring's father is never its mother.
+}
+\details{
+\strong{Migration models.}  With \code{migration_model = "individual"}
+(the default) adults move between populations before mating, as
+\code{migrate()} moves them: each population's emigrants are a
+multinomial draw over its row of the migration matrix, so the number of
+adults present when mating varies from generation to generation, and each
+population then produces its \emph{N} offspring from whoever is there.
+With \code{migration_model = "parental"} no adult moves; instead each
+offspring of population \emph{i} draws the population its parents come
+from, \emph{j} with probability \eqn{b_{ij} \propto N_j m_{ji}} (the
+share of \emph{i}'s adults that came from \emph{j} under the individual
+model, on average), and both parents are taken from \emph{j} by the
+\code{mating} rule.  The migration matrix keeps its meaning (row = source,
+forward rates) under both models.  Under the parental model the number of
+adults available to each population never varies, every population keeps
+exactly its size, and the fraction of offspring with immigrant parents is
+the nominal rate, so migration and drift do not interact through
+fluctuating deme sizes.  Because both parents come from the source
+population, this is the same as offspring (or zygotes) dispersing after
+mating: the backward-migration form of the Wright--Fisher island and
+stepping-stone models, in which each gene of population \emph{i} has a
+parent in \emph{j} with probability \eqn{b_{ij}}.
+
+\strong{Engines.}  \code{engine = "data.frame"} works on \code{locus}
+columns and allows any ploidy, missing data and a custom \code{mating}
+function.  \code{engine = "matrix"} converts the population to a
+\code{\link{genotype_matrix}} (integer allele indices) and runs the same
+model with index operations, many times faster; it needs diploid loci
+without missing genotypes and a built-in \code{mating} rule.  The two
+engines draw random numbers differently, so the same seed gives different
+(equally distributed) runs.  Columns other than the stratum, \code{ID} and
+the loci are dropped by the matrix engine.
 }
 \examples{
 \donttest{
@@ -57,8 +172,26 @@ f <- data.frame(
   Frequency = rep(c(0.5, 0.5), times = 4)
 )
 pop <- make_populations(f, N = 20)
-result <- simulate_pop(pop, ngen = 10, verbose = FALSE)
+result <- simulate_pop(pop, ngen = 10, mating = "wright_fisher",
+                       verbose = FALSE)
+
+# the same model on the matrix engine, with parental migration and a
+# summary computed at each census instead of saving it
+evt <- migration_event( migration_matrix( c( "A", "B" ), m = 0.05 ) )
+result <- simulate_pop( pop, ngen = 50, mating = "wright_fisher",
+                        migration = evt, engine = "matrix",
+                        migration_model = "parental",
+                        census_interval = 10,
+                        on_census = function( x, generation ) {
+                          ncol( to_mv( x ) )
+                        },
+                        verbose = FALSE )
+attr( result, "census" )
 }
+}
+\seealso{
+\code{\link{genotype_matrix}}, \code{\link{migration_matrix}},
+  \code{\link{migration_event}}
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}

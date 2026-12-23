@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>12&nbsp; Visualization – gstudio: Spatial Analysis of Genetic Marker Data</title>
+<title>13&nbsp; Visualization – gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -132,7 +132,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./visualization.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./visualization.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -204,38 +204,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -248,25 +254,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#allele-frequency-plots" id="toc-allele-frequency-plots" class="nav-link active" data-scroll-target="#allele-frequency-plots"><span class="header-section-number">12.1</span> Allele Frequency Plots</a>
+  <li><a href="#allele-frequency-plots" id="toc-allele-frequency-plots" class="nav-link active" data-scroll-target="#allele-frequency-plots"><span class="header-section-number">13.1</span> Allele Frequency Plots</a>
   <ul class="collapse">
-  <li><a href="#single-locus" id="toc-single-locus" class="nav-link" data-scroll-target="#single-locus"><span class="header-section-number">12.1.1</span> Single locus</a></li>
-  <li><a href="#partitioned-by-stratum" id="toc-partitioned-by-stratum" class="nav-link" data-scroll-target="#partitioned-by-stratum"><span class="header-section-number">12.1.2</span> Partitioned by stratum</a></li>
-  <li><a href="#faceted-across-strata" id="toc-faceted-across-strata" class="nav-link" data-scroll-target="#faceted-across-strata"><span class="header-section-number">12.1.3</span> Faceted across strata</a></li>
+  <li><a href="#single-locus" id="toc-single-locus" class="nav-link" data-scroll-target="#single-locus"><span class="header-section-number">13.1.1</span> Single locus</a></li>
+  <li><a href="#partitioned-by-stratum" id="toc-partitioned-by-stratum" class="nav-link" data-scroll-target="#partitioned-by-stratum"><span class="header-section-number">13.1.2</span> Partitioned by stratum</a></li>
+  <li><a href="#faceted-across-strata" id="toc-faceted-across-strata" class="nav-link" data-scroll-target="#faceted-across-strata"><span class="header-section-number">13.1.3</span> Faceted across strata</a></li>
   </ul></li>
-  <li><a href="#spatial-sampling-maps" id="toc-spatial-sampling-maps" class="nav-link" data-scroll-target="#spatial-sampling-maps"><span class="header-section-number">12.2</span> Spatial Sampling Maps</a>
+  <li><a href="#spatial-sampling-maps" id="toc-spatial-sampling-maps" class="nav-link" data-scroll-target="#spatial-sampling-maps"><span class="header-section-number">13.2</span> Spatial Sampling Maps</a>
   <ul class="collapse">
-  <li><a href="#a-base-map" id="toc-a-base-map" class="nav-link" data-scroll-target="#a-base-map"><span class="header-section-number">12.2.1</span> A Base Map</a></li>
+  <li><a href="#a-base-map" id="toc-a-base-map" class="nav-link" data-scroll-target="#a-base-map"><span class="header-section-number">13.2.1</span> A Base Map</a></li>
   </ul></li>
-  <li><a href="#population-graph-visualization" id="toc-population-graph-visualization" class="nav-link" data-scroll-target="#population-graph-visualization"><span class="header-section-number">12.3</span> Population Graph Visualization</a>
+  <li><a href="#population-graph-visualization" id="toc-population-graph-visualization" class="nav-link" data-scroll-target="#population-graph-visualization"><span class="header-section-number">13.3</span> Population Graph Visualization</a>
   <ul class="collapse">
-  <li><a href="#force-directed-layout" id="toc-force-directed-layout" class="nav-link" data-scroll-target="#force-directed-layout"><span class="header-section-number">12.3.1</span> Force-Directed Layout</a></li>
-  <li><a href="#on-a-map-with-plot" id="toc-on-a-map-with-plot" class="nav-link" data-scroll-target="#on-a-map-with-plot"><span class="header-section-number">12.3.2</span> On a Map with <code>plot()</code></a></li>
-  <li><a href="#geographic-layout-with-ggraph" id="toc-geographic-layout-with-ggraph" class="nav-link" data-scroll-target="#geographic-layout-with-ggraph"><span class="header-section-number">12.3.3</span> Geographic Layout with ggraph</a></li>
-  <li><a href="#directed-asymmetric-graphs" id="toc-directed-asymmetric-graphs" class="nav-link" data-scroll-target="#directed-asymmetric-graphs"><span class="header-section-number">12.3.4</span> Directed (Asymmetric) Graphs</a></li>
+  <li><a href="#force-directed-layout" id="toc-force-directed-layout" class="nav-link" data-scroll-target="#force-directed-layout"><span class="header-section-number">13.3.1</span> Force-Directed Layout</a></li>
+  <li><a href="#on-a-map-with-plot" id="toc-on-a-map-with-plot" class="nav-link" data-scroll-target="#on-a-map-with-plot"><span class="header-section-number">13.3.2</span> On a Map with <code>plot()</code></a></li>
+  <li><a href="#geographic-layout-with-ggraph" id="toc-geographic-layout-with-ggraph" class="nav-link" data-scroll-target="#geographic-layout-with-ggraph"><span class="header-section-number">13.3.3</span> Geographic Layout with ggraph</a></li>
+  <li><a href="#directed-asymmetric-graphs" id="toc-directed-asymmetric-graphs" class="nav-link" data-scroll-target="#directed-asymmetric-graphs"><span class="header-section-number">13.3.4</span> Directed (Asymmetric) Graphs</a></li>
   </ul></li>
-  <li><a href="#interactive-leaflet-maps" id="toc-interactive-leaflet-maps" class="nav-link" data-scroll-target="#interactive-leaflet-maps"><span class="header-section-number">12.4</span> Interactive Leaflet Maps</a></li>
-  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">12.5</span> Without Pipes</a></li>
+  <li><a href="#interactive-leaflet-maps" id="toc-interactive-leaflet-maps" class="nav-link" data-scroll-target="#interactive-leaflet-maps"><span class="header-section-number">13.4</span> Interactive Leaflet Maps</a></li>
+  <li><a href="#without-pipes" id="toc-without-pipes" class="nav-link" data-scroll-target="#without-pipes"><span class="header-section-number">13.5</span> Without Pipes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/dyerlab/gstudio/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -275,7 +281,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-visualization" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-visualization" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -300,11 +306,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( ggraph )</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( arapat )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="allele-frequency-plots" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="allele-frequency-plots"><span class="header-section-number">12.1</span> Allele Frequency Plots</h2>
+<section id="allele-frequency-plots" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="allele-frequency-plots"><span class="header-section-number">13.1</span> Allele Frequency Plots</h2>
 <p><code>frequencies()</code> returns a tidy data frame with columns <code>Locus</code>, <code>Allele</code>, and <code>Frequency</code> (plus <code>Stratum</code> when partitioned). Pass it directly to <code>geom_bar()</code>.</p>
-<section id="single-locus" class="level3" data-number="12.1.1">
-<h3 data-number="12.1.1" class="anchored" data-anchor-id="single-locus"><span class="header-section-number">12.1.1</span> Single locus</h3>
+<section id="single-locus" class="level3" data-number="13.1.1">
+<h3 data-number="13.1.1" class="anchored" data-anchor-id="single-locus"><span class="header-section-number">13.1.1</span> Single locus</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>arapat <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">frequencies</span>( <span class="at">loci =</span> <span class="st">"LTRS"</span> ) <span class="sc">|&gt;</span></span>
@@ -321,8 +327,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="partitioned-by-stratum" class="level3" data-number="12.1.2">
-<h3 data-number="12.1.2" class="anchored" data-anchor-id="partitioned-by-stratum"><span class="header-section-number">12.1.2</span> Partitioned by stratum</h3>
+<section id="partitioned-by-stratum" class="level3" data-number="13.1.2">
+<h3 data-number="13.1.2" class="anchored" data-anchor-id="partitioned-by-stratum"><span class="header-section-number">13.1.2</span> Partitioned by stratum</h3>
 <p>When <code>stratum</code> is supplied, <code>frequencies()</code> zero-fills missing allele/stratum combinations so dodged and faceted plots are correctly aligned. Filter with <code>Frequency &gt; 0</code> beforehand if you prefer to show only observed alleles.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
@@ -342,8 +348,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="faceted-across-strata" class="level3" data-number="12.1.3">
-<h3 data-number="12.1.3" class="anchored" data-anchor-id="faceted-across-strata"><span class="header-section-number">12.1.3</span> Faceted across strata</h3>
+<section id="faceted-across-strata" class="level3" data-number="13.1.3">
+<h3 data-number="13.1.3" class="anchored" data-anchor-id="faceted-across-strata"><span class="header-section-number">13.1.3</span> Faceted across strata</h3>
 <p>Here the zero-filled alleles are dropped with <code>filter()</code> before plotting:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="sc">|&gt;</span></span>
@@ -364,11 +370,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="spatial-sampling-maps" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="spatial-sampling-maps"><span class="header-section-number">12.2</span> Spatial Sampling Maps</h2>
+<section id="spatial-sampling-maps" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="spatial-sampling-maps"><span class="header-section-number">13.2</span> Spatial Sampling Maps</h2>
 <p><code>strata_coordinates()</code> aggregates individual records to population centroids, returning a data frame with <code>Stratum</code>, <code>Longitude</code>, and <code>Latitude</code> columns ready for <code>geom_point()</code>. Points alone, however, say little about <em>where</em> the samples are. A light outline of the land behind them gives that context.</p>
-<section id="a-base-map" class="level3" data-number="12.2.1">
-<h3 data-number="12.2.1" class="anchored" data-anchor-id="a-base-map"><span class="header-section-number">12.2.1</span> A Base Map</h3>
+<section id="a-base-map" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="a-base-map"><span class="header-section-number">13.2.1</span> A Base Map</h3>
 <p>The <a href="https://www.naturalearthdata.com">Natural Earth</a> boundaries in the <code>rnaturalearth</code> package (with its data package <code>rnaturalearthdata</code>; install both once with <code>install.packages()</code>) are returned as <code>sf</code> objects, which <code>geom_sf()</code> draws directly. The base map below has a grey land outline, labels for the two seas, and a simple north arrow drawn with <code>annotate()</code>; <code>coord_sf()</code> sets the extent. It is an ordinary ggplot, so it can be stored and reused for every map of the region.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>countries <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Mexico"</span>, <span class="st">"United States of America"</span> )</span>
@@ -454,11 +460,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="population-graph-visualization" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="population-graph-visualization"><span class="header-section-number">12.3</span> Population Graph Visualization</h2>
+<section id="population-graph-visualization" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="population-graph-visualization"><span class="header-section-number">13.3</span> Population Graph Visualization</h2>
 <p>For a quick look, <code>plot()</code> on a Population Graph returns a ggplot (nodes sized by their <code>size</code> attribute — within-population genetic variability for graphs from <code>popgraph()</code> — or by degree when there is none, and filled by a <code>Region</code> attribute when present; geographic coordinates used when the graph carries them, arrows for directed graphs); see the Population Graphs article for its options. For fully custom figures, use the <a href="https://ggraph.data-imaginist.com">ggraph</a> package, which extends ggplot2 for graph objects and works natively with <code>popgraph</code>/<code>igraph</code> objects. Install it once with <code>install.packages("ggraph")</code>.</p>
-<section id="force-directed-layout" class="level3" data-number="12.3.1">
-<h3 data-number="12.3.1" class="anchored" data-anchor-id="force-directed-layout"><span class="header-section-number">12.3.1</span> Force-Directed Layout</h3>
+<section id="force-directed-layout" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="force-directed-layout"><span class="header-section-number">13.3.1</span> Force-Directed Layout</h3>
 <p>Build a population graph from the <code>arapat</code> dataset and plot it with a Fruchterman-Reingold layout. Node and edge aesthetics map directly to vertex and edge attributes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>graph <span class="ot">&lt;-</span> arapat <span class="sc">|&gt;</span></span>
@@ -486,8 +492,8 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="on-a-map-with-plot" class="level3" data-number="12.3.2">
-<h3 data-number="12.3.2" class="anchored" data-anchor-id="on-a-map-with-plot"><span class="header-section-number">12.3.2</span> On a Map with <code>plot()</code></h3>
+<section id="on-a-map-with-plot" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="on-a-map-with-plot"><span class="header-section-number">13.3.2</span> On a Map with <code>plot()</code></h3>
 <p><code>plot()</code> draws a Population Graph on another ggplot when it is given as <code>base =</code>: the graph’s edges and nodes go on top, and the base map’s coordinate system and extent are kept. A graph decorated with coordinates (<code>decorate_graph()</code>) is placed geographically:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>( lopho )</span>
@@ -506,10 +512,10 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </div>
-<p>The same <code>base =</code> works for a gravity field (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 9</span></a>), whose source-sink surface is drawn between the map and the graph. <a href="genetic-gravity.html#sec-gravity-map" class="quarto-xref"><span>Section 9.10.2</span></a> crops that surface to land and draws it with and without the graph on top.</p>
+<p>The same <code>base =</code> works for a gravity field (<a href="genetic-gravity.html" class="quarto-xref"><span>Chapter 10</span></a>), whose source-sink surface is drawn between the map and the graph. <a href="genetic-gravity.html#sec-gravity-map" class="quarto-xref"><span>Section 10.10.2</span></a> crops that surface to land and draws it with and without the graph on top.</p>
 </section>
-<section id="geographic-layout-with-ggraph" class="level3" data-number="12.3.3">
-<h3 data-number="12.3.3" class="anchored" data-anchor-id="geographic-layout-with-ggraph"><span class="header-section-number">12.3.3</span> Geographic Layout with ggraph</h3>
+<section id="geographic-layout-with-ggraph" class="level3" data-number="13.3.3">
+<h3 data-number="13.3.3" class="anchored" data-anchor-id="geographic-layout-with-ggraph"><span class="header-section-number">13.3.3</span> Geographic Layout with ggraph</h3>
 <p>With ggraph, use <code>layout = "manual"</code> with longitude and latitude pulled from vertex attributes set by <code>decorate_graph()</code>. A ggraph plot starts with no layers, so adding <code>geom_sf()</code> first puts the land underneath the edges and nodes, and <code>coord_sf()</code> keeps geographic proportions.</p>
 <p>Use <code>scale_edge_width(range = c(min, max))</code> to control the rendered line width in mm. Dividing weights inside <code>aes()</code> has no effect because ggraph’s default scale auto-normalises to the data range regardless — the scale absorbs any constant factor. For non-linear transforms (log, normalize), add a pre-computed edge attribute with <code>igraph::E(graph)$attr &lt;- ...</code> before plotting.</p>
 <div class="cell">
@@ -543,8 +549,8 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 </div>
 </section>
-<section id="directed-asymmetric-graphs" class="level3" data-number="12.3.4">
-<h3 data-number="12.3.4" class="anchored" data-anchor-id="directed-asymmetric-graphs"><span class="header-section-number">12.3.4</span> Directed (Asymmetric) Graphs</h3>
+<section id="directed-asymmetric-graphs" class="level3" data-number="13.3.4">
+<h3 data-number="13.3.4" class="anchored" data-anchor-id="directed-asymmetric-graphs"><span class="header-section-number">13.3.4</span> Directed (Asymmetric) Graphs</h3>
 <p><code>asymmetric_popgraph()</code> produces a directed graph where each undirected edge becomes two directed edges with weights reflecting the net introgression pressure. <code>geom_edge_fan()</code> automatically curves parallel edges so both directions are visible.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>lopho_asym <span class="ot">&lt;-</span> lopho_dec <span class="sc">|&gt;</span></span>
@@ -584,8 +590,8 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 </section>
 </section>
-<section id="interactive-leaflet-maps" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="interactive-leaflet-maps"><span class="header-section-number">12.4</span> Interactive Leaflet Maps</h2>
+<section id="interactive-leaflet-maps" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="interactive-leaflet-maps"><span class="header-section-number">13.4</span> Interactive Leaflet Maps</h2>
 <p><code>addAlleleFrequencies()</code> adds allele-frequency pie charts to a leaflet map and follows the standard leaflet pipe pattern. Pre-compute frequencies with <code>frequencies()</code>, build the base map from <code>strata_coordinates()</code>, then pipe into <code>addAlleleFrequencies()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>( leaflet )</span>
@@ -606,8 +612,8 @@ dropped from the discriminant rotation.</code></pre>
 </div>
 <p>Pass <code>locus =</code> explicitly when <code>freqs</code> contains more than one locus. Width and height of the pie charts (in pixels) are controlled with <code>width =</code> and <code>height =</code>.</p>
 </section>
-<section id="without-pipes" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">12.5</span> Without Pipes</h2>
+<section id="without-pipes" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="without-pipes"><span class="header-section-number">13.5</span> Without Pipes</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>freqs <span class="ot">&lt;-</span> <span class="fu">frequencies</span>( arapat, <span class="at">loci =</span> <span class="st">"LTRS"</span>, <span class="at">stratum =</span> <span class="st">"Species"</span> )</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>( freqs, <span class="fu">aes</span>( <span class="at">x =</span> Allele, <span class="at">y =</span> Frequency, <span class="at">fill =</span> Stratum ) ) <span class="sc">+</span></span>
@@ -1089,7 +1095,7 @@ dropped from the discriminant rotation.</code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./parentage.html" class="pagination-link" aria-label="Parentage">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

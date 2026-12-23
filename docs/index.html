@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Rodney J. Dyer">
-<meta name="dcterms.date" content="2026-12-03">
+<meta name="dcterms.date" content="2026-12-11">
 
 <title>gstudio: Spatial Analysis of Genetic Marker Data</title>
 <style>
@@ -193,38 +193,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./assignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Assignment and Forensic Identification</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./genetic-distance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Genetic Distance &amp; Relatedness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./population-graphs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Population Graphs</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./genetic-gravity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Genetic Gravity</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Individual-Based Simulation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./parentage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Parentage</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./visualization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Visualization</span></span></a>
   </div>
 </li>
     </ul>
@@ -270,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 3, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -285,7 +291,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1>
 <p>The <code>gstudio</code> package provides a comprehensive set of tools for the spatial analysis of genetic marker data in R. Originally developed to support research in landscape genetics and population genomics, it offers a unified framework for estimating genetic diversity, population structure, inter-individual and inter-population distances, relatedness, and population graph topology.</p>
-<p>At the core of the package is the <code>locus</code> S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, <code>gstudio</code> provides four main analytical entry points — <code>genetic_diversity()</code>, <code>genetic_structure()</code>, <code>genetic_distance()</code>, and <code>genetic_relatedness()</code> — each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer &amp; Nason 2004), are fully integrated with construction, analysis, and visualization tools.</p>
+<p>At the core of the package is the <code>locus</code> S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, <code>gstudio</code> provides four main analytical entry points — <code>genetic_diversity()</code>, <code>genetic_structure()</code>, <code>genetic_distance()</code>, and <code>genetic_relatedness()</code> — each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer &amp; Nason 2004), are fully integrated with construction, analysis, and visualization tools. Alongside these are assignment tests and forensic match probabilities, parentage analysis, and a forward-time, individual-based simulator for building and testing population genetic scenarios.</p>
 <section id="who-this-book-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="who-this-book-is-for">Who This Book Is For</h2>
 <p>This book is intended for population geneticists, landscape ecologists, and conservation biologists who want to analyze genetic marker data in R. It assumes basic familiarity with R and introductory population genetics concepts.</p>
@@ -349,7 +355,7 @@ $ MP20       &lt;locus&gt; 07:07, 07:07, 05:07, 07:07, 05:05, 07:07, 05:07, 05:0
 <h2 class="anchored" data-anchor-id="citation">Citation</h2>
 <p>If you use <code>gstudio</code> in your research, please cite:</p>
 <blockquote class="blockquote">
-<p>Dyer, R. J. (2026). <em>gstudio: Tools related to the spatial analysis of genetic marker data</em> (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24780545</p>
+<p>Dyer, R. J. (2026). <em>gstudio: Tools related to the spatial analysis of genetic marker data</em> (R package version 1.17.0). Zenodo. https://doi.org/10.5281/zenodo.24635401</p>
 <p>The package succeeds GeneticStudio: Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. <em>Molecular Ecology Resources</em>, 9, 110–113. https://doi.org/10.1111/j.1755-0998.2008.02384.x</p>
 </blockquote>
 </section>
@@ -828,7 +834,7 @@ $ MP20       &lt;locus&gt; 07:07, 07:07, 05:07, 07:07, 05:05, 07:07, 05:07, 05:0
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>The <span class="in">`gstudio`</span> package provides a comprehensive set of tools for the spatial analysis of genetic marker data in R. Originally developed to support research in landscape genetics and population genomics, it offers a unified framework for estimating genetic diversity, population structure, inter-individual and inter-population distances, relatedness, and population graph topology.</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>At the core of the package is the <span class="in">`locus`</span> S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, <span class="in">`gstudio`</span> provides four main analytical entry points --- <span class="in">`genetic_diversity()`</span>, <span class="in">`genetic_structure()`</span>, <span class="in">`genetic_distance()`</span>, and <span class="in">`genetic_relatedness()`</span> --- each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer &amp; Nason 2004), are fully integrated with construction, analysis, and visualization tools.</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>At the core of the package is the <span class="in">`locus`</span> S3 class, a flexible representation of genotypes that supports codominant markers, SNPs, AFLPs, and allozymes. Built around this data type, <span class="in">`gstudio`</span> provides four main analytical entry points --- <span class="in">`genetic_diversity()`</span>, <span class="in">`genetic_structure()`</span>, <span class="in">`genetic_distance()`</span>, and <span class="in">`genetic_relatedness()`</span> --- each dispatching to a range of estimators. Population Graphs, a graph-theoretic approach to understanding among-population connectivity (Dyer &amp; Nason 2004), are fully integrated with construction, analysis, and visualization tools. Alongside these are assignment tests and forensic match probabilities, parentage analysis, and a forward-time, individual-based simulator for building and testing population genetic scenarios.</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Who This Book Is For</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
@@ -864,7 +870,7 @@ $ MP20       &lt;locus&gt; 07:07, 07:07, 05:07, 07:07, 05:05, 07:07, 05:07, 05:0
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>If you use <span class="in">`gstudio`</span> in your research, please cite:</span>
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24780545</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.17.0). Zenodo. https://doi.org/10.5281/zenodo.24635401</span></span>
 <span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
 <span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; The package succeeds GeneticStudio: Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. *Molecular Ecology Resources*, 9, 110–113. https://doi.org/10.1111/j.1755-0998.2008.02384.x</span></span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>

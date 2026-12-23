@@ -17,6 +17,7 @@ book:
     - allele-frequencies.qmd
     - genetic-diversity.qmd
     - genetic-structure.qmd
+    - assignment.qmd
     - genetic-distance.qmd
     - population-graphs.qmd
     - genetic-gravity.qmd

@@ -157,7 +157,7 @@ mut <- mutation_model(rate = 0.001, model = "smm")
 
 # Run 10 generations
 set.seed(42)
-result <- simulate_pop(pop, ngen = 10, mutation = mut,
+result <- simulate_pop(pop, ngen = 10, mating = "wright_fisher", mutation = mut,
                        migration = mig, verbose = FALSE)
 nrow(result)
 ```

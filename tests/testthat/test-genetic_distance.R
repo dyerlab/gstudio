@@ -63,3 +63,20 @@ test_that( "genetic_distance() needs a mode and accepts a locus vector", {
                                      mode = "Nei" ),
                 ignore_attr = TRUE )
 })
+
+test_that( "genetic_distance() keeps data order, matching strata_distance()", {
+  data(arapat)
+  a <- arapat[arapat$Species != "Mainland", ]
+  G <- strata_distance( a )
+  for( m in c( "euclidean", "nei", "dps", "jaccard", "cavalli", "ss" ) ) {
+    D <- suppressWarnings( suppressMessages( genetic_distance( a, mode = m ) ) )
+    expect_identical( dimnames( D ), dimnames( G ), info = m )
+  }
+
+  # Individual Bray rows stay in data order past nine individuals
+  x <- a[1:15, ]
+  B <- suppressMessages( genetic_distance( x, mode = "bray" ) )
+  expect_identical( rownames( B ), as.character( 1:15 ) )
+  A <- genetic_distance( x, mode = "amova" )
+  expect_equal( dim( A ), dim( B ) )
+})

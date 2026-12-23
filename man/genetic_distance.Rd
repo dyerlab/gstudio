@@ -46,6 +46,11 @@ reported.}
 }
 \value{
 A pairwise distance matrix (asymmetric for \code{mode = "dcGD"}).
+   Stratum-level matrices have the stratum names as row and column names,
+   in order of first appearance in \code{x}, the same order as
+   \code{\link{strata_coordinates}} and \code{\link{strata_distance}}.
+   Individual-level matrices (\code{amova}, \code{bray}, \code{bruvo})
+   keep the row order of \code{x}.
 }
 \description{
 This is the primary front-end function for estimating genetic distances among

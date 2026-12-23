@@ -2,44 +2,145 @@
 % Please edit documentation in R/edge_contortion.R
 \name{edge_contortion}
 \alias{edge_contortion}
-\title{Determines of edges are stretched or compressed and adds attribute
- to popgraph object.}
+\title{Compression and extension of Population Graph edges in physical space}
 \usage{
 edge_contortion(
   graph,
   latitude = "Latitude",
   longitude = "Longitude",
-  P = NULL
+  P = NULL,
+  mode = c("spatial", "graph"),
+  x = NULL,
+  stratum = "Population",
+  nboot = 0,
+  conf = 0.95
 )
 }
 \arguments{
-\item{graph}{A \code{popgraph} object}
+\item{graph}{A \code{popgraph} object with cGD edge weights.}
 
-\item{latitude}{The name of the node property that has the value of the latitude for
-that node (default 'Latitude').}
+\item{latitude}{The name of the node attribute holding latitude
+(default \code{"Latitude"}).}
 
-\item{longitude}{The name of the edge property that has the longitude (default 'Longitude')}
+\item{longitude}{The name of the node attribute holding longitude
+(default \code{"Longitude"}).}
 
-\item{P}{A non-genetic distance (physical or ecological) matrix on which the genetic distances 
-are compared.}
+\item{P}{Optional physical (or ecological, resistance) distance matrix among
+the nodes.  With row and column names it is matched to the node names;
+otherwise it must be in node order.  By default, the great-circle distance
+in km between the nodes' coordinates (\code{\link{strata_distance}}).}
+
+\item{mode}{\code{"spatial"} (default) or \code{"graph"}; see Description.
+Case is ignored.}
+
+\item{x}{Optional \code{data.frame} of the genotypes the graph was built
+from, with \code{\link{locus}} columns and the stratum column, for the
+bootstrap.}
+
+\item{stratum}{The stratum column of \code{x} (default \code{"Population"}).
+Its strata must be the graph's nodes.}
+
+\item{nboot}{Number of bootstrap replicates (default \code{0}: no interval
+and no label).}
+
+\item{conf}{Confidence level of the interval (default \code{0.95}).}
 }
 \value{
-A copy of the graph with new properties 'contortion' (the magnitude of differences
-  between genetic and physical distances) and 'stretch' (as 'Compressed' or 'Extended')
+A copy of \code{graph} with the edge attribute \code{contortion},
+  the graph attribute \code{contortion_mode} and, in \code{"spatial"} mode,
+  \code{contortion_ibgd} (the fit's \code{intercept} and \code{slope}),
+  and, with a bootstrap, \code{contortion_low}, \code{contortion_high} and
+  \code{stretch} (\code{"Compressed"}, \code{"Extended"} or
+  \code{"Neither"}).
 }
 \description{
-This function measure the deviation of edges in physical space from the expected 
-  value given by the genetic distance.
+A Population Graph is estimated in genetic space: each edge's length is its
+ conditional genetic distance (cGD).  Drawing the same topology at the sites'
+ physical locations changes those lengths, and \code{edge_contortion()}
+ measures how much each edge is distorted.  The comparison is made in one of
+ two ways (\code{mode}):
+ \describe{
+   \item{\code{"spatial"}}{(default) \strong{Against isolation by graph
+     distance.}  Each edge is compared with the cGD expected for two sites
+     that far apart, relative to the graph's edges as a whole:
+     \deqn{c_{ij} = r_{ij} - \bar{r}, \quad
+       r_{ij} = \log\left( \frac{e_{ij}}{\hat{a} + \hat{b} d_{ij}} \right),}
+     where \eqn{e_{ij}} is the edge's cGD, \eqn{d_{ij}} its physical (or
+     other non-genetic) distance, and \eqn{\hat{a} + \hat{b} d} the graph's
+     isolation-by-graph-distance fit: the least-squares line of all-pairs
+     cGD (shortest-path distance) on \eqn{d} over every connected pair of
+     nodes, as in \code{\link{ibgd}}.  This is the projection view: the
+     graph's layout, which represents genetic covariance, is pinned to the
+     sites' coordinates, and each edge is stretched or compacted relative
+     to what the graph-wide relationship between genetic and physical
+     distance predicts.  The centring on \eqn{\bar{r}}, the mean over the
+     edges, is needed because the fit is to path distances: an edge is the
+     shortest path between its two sites, so edges lie below the line, and
+     without it nearly every edge would appear extended.  It identifies nodes connected by long-distance
+     dispersal, and connections that route around an intervening barrier
+     (a pollinator going around a mountain range rather than over it).}
+   \item{\code{"graph"}}{\strong{Relative to the graph's typical edge.}
+     \deqn{c_{ij} = \log\left( \frac{e_{ij} / \bar{e}}{d_{ij} / \bar{d}} \right),}
+     with \eqn{\bar{e}} and \eqn{\bar{d}} the means over the graph's edges:
+     the log of the edge's genetic distance per unit of physical distance,
+     relative to the graph-wide ratio.  Because an edge's cGD reflects the
+     conditional dependence of its two sites rather than accumulated
+     distance, edge cGD often does not grow with edge length, and this
+     ratio then largely separates short edges (positive) from long ones
+     (negative).  That makes it the statistic for questions in graph space,
+     such as whether genetic covariance differs between short and long
+     edges, rather than for locating barriers.}
+ }
+ In both modes 0 is the graph's typical edge, the value does not depend on
+ the units of either distance, equal values of opposite sign are equally strong, and
+ \describe{
+   \item{\code{c > 0}, compressed}{The edge's genetic distance is larger than
+     its physical length implies: placed in space, the edge is compressed.
+     Straight-line distance understates the sites' separation, suggesting
+     an intermediate barrier.}
+   \item{\code{c < 0}, extended}{The edge's genetic distance is smaller than
+     its physical length implies: the edge is extended, suggesting
+     long-distance dispersal, a corridor or a recent connection.}
+ }
+}
+\details{
+\strong{Confidence.}  With the genotypes the graph was built from (\code{x})
+ and \code{nboot > 0}, individuals are resampled with replacement within
+ each stratum, as in \code{\link{permute_popgraph}}, the graph is rebuilt,
+ and every observed edge's contortion is recomputed, giving a percentile
+ interval.  In a replicate where an edge is absent its cGD is the
+ shortest-path distance between its nodes in the replicate graph; the
+ reference (the isolation-by-graph-distance fit, or the graph-wide means)
+ is re-estimated in every replicate.  An edge is labelled
+ \code{"Compressed"} when the whole interval lies above zero,
+ \code{"Extended"} when it lies below zero, and \code{"Neither"} when it
+ spans zero.  The interval reflects the sampling of individuals, not
+ evolutionary (drift) variance: a label says that the edge's departure from
+ the reference is estimated with confidence, not that gene flow along
+ it is significantly reduced or enhanced.  Without a bootstrap no label is
+ given.
+
+Edges whose physical distance is missing, zero or negative have contortion
+ \code{NA} and are left out of the reference.  In \code{"spatial"} mode an
+ edge whose expected cGD is not positive (a negative intercept and a short
+ edge) is also \code{NA}; the fit needs at least three connected pairs.
 }
 \examples{
-data(lopho)
-data(baja)
-graph <- decorate_graph(lopho, baja)
-coords <- cbind(igraph::V(graph)$Longitude, igraph::V(graph)$Latitude)
-P <- as.matrix(dist(coords))
-rownames(P) <- colnames(P) <- igraph::V(graph)$name
-g_c <- edge_contortion(graph, P = P)
-head(igraph::E(g_c)$stretch)
+data(arapat)
+graph <- population_graph(arapat, stratum = "Population", decorate = TRUE)
+graph <- edge_contortion(graph)                  # against IBGD
+summary(igraph::E(graph)$contortion)
+g2 <- edge_contortion(graph, mode = "graph")     # relative to the typical edge
+cor(igraph::E(g2)$contortion, igraph::E(graph)$contortion)
+\donttest{
+set.seed(1)
+graph <- edge_contortion(graph, x = arapat, nboot = 99)
+table(igraph::E(graph)$stretch)
+}
+}
+\seealso{
+\code{\link{permute_popgraph}} for bootstrap edge support,
+  \code{\link{to_sf}} to map the edges with these attributes.
 }
 \author{
 Rodney J. Dyer \email{rjdyer@vcu.edu}
