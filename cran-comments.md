@@ -4,7 +4,7 @@ This package was archived on CRAN on 2015-06-09 (last CRAN version 1.3). It has
 since been completely rewritten and is actively maintained; all check errors
 that led to archival have been resolved.
 
-This submission (v1.16.1) consolidates the interface:
+This submission (v1.17.0) consolidates the interface:
 
 * Analyses go through four gateway functions (`genetic_diversity()`,
   `genetic_structure()`, `genetic_distance()`, `genetic_relatedness()`); the
@@ -25,25 +25,25 @@ This submission (v1.16.1) consolidates the interface:
 * The Wright-Fisher generator behind `popgraph_null()` is exported
   (`wf_frequencies()`, `wf_genotypes()`) for simulating from a chosen
   migration matrix.
+* Assignment, exclusion and forensic match-probability tests
+  (`assignment_test()`, `exclusion_test()`, `match_probability()`) and
+  individual admixture proportions (`genetic_admixture()`).
 * Bandwidth-sensitivity tools: `neighbourhood_weights(bandwidth = )` and
   `neighbourhood_weights(perplexity = )`, with a `weights =` argument to
   `gravity_edges()`, `source_sink_scores()` and `source_sink_test()`.
 
-The interface changes are listed in NEWS as [BREAKING] entries.
+The interface changes are listed in NEWS as [BREAKING], [CHANGE] and [REMOVE]
+entries.
 
 ## Test environments
 
-* macOS (aarch64-apple-darwin20), R 4.6.0: `devtools::check(cran = TRUE)` and
-  `R CMD check --as-cran` with the remote incoming checks
-* win-builder, R-release (R 4.6.2 ucrt, Windows Server 2022): 0 errors,
-  0 warnings, 1 NOTE (CRAN incoming feasibility, see below)
-* win-builder, R-devel (2026-11-17 r90926 ucrt, Windows Server 2022):
-  0 errors, 0 warnings, 1 NOTE (CRAN incoming feasibility, see below)
+* macOS (aarch64-apple-darwin20), R 4.6.0: `devtools::check(cran = TRUE)`
+* win-builder, R-release and R-devel: TO DO for 1.17.0 before submission
+  (`devtools::check_win_release()`, `devtools::check_win_devel()`)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local), apart from a local NOTE that HTML
-Tidy is too old to validate the HTML manual.
+0 errors | 0 warnings | 0 notes (local)
 
 Expected on CRAN incoming checks:
 

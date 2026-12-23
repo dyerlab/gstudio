@@ -28,7 +28,7 @@ Description: Provides classes and functions for the spatial analysis of
 URL: https://github.com/dyerlab/gstudio, https://dyerlab.github.io/gstudio/
 BugReports: https://github.com/dyerlab/gstudio/issues
 Version: 1.17.0
-Date: 2026-12-04
+Date: 2026-12-22
 LazyLoad: true
 Encoding: UTF-8
 Depends:

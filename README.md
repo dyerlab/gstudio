@@ -217,12 +217,14 @@ arapat |>
   `match_probability()`: assignment, migrant detection and forensic match
   probabilities
   ([chapter](https://dyerlab.github.io/gstudio/assignment.html)).
+- `genetic_admixture()`: individual admixture proportions, by maximum likelihood
+  (`mode = "EM"`) or STRUCTURE's sampler (`mode = "Gibbs"`).
 - `paternity()`, `parent_finder()`, `transition_probability()`: parentage
   ([chapter](https://dyerlab.github.io/gstudio/parentage.html)).
 - `read_population()` / `write_population()`: read and write genotype files.
 - `to_genepop()`, `to_structure()`, ...: export to other programs.
 
-## What's new in 1.17 (development)
+## What's new in 1.17
 
 - `simulate_pop( mating = )` is required (`"wright_fisher"`, `"equal_family"`
   or a function), since the rule sets the rate of drift.  Simulations with
@@ -237,6 +239,20 @@ arapat |>
 - `assignment_test()`, `exclusion_test()` and `match_probability()`, with a
   new Assignment and Forensic Identification chapter;
   `multilocus_assignment()` works on log-likelihoods and gains `min_freq`.
+- `genetic_admixture()`: admixture proportions under the model of Pritchard
+  et al. (2000), by EM or Gibbs sampling.
+- `edge_contortion()` reports a log ratio (0 is the graph's typical edge), so
+  values differ from earlier versions; bootstrap intervals are optional.
+- `to_sf( what = "paths" )` returns the shortest path between every pair of
+  nodes, and `what = "edges"` now keeps every edge attribute, with columns
+  `from`, `to` and `weight` in place of `EdgeGroup` and `Weight`.
+- `genetic_distance()` returns strata in order of first appearance in the data,
+  so index the matrix by name; `mode = "Nei"` is corrected for missing data.
+- Removed: `asymmetry_significance()`, `asymmetry_permutation()`,
+  `asymmetry_network()`, `asymmetry_bandwidth()`, `asymmetry_ci()` and
+  `directional_test()`, whose tests gave too many false positives.  Use
+  `source_sink_test()`, `ibgd( mode = "dcGD" )` and `popgraph_null()`.
+  `graph_asymmetries()` is now internal; use `gravity_edges()`.
 
 ## What's new in 1.16
 
@@ -271,7 +287,7 @@ convention (`Stratum`, `from`/`to`, `statistic`, `p.value`).  See
 
 ## Citation
 
-Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.16.1). Zenodo. https://doi.org/10.5281/zenodo.24780545
+Dyer, R. J. (2026). *gstudio: Tools related to the spatial analysis of genetic marker data* (R package version 1.17.0). Zenodo. https://doi.org/10.5281/zenodo.24635401
 
 The package succeeds GeneticStudio: Dyer, R. J. (2009). GeneticStudio: a suite of programs for spatial analysis of genetic-marker data. *Molecular Ecology Resources*, 9, 110–113. https://doi.org/10.1111/j.1755-0998.2008.02384.x
 
